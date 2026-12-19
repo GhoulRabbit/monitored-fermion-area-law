@@ -1,0 +1,22 @@
+cff-version: 1.2.0
+message: "Cite the version of the preprint used in your work."
+title: "An area law for free fermions under strong local monitoring"
+type: software
+authors:
+  - family-names: Nie
+    given-names: Zirun
+    affiliation: "Qiuzhen College, Tsinghua University"
+version: "1.0"
+date-released: "2026-12-19"
+repository-code: "https://github.com/GhoulRabbit/monitored-fermion-area-law"
+url: "https://ghoulrabbit.github.io/monitored-fermion-area-law/"
+preferred-citation:
+  type: report
+  title: "An area law for free fermions under strong local monitoring"
+  authors:
+    - family-names: Nie
+      given-names: Zirun
+  year: 2026
+  month: 12
+  version: "1.0"
+  url: "https://github.com/GhoulRabbit/monitored-fermion-area-law/tree/v1.0"

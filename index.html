@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>An area law for free fermions under strong local monitoring · Zirun Nie</title>
+<meta name="description" content="A uniform bound on trajectory entanglement in one dimension under diffusive or Poisson monitoring, including white-noise hopping. Exponential decay of conditional coherence and purification from mixed Gaussian initial data.">
+<meta name="citation_title" content="An area law for free fermions under strong local monitoring">
+<meta name="citation_author" content="Nie, Zirun">
+<meta name="citation_publication_date" content="2026/12/19">
+<meta name="citation_pdf_url" content="https://ghoulrabbit.github.io/monitored-fermion-area-law/paper.pdf">
+<meta name="citation_technical_report_institution" content="Qiuzhen College, Tsinghua University">
+<link rel="canonical" href="https://ghoulrabbit.github.io/monitored-fermion-area-law/">
+<style>
+*{box-sizing:border-box}
+body{margin:0;color:#16232e;background:#fdfdfb;font:1.17rem/1.65 Georgia,'Times New Roman',serif}
+main{max-width:47rem;padding:clamp(2rem,6vw,5.6rem) 1.35rem 2.5rem;margin:auto}
+h1,h2{font-weight:500;line-height:1.11;letter-spacing:-.023em}
+h1{font-size:clamp(2.45rem,6vw,3.65rem);margin:.45em 0 .52em}
+h2{font-size:1.72rem;margin:1.65em 0 .45em}
+header p,nav,footer,.series{font:1rem/1.6 system-ui,sans-serif;color:#495866}
+.series{font-size:.78rem;text-transform:uppercase;font-weight:600;letter-spacing:.12em;color:#2e675a}
+p{margin:.85em 0}
+nav{display:flex;flex-wrap:wrap;column-gap:1.3rem;row-gap:.65rem;align-items:center;border-block:1px solid #bdcdc8;margin:1.7rem 0;padding:1rem 0}
+a{color:#09594f;text-decoration-thickness:1px;text-underline-offset:.23em}
+a:hover{color:#13222f}
+nav a:first-child{background:#115c52;color:white;text-decoration:none;padding:.52rem 1rem;border-radius:3px}
+nav a:first-child:hover{background:#183d39}
+a:focus-visible{outline:3px solid #ec9f2e;outline-offset:.25rem}
+[lang=zh]{font-family:'Songti SC','SimSun',serif;line-height:1.9}
+footer{margin-top:2.6rem;overflow-wrap:anywhere;border-top:1px solid #bdcdc8;padding-top:.65rem}
+</style>
+</head>
+<body><main>
+<header>
+<div class="series">Quantum many-body dynamics · Preprint 1.0</div>
+<h1>An area law for free fermions under strong local monitoring</h1>
+<p>Zirun Nie · Qiuzhen College, Tsinghua University<br>19 December 2026</p>
+</header>
+<nav aria-label="Paper and reproducibility">
+<a href="paper.pdf">Read the paper</a>
+<a href="paper.tex">Source</a>
+<a href="https://github.com/GhoulRabbit/monitored-fermion-area-law/tree/v1.0">Version 1.0</a>
+<a href="https://github.com/GhoulRabbit/monitored-fermion-area-law/blob/v1.0/check.py">Exact tests</a>
+</nav>
+<h2>Is there a rigorous area law for monitored free fermions at strong monitoring?</h2>
+<p>Yes for the single-flavor chain specified here. The question is posed in <a href="https://arxiv.org/abs/2407.08045">Fava, Piroli, Bernard and Nahum, Sec. V.A</a>. For nearest-neighbor deterministic or white-noise hopping and sufficiently strong diffusive or Poisson occupation measurements, the expected conditional entanglement satisfies an area law at every positive Rényi order, including the von Neumann entropy.</p>
+<p>For occupation-basis initial vectors the bound holds uniformly in time. Arbitrary mixed Gaussian inputs contribute an exponentially decaying transient. For ordinary deterministic hopping of amplitude J, a sufficient per-site rate for projective readout alone is greater than 8|J|. These are sufficient rates. The weak-monitoring part of <a href="https://openquantumproblems.com/p/B21">problem B21</a> remains open.</p>
+<h2>How are correlations estimated after conditioning?</h2>
+<p>The proof bounds the average absolute coherence directly. Retaining the measurement records cancels the Born normalization. Local parity then selects one connected set of spacetime cells. Summing its exterior restores a normalized quantum instrument. A complex parameter on each bond controls the contribution of a whole interval of Brownian hopping.</p>
+<h2 lang="zh">监测下的自由费米子能严格证明面积律吗？</h2>
+<p lang="zh">一维单组分自由费米子在足够强的局域监测下，平均轨迹纠缠熵满足面积律。证明覆盖确定跃迁、白噪声跃迁、连续读出和泊松投影。任意混合高斯初态的附加项随时间指数衰减。弱监测情形仍待解决。</p>
+<h2>Verification</h2>
+<p>Run <code>python check.py</code> with standard Python 3 for the exact finite checks, including all 8,192 patterns in the two-layer experiment. The continuous-time estimates are proved in the paper. Compile <code>paper.tex</code> twice with XeLaTeX using Times New Roman and TeX Gyre Termes Math.</p>
+
+<footer>
+<p>Zirun Nie (2026). <cite>An area law for free fermions under strong local monitoring</cite>. Preprint, version 1.0. <a href="https://github.com/GhoulRabbit/monitored-fermion-area-law/tree/v1.0">https://github.com/GhoulRabbit/monitored-fermion-area-law/tree/v1.0</a></p>
+<p>The author set the research objective and requested explicit proofs and reproducible checks. Astra, an AI assistant from OpenAI, selected the problem, developed the constructions and proofs, reviewed the literature, wrote the manuscript, and prepared the finite checks.</p>
+</footer></main></body></html>
