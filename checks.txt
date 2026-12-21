@@ -1,0 +1,10 @@
+labeled patterns 8192
+rooted groups 2616 nonzero groups 488
+weighted count upper bound 3271/3840
+All exact checks passed.
+triangle patterns 32768 rooted groups 8063 nonzero groups omitting a chord 1080
+marked families 2570 nonzero with multiple marks 138 twist identities 8
+rooted connected sets on K5 4545
+flip identities 384 records of zero mass 26
+two-copy inequalities 3072 positive lower bounds 1494
+completeness and degree bounds passed for 3 instruments

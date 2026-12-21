@@ -32,6 +32,16 @@
 \newcommand{\eff}{a}
 \newcommand{\bv}{\partial}
 \newcommand{\one}{\mathbf 1}
+\newcommand{\rad}{\mathcal R}
+\newcommand{\X}{\mathcal X}
+\newcommand{\Y}{\mathcal Y}
+\newcommand{\Bnd}{\mathcal B}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\Frob}{\mathrm{F}}
+\DeclareMathOperator{\rank}{rank}
+\newtheorem{definition}[theorem]{Definition}
 \numberwithin{equation}{section}
 \hypersetup{pdftitle={An area law for free fermions under strong local monitoring},pdfauthor={Zirun Nie}}
 \begin{document}
@@ -39,151 +49,216 @@
 {\fontsize{19bp}{23bp}\selectfont\bfseries An area law for free fermions under\\strong local monitoring\par}
 \vspace{6pt}{\large Zirun Nie\par}
 {\small Qiuzhen College, Tsinghua University\par}
-\vspace{3pt}Version 1.0, 19 December 2026
+\vspace{3pt}Version 2.0, 22 December 2026
 \end{center}
 
 \noindent\textbf{Abstract.}
-We prove an area law for the expected entanglement of a monitored
-free-fermion chain at sufficiently high measurement rate. The
-estimate applies to continuous readout and Poisson projections of
-site occupations, with deterministic or white-noise hopping.
-It holds for every positive R\'enyi order. A transient that decays
-exponentially in time allows arbitrary mixed Gaussian initial data.
-The proof bounds the mean absolute value of a conditional fermionic
-two-point function. After the Born weight cancels the normalization,
-a parity expansion singles out a connected set of spacetime cells.
-Summing all terms off this set restores trace-norm contractions.
-For white-noise hopping we estimate local differences on a finite
-time interval by analytic continuation in the edge strengths.
+We prove a trajectory area law for free fermions under sufficiently
+strong occupation monitoring. On a chain the estimate holds for every
+initial density matrix and every positive R\'enyi order after a time
+logarithmic in the system size. At orders at least one half we bound
+the exponential moment of the entropy, with a transient proportional
+to the size of the observed region. We allow
+diffusive and Poisson measurements, pairing, and white-noise hopping.
+On bounded-degree graphs we obtain a boundary estimate at orders at
+least one half, and on fixed-dimensional lattices at all positive
+orders. We follow connected components of odd local parities
+through two copies of the same record. A conserved operator implements
+a swap on the observed region. Its real exponential can be moved to
+the sparsest interface of each component, giving control of small
+eigenvalues even for non-Gaussian inputs.
 
 \section{What a local measurement removes}
 
-A particle coherently shared between two neighboring sites has a
-nonzero matrix element between $|10\rangle$ and $|01\rangle$.
-Reading the occupation at either site destroys this matrix element.
-With continuous readout the two possible occupations leave overlapping
-distributions of records. The overlap of these distributions controls how far the
-coherence can travel.
+Consider a fermion shared between two neighboring sites. Reading the
+occupation at either site kills the matrix element between $|10\rangle$
+and $|01\rangle$. Under continuous monitoring the two occupations leave
+overlapping distributions of records. Their overlap gives a rate at
+which coherence is lost. We ask how this local rate competes with
+hopping throughout a large system.
 
-There are two complications in turning this observation into an
-entropy bound. First, averaging the state before taking the absolute
-value can hide coherence on almost every trajectory. Second, a
-measurement between two distant sites can create coherence between
-them by conditioning on the outcome. A path that moves only forward
-in time would miss this effect. We keep the records and count
-connections that can turn in time.
+There are two reasons to keep the record in this calculation. A random
+phase can give zero mean coherence while leaving the absolute value
+unchanged on every trajectory. Also, a measurement can correlate
+previously distant sites by conditioning on its outcome. A path
+following a particle forward in time misses such connections.
+Our expansion keeps the absolute value inside the record integral and
+permits paths to turn in time.
 
-Consider an open chain of $L$ sites with one complex fermion $c_j$
-per site and $n_j=c_j^*c_j$. The Hamiltonian has on-site potentials
-and parity-preserving quadratic terms on neighboring sites. The
-deterministic interaction on a bond has norm at most $h$, and
-the sum of squared norms of its independent Brownian Hamiltonian
-coefficients is at most $\nu$. Ordinary hopping of amplitude $J$
-has $h=|J|$. We allow pairing, though our main example conserves
-particle number. Section~\ref{law} gives the exact stochastic
-convention.
-
-At each site the occupation undergoes projective readout at rate
-$\mu$, diffusive readout of strength $\gamma$ and phase $\phi$,
-or both, independently at different sites. Set
+\subsection{The chain}
+There is one complex fermion $c_j$ per site and $n_j=c_j^*c_j$.
+On an open chain of $L\ge1$ sites we allow on-site number potentials
+and even quadratic interactions on the bonds. The deterministic
+interaction on one bond has operator norm at most $h$. The sum of
+squared norms of its independent Brownian Hamiltonian coefficients is
+at most $\nu$. Ordinary hopping of amplitude $J$ has $h=|J|$.
+Pair creation and annihilation are allowed.
+Independently at each site we read the occupation by Poisson projections
+of rate $\mu$, diffusive readout of strength $\gamma$ and phase $\phi$,
+or both. In the convention of Section~\ref{law} the relevant rate is
 \begin{equation}\label{rate}
-              a=\mu+\tfrac12\gamma\cos^2\phi .
+                 a=\mu+\tfrac12\gamma\cos^2\phi .
 \end{equation}
-The case $\phi=0$ is informative continuous monitoring.
-We condition on all readouts and on the realized Hamiltonian.
-Write $\rho_t$ for this conditional state and $\E$ for physical
-expectation. Let $\partial A$ be the set of bonds with exactly
-one endpoint in $A$. Entropies are in nats.
+We condition on the readouts and on the realized Hamiltonian. Write
+$\rho_t$ for the conditional state and $\E_\rho$ for physical
+expectation given initial state $\rho$.
 
-\begin{theorem}\label{area}
-Suppose that $a>0$ and either
-\begin{align}
- &\nu=0,\qquad a>8h,                                      \label{static}\\
- &\text{or}\qquad a\ge 256h+8192\nu .                     \label{white}
-\end{align}
-For every even Gaussian initial state, every set of modes $A$,
-and every $\alpha>0$ there are constants $C_\alpha,c_\alpha>0$
-depending only on $\alpha$ and the rate bounds such that
-\begin{equation}\label{mainent}
- \E S_\alpha((\rho_t)_A)\le
- C_\alpha\big(|\partial A|+L^2 e^{-c_\alpha t}\big)
- \qquad (t\ge0).
+Let $A$ be any set of modes and $\partial A$ the bonds with exactly
+one endpoint in $A$. The state on $A$ is the restriction to its
+fermion algebra, or equivalently the partial trace after placing the
+modes of $A$ first in fermionic order. Entropies are in nats.
+We write $S_\alpha(\sigma)=\log\Tr\sigma^\alpha/(1-\alpha)$
+for $0<\alpha\ne1$ and $S_1(\sigma)=-\Tr\sigma\log\sigma$.
+
+\begin{theorem}[Trajectory area law]\label{area}
+Suppose $a>0$ and either
+\begin{equation}\label{chainrates}
+       \nu=0,\quad a>8h
+       \qquad\text{or}\qquad a\ge256h+8192\nu .
 \end{equation}
-Here $S_\alpha(\rho)=(1-\alpha)^{-1}\log\Tr\rho^\alpha$
-for $\alpha\ne1$ and $S_1$ is von Neumann entropy.
-In particular, the late-time expected half-chain entropy is bounded
-uniformly in $L$. For the whole chain, the time needed to reduce
-the expected entropy below a fixed positive tolerance is at most
-logarithmic in $L$.
+For every $\alpha>0$ there are $C_\alpha,c_\alpha>0$ depending
+only on the rate bounds and the order such that, for all $t\ge0$,
+\begin{align}
+ \E_\rho S_\alpha((\rho_t)_A)
+   &\le C_\alpha\bigl(|\partial A|+ |A|e^{-c_\alpha t}\bigr)
+                         &&\text{for even Gaussian inputs},\label{mainent}\\
+ \E_\rho S_\alpha((\rho_t)_A)
+   &\le C_\alpha\bigl(|\partial A|+ L e^{-c_\alpha t}\bigr)
+                         &&\text{for arbitrary inputs}.\label{generalent}
+\end{align}
+For arbitrary inputs and $\alpha\ge1/2$ we have the stronger bound
+\begin{equation}\label{expo}
+  \log\E_\rho \exp S_\alpha((\rho_t)_A)
+      \le C_\alpha\bigl(|\partial A|+|A|e^{-c_\alpha t}\bigr).
+\end{equation}
+For an initial occupation-basis vector the transients in
+\eqref{mainent} and \eqref{expo} may be omitted.
 \end{theorem}
 
-We use the fermionic restriction for nonconsecutive modes.
-For an initial pure state the half-chain quantity at $\alpha=1$
-is the usual bipartite entanglement. The constants in
-\eqref{static} and \eqref{white} are sufficient bounds. No claim
-about their optimality or the weak-monitoring phase is made.
+For example, taking $A$ to be the entire system shows that the time
+to reach any fixed mean entropy tolerance is at most logarithmic in
+$L$, uniformly over the initial state. For pure inputs the entropy of
+a half-chain measures bipartite entanglement. There is a simple check
+on the size dependence. With no hopping, only Poisson measurements,
+and a maximally mixed input, every unread site contributes $\log2$.
+The answer is exactly $|A|e^{-\mu t}\log 2$. Thus a volume term at
+finite times is necessary and the logarithmic timescale occurs even
+without hopping.
 
-Write $Z_j=1-2n_j$. An operator $O$ is odd at $j$ if
-$Z_jOZ_j=-O$ and even there if $Z_jOZ_j=O$. The main estimate
-does not require a Gaussian input. It applies to operators such
-as $c_i^*c_j$ that are odd at exactly two sites, including their
-entire Jordan--Wigner string.
+Write $Z_i=1-2n_i$. An operator $O$ is odd at $i$ if $Z_i O Z_i=-O$,
+and even there if $Z_i O Z_i=O$. An odd endpoint at the top of our
+expansion has to connect to another odd endpoint or reach the input.
 
-\begin{theorem}\label{coherence}
-Under the hypotheses on the rates in Theorem~\ref{area}, there
-are $u>1$ and $v>0$ independent of $L$ such that for every
-initial state and $\|O\|_\infty\le1$ odd at $i,j$ with $i\ne j$
-and even at all other sites,
+\begin{theorem}[Coherence]\label{coherence}
+Under \eqref{chainrates} with $a>0$ there are $u>1$ and $v>0$
+independent of $L$ such that for every initial state and
+$\|O\|_\infty\le1$ odd at $i,j$ with $i\ne j$ and even at every
+other physical site,
 \begin{equation}\label{coh}
-     \E |\Tr O\rho_t|\le u^{-|i-j|}+\tfrac{21}{20}e^{-vt}.
+  \E_\rho |\Tr O\rho_t|
+  \le \max\{u^{-|i-j|},\tfrac{21}{20}e^{-vt}\}.
 \end{equation}
-If $O$ is odd at just one physical site, the bound is $\tfrac{21}{20}e^{-vt}$.
-An arbitrary finite reference system may be included in the
-initial state and in $O$, with the dynamics acting trivially
-on it. Under \eqref{white} one may take
+For a test odd at one site and even at all others the bound is
+$\tfrac{21}{20}e^{-vt}$.
+An arbitrary finite spectator may be included in the state and the
+observable. Under the second bound in \eqref{chainrates} we may take
 $u=21/20$ and $v=(a/2)\log(21/20)$.
 \end{theorem}
 
-\paragraph{Relation to earlier work.}
-The proposed entanglement scaling at weak monitoring ranges from
-a logarithmic phase \cite{ABD} to eventual saturation with a
-very large correlation length \cite{PGM,FPBN,NVSS}. Fava, Piroli,
-Bernard and Nahum \cite[Sec.~V.A]{FPBN} specifically ask for
-a rigorous strong-monitoring area law at one flavor.
-Theorem~\ref{area} addresses this regime directly on the lattice,
-including their white-noise hopping. The Poisson protocol is
-the one studied in \cite{PGM}. The proof also accommodates the
-readout phase considered in \cite{NVSS} and a quadratic pairing
-term as in the symmetry setting of \cite{majorana}.
+\subsection{Graphs and initial states}
+The model makes sense on any finite simple graph on $L$ sites of
+maximum degree at most $\Delta$, where $\Delta\ge1$. Use the same
+local bounds on the edges and assume $a>0$ and either
+\begin{align}
+    &\nu=0,\qquad a>4\Delta h,                         \label{static}\\
+    &\text{or}\qquad a\ge512\Delta h+32768\Delta^2\nu. \label{white}
+\end{align}
+\begin{theorem}[Bounded degree]\label{graphs}
+Under \eqref{static} or \eqref{white}, the two coherence estimates of
+Theorem~\ref{coherence} hold with graph distance, $u^{-\infty}=0$,
+and the graph parameters in Section~\ref{params}. Theorem~\ref{area} holds at
+every order $\alpha\ge1/2$. For $0<\alpha<1/2$ it also holds if
+\begin{equation}\label{shellsum}
+ \sum_{i\in A} u^{-d(i,A^c)\,2\alpha/(1-2\alpha)}
+                    \le C|\partial A|.
+\end{equation}
+Constants may also depend on $\Delta$ and the constant in
+\eqref{shellsum}. In particular the estimates hold at all positive
+orders for finite subgraphs of any fixed-dimensional cubic lattice.
+The whole-system purification bound holds at all positive orders on
+every graph under these rate bounds.
+\end{theorem}
 
-Correlation bounds have long been used to control free-fermion
-entanglement \cite{Peschel,areaReview}. Here the correlation is
-computed in a normalized random state. The order of the absolute
-value and the expectation in \eqref{coh} is essential. A second
-distinction concerns the noise in the Hamiltonian. An expansion
-in the absolute Brownian increments would assign infinite total
-variation to a single bond in finite time. We instead average the
-norm of a whole record-dependent map before estimating the cost
-of using a bond.
+\paragraph{Why two-point estimates need more work.}
+Summing individual entries of a covariance matrix pays up to $L$
+times for a single row. Instead we test the whole row against one
+linear combination of Majorana operators, with the direction chosen
+after seeing the record. On a graph even the number of sites at a
+given distance can grow exponentially. We count a component a second
+time starting from a boundary edge, so that the choice of its source
+is already included in the count.
+
+A separate difficulty arises for an arbitrary initial state.
+Consider on four sites the pure state
+$(|0000\rangle+|1111\rangle)/\sqrt2$. Its two-point functions agree
+with those of the maximally mixed state, despite the four-site
+coherence. To treat such inputs take two copies on the same record.
+A local swap between the copies can be moved through a whole
+component. If it reaches neither the cut nor the beginning of the
+experiment, the swap disappears. This gives \eqref{expo}. To reach
+lower orders we continue the rotation implementing the swap to a
+real exponential. The resulting estimate tests how many modes of
+the record operator can still be occupied at once. It is the
+number of such modes that controls the cost of small eigenvalues.
+
+\paragraph{Relation to earlier work.}
+Proposed weak-monitoring behaviors include a logarithmic
+phase \cite{ABD} and eventual saturation at a very large scale
+\cite{PGM,FPBN,NVSS}. Fava, Piroli, Bernard and Nahum
+\cite[Sec.~V.A]{FPBN} ask for a rigorous area law at strong
+monitoring and one flavor. We address that regime directly on the
+lattice, including white-noise hopping. The all-rate question in
+\cite{B21} remains open here. The Poisson model appears in
+\cite{PGM}, the readout phase in \cite{NVSS}, and related symmetry
+classes with Majorana dynamics in \cite{majorana}. For work on the
+two-dimensional problem see \cite{CB}. L\'oio, De Luca, De Nardis
+and Turkeshi \cite{Loio} study purification times numerically in
+monitored fermion circuits, including logarithmic scaling in a
+purifying phase. Our bounds hold at finite times under the specified
+continuous-time dynamics.
+
+The Gaussian entropy formula is classical \cite{Peschel,areaReview}.
+The first version of this work bounded individual correlations on a
+chain and gave an $L^2$ transient for Gaussian inputs. The row
+estimate, boundary count and two-copy arguments are developed
+below. We give the precise scope of the accompanying Lean proofs
+in Section~\ref{checks}.
 
 \section{Records and trace norms}\label{law}
 
 \subsection{The linear evolution}
-Use the occupation basis, in site order. An even nearest-neighbor
-quadratic Hamiltonian is a two-site spin operator in this basis.
+Fix an ordering of the modes. For a set of sites we use its
+fermion algebra, generated by $c_i,c_i^*$ on those sites.
+In the occupation basis a bond joining nonconsecutive sites may
+carry a parity string. We will reorder the modes within each layer
+when taking tensor products.
 Write $H_0$ for a sum of one-site number potentials, $H_e$ for
 the deterministic terms on bonds $e$, and $B_{ek}$ for the
 self-adjoint noise coefficients there. The letter $k$ ranges
 over a finite list. We assume
 \[
- [H_e,Z_i Z_{i+1}]=[B_{ek},Z_i Z_{i+1}]=0\quad(e=\{i,i+1\}),
+ [H_e,Z_i Z_j]=[B_{ek},Z_i Z_j]=0\quad(e=\{i,j\}),
  \qquad
  \|H_e\|_\infty\le h,\quad \sum_k\|B_{ek}\|_\infty^2\le\nu .
 \]
-Coefficients may be bounded deterministic functions of time.
-For \eqref{static} we absorb diagonal one-site terms into $H_0$,
+Each $H_e$ and $B_{ek}$ is even and quadratic, with both modes on
+the edge. We include scalar multiples of the identity among the
+allowed quadratic terms. Coefficients may be bounded deterministic
+measurable functions of time.
+In the deterministic estimate \eqref{static} we first move all
+one-site and scalar terms into $H_0$ and measure $h$ afterwards,
 so $Z_i H_e Z_i=-H_e$ at each endpoint. A hopping term
-$Jc_i^*c_{i+1}+\bar Jc_{i+1}^*c_i$ and its pairing analogue
+$Jc_i^*c_j+\bar Jc_j^*c_i$ and its pairing analogue
 have this property. An isotropic complex hopping increment with
 $\E|\dd J|^2=\mathcal J\,\dd t$ is represented by the real and
 imaginary hopping matrices with coefficients
@@ -279,19 +354,31 @@ measure. On each record define the mixed difference
      \D_F=\sum_{G\subset F}(-1)^{|F|-|G|}\I_G,
        \qquad \I_E=\sum_{F\subset E}\D_F .
 \end{equation}
-For a fixed $F$, this difference factors over the connected
-components of the graph of $F$, including isolated sites.
-Indeed all operations on disjoint components factor, as do the
-choices of $G$. On a component $I$ of $r\ge2$ consecutive sites
-it is the mixed difference in the $r-1$ internal bonds. Denote
-this factor by $D_I$. On an isolated site it is $\I_i$.
+A connected component of $F$ will be called a block $I$.
+We record its actual edge set as well as its vertices. Write
+$k(I)$ for its number of edges. An isolated vertex forms a block
+with $k(I)=0$.
+
+Order the modes by blocks, transporting occupation basis vectors
+by the unitary induced by the permutation on exterior powers.
+For instance, the interchange of two occupied modes contributes
+a minus sign. In this order every even operation in a block acts
+on its own tensor factor. Increments from disjoint blocks are
+independent, so the stochastic propagator factors by the product
+rule, with zero cross variation between blocks. Since the
+permutation is fixed for all $G\subset F$, the alternating sum
+in \eqref{mobius} also factors. Denote the factors by $D_I$.
+On an isolated site this factor is $\I_i$. Local $Z_i$ and the
+projections $\Pi_i^\pm$ follow their sites under reordering.
+At the end of the layer we undo the permutation, at no cost in
+trace norm or in the presence of a spectator.
 
 \begin{lemma}\label{price}
 For each $R>1$ put
 \[
        \eta_R=\frac{\exp((2Rh+2R^2\nu)\tau)}{R-1}.
 \]
-Then $|D_I|_*\le\eta_R^{\,r-1}$. If $\nu=0$, one may instead
+Then $|D_I|_*\le\eta_R^{\,k(I)}$. If $\nu=0$, one may instead
 take $\eta=e^{2h\tau}-1$. In the latter case a two-site factor
 is a sum of a first-order term of norm at most $2h\tau$
 and a remainder of norm at most $e^{2h\tau}-1-2h\tau$.
@@ -300,7 +387,7 @@ endpoint, meaning that even becomes odd and odd becomes even.
 \end{lemma}
 
 \begin{proof}
-For each internal bond introduce a complex parameter $z_e$.
+For each chosen bond in $I$ introduce a complex parameter $z_e$.
 Multiply $H_e$ and $B_{ek}$ by $z_e$, using $z_e^2B_{ek}^2$
 in the It\^o drift. The holomorphic extension of the record map is
 \[
@@ -308,7 +395,7 @@ in the It\^o drift. The holomorphic extension of the record map is
 \]
 For $|z_e|\le R$, the mean squared norm of $K_z f$ is at most
 \begin{equation}\label{gron}
-          \exp\big((2Rh+2R^2\nu)(r-1)\tau\big)\|f\|^2.
+          \exp\big((2Rh+2R^2\nu)k(I)\tau\big)\|f\|^2.
 \end{equation}
 Indeed the drift in the squared norm from a deterministic
 bond is bounded above by $2|\Im z_e|h$ times the squared norm.
@@ -353,7 +440,7 @@ For $m_e$ occurrences of each bond, the sum over orders of
 the simplex volumes is $\tau^{\sum m_e}/\prod_e m_e!$.
 Each insertion costs at most $2h$ and each intervening
 instrument costs one. Keeping $m_e\ge1$ gives
-$(e^{2h\tau}-1)^{r-1}$. For one edge the term $m_e=1$
+$(e^{2h\tau}-1)^{k(I)}$. For one edge the term $m_e=1$
 flips both parities because $Z_iH_eZ_i=-H_e$ at each endpoint
 and on-site evolution preserves local parity. The sum over
 $m_e\ge2$ gives the stated remainder.
@@ -366,212 +453,317 @@ $\sqrt{\nu\tau}$ for small $\tau$. Sending $\tau$ to zero
 would make this price larger than the first-order gain
 $1-e^{-a\tau}$ from observing a single site.
 
-\section{Following one connected component}\label{component}
+\section{Following an odd endpoint}\label{component}
 
-Divide the evolution into $M$ layers of length $\tau$, starting
-for now at time zero. A cell is a site in a layer. Expand every
-layer by \eqref{mobius}, drawing a horizontal edge for each bond
-of its chosen subset. Maximal horizontal intervals, including
-singletons, are the components within that layer. At each interface,
-including the initial and final ones, insert
-$\id=\Pi_i^++\Pi_i^-$ at each site. Draw a vertical edge across
-the interface exactly for the odd choice. Edges at the initial
-and final interfaces end in external legs.
-
-The edge labels serve two purposes.
+Divide the interval into $M\ge1$ layers of length $\tau$.
+The first layer may have a different length in the product-state
+argument below. A cell is a site in a layer. Expand each layer by
+\eqref{mobius}, drawing the chosen horizontal bonds. At every
+interface, including the initial and final ones, insert
+$\id=\Pi_i^++\Pi_i^-$ at every site. Draw a vertical edge precisely
+for the odd choice. At the initial and final interfaces these edges
+end in external legs. Every retained summand has the following
+properties, after dropping zero terms.
 \begin{enumerate}
-\item A horizontal interval has an even total number of incident
-vertical edges, counting both its upper and lower sides.
-Indeed its map commutes with conjugation by the product of the
-$Z_i$ on the interval. This holds for every term of the mixed
-difference. Opposite total parities of input and output therefore
-give zero.
-\item The vertical edges at the final interface are precisely
-the odd sites of $O$. This follows by moving the projections
-across the trace, since they are self-adjoint for the trace
-pairing.
+\item Each block has an even total number of incident vertical edges
+on its two sides together. Its map commutes with simultaneous
+conjugation by the $Z_i$ on that block. Unequal total parities of
+input and output give zero.
+\item A test operator of definite local parities sees only the
+corresponding final legs. This follows by moving the final
+projections across the trace.
 \end{enumerate}
 
-Start at the final leg $i$. Retain its connected component $C$
-in the undirected graph of horizontal and vertical edges.
-Every horizontal interval encountered is retained in full.
-Specify the vertical choices on all its incident interfaces,
-including those at the two ends of the evolution. Denote by $b(C)$
-the number of horizontal edges in $C$ and by $m(C)$ the number
-of its horizontal intervals, counting one per visit to a distinct
-interval in a particular layer. At the bottom we do not
-prescribe the parity of the initial state.
+Fix a final odd leg at site $i$. Its connected component $C$ in the
+undirected spacetime graph specifies every visited block, including
+its exact horizontal edges, and every incident vertical label. When
+using the refined one-edge estimate of Lemma~\ref{price} also specify
+the term label on visited one-edge blocks. Denote by $b(C)$ the
+total number of horizontal bonds, counted with their layers, and by
+$m(C)$ the number of visited blocks. We count a block once even if
+several paths enter it.
 
-\begin{lemma}\label{resum}
-In \eqref{born}, the contribution grouped by a fixed $C$, with
-all terms outside $C$ summed before taking the absolute value,
-is bounded after integration by
+\begin{lemma}[Exterior summation]\label{resum}
+Fix the component at $i$ and sum all terms away from it, including
+all unspecified final labels. The resulting record map $D_C$
+satisfies
 \begin{equation}\label{cost}
-           W(C)=\prod_{I\subset C} w(I),\qquad
- w(I)=
- \begin{cases}
-     e^{-a\tau},& |I|=1,\\
-     \eta^{|I|-1},& |I|\ge2 ,
- \end{cases}
+ |D_C|_* \le W(C)=\prod_{I\subset C} w(I),\qquad
+  w(I)=\begin{cases}
+          e^{-a\tau}, & k(I)=0,\\
+          \eta^{k(I)},& k(I)>0 ,
+       \end{cases}
 \end{equation}
-where the product is over the retained horizontal intervals and
-$\eta$ is either applicable price in Lemma~\ref{price}. For a
-two-site factor in the deterministic case one may distinguish
-the first-order term and remainder, using their separate prices
-and parity rules.
+where the product is over visited blocks and $\eta$ is an applicable
+price from Lemma~\ref{price}. For the refined estimate use the
+individual prices of the labeled terms.
 \end{lemma}
+
 \begin{proof}
-All horizontal edges meeting a retained interval are determined.
-Those internal to it are present and those leaving it are absent.
-The remaining horizontal edges in that layer are unrestricted.
-Their mixed differences sum by \eqref{mobius} to the full
-instrument on the induced graph of the remaining sites. The
-unused vertical choices likewise sum to identities. A vertical
-interface from a retained cell to a cell outside $C$ has the
-even projection. Keeping this projection costs at most one.
+Every horizontal bond incident to a visited block is determined.
+In particular an unchosen chord joining two of its vertices must
+remain absent. All other bonds are unrestricted. Summing the mixed
+differences there restores the full instrument on the graph induced
+by the remaining vertices of that layer. Every unspecified vertical
+choice sums to the identity. At an interface from a visited cell to
+an unvisited one the label is fixed to be even. These sums are
+independent because every way to extend the free labels leaves
+the component of the root unchanged. We can include extensions
+annihilated by projections elsewhere.
 
-These sums can be taken independently. To see this, fixing
-the internal edges and all incident choices prevents any further
-edge from reaching $C$. Conversely any choices on the remaining
-edges preserve that component. Choices giving zero elsewhere
-by parity may be included. At the top one may keep the fixed
-parities of the other sites since all other projections vanish
-against $O$.
-
-The resulting map in each layer is a tensor product of retained
-interval maps and a full instrument on the remaining sites,
-with the specified interface projections. A retained singleton
-has at least one incident odd edge and therefore two, so
-\eqref{isolated} applies. Its lower projection is applied just
-once, either on its own or as part of that estimate. All other
-projections cost at most one. The inequalities for $|\cdot|_*$
-now give \eqref{cost}, even when sites were entangled across the
-intervals at the start of the layer. The final trace costs at
-most one by $\|O\|_\infty\le1$.
+After the reordering of Section~\ref{law} and the block factorization,
+the layer contains the visited maps and a full instrument on the
+remaining sites. A visited singleton has an incident odd edge, hence
+two by parity. Its lower projection can be included in
+\eqref{isolated}. We use each interface projection once, charging
+at most one for those left over. The tensor and composition bounds
+for $|\cdot|_*$ prove the assertion. They apply to arbitrary matrix
+inputs and allow entanglement across the blocks.
 \end{proof}
 
-A component with no initial leg must have an even number of
-final legs, by summing the parity rule over its intervals. Thus
-in the two-site problem it must reach $j$ if it avoids the
-initial interface. In this case $b(C)\ge |i-j|$. If $C$ reaches
-the initial interface, $m(C)\ge M$, since it visits every time
-layer. In the one-site problem it must reach that interface.
-This argument allows paths to reverse their time direction
-and includes cycles.
+Call a component \emph{initial} if it has an initial leg and
+\emph{closed} otherwise. An initial component visits every layer,
+so $m(C)\ge M$. For a closed component the parity rule, summed over
+its blocks, gives an even number of final legs. If the test has
+exactly two odd sites $i,j$, a contributing closed component thus
+has to contain both final legs, and $b(C)\ge d(i,j)$.
+For a single odd site there are no contributing closed components.
 
-\section{A dimension-independent count}
+\subsection{The entire row in a single test}\label{rowtest}
+Let $w_{2j-1}=c_j+c_j^*$ and $w_{2j}=i(c_j^*-c_j)$ be Majorana
+operators. They are self-adjoint unitaries with
+$w_r w_s+w_s w_r=2\delta_{rs}I$. For an index $r$ at $i\in A$,
+let $J$ be any set of Majorana indices outside $A$. We can include
+additional fermions with trivial dynamics in this complement. In
+the occupation order with these modes last, their Majoranas carry
+the physical parity string and are even at each physical site.
+Write
+\[
+ x_s(\xi)=\Im\Tr(w_r w_s \rho_t(\xi)),\quad s\in J,\qquad
+ W_y=\sum_{s\in J}y_s w_s,\quad y\in\R^J .
+\]
+The anticommutators give $W_y^2=\|y\|_2^2 I$ and
+$\|W_y\|_\infty=\|y\|_2$.
 
-Attach a factor $u>1$ to every retained horizontal edge and
-$e^{v\tau}$ to every retained interval. The sum of the resulting
-weights will be at most one. This simultaneous estimate records
-both distance traveled and memory of the initial condition.
+For every component at $i$ its output $D_C(\rho)$ is fixed before
+we choose $y$. We can omit all components incompatible with every
+test $w_r w_s$, $s\in J$. For a remaining closed component the
+second final leg is a physical site outside $A$ represented in $J$.
+Other final labels outside the component were summed in
+Lemma~\ref{resum}. This is important when the second endpoint
+varies. For almost every record, writing $p=\Tr\I(\rho)$, we have
+\[
+ p(\xi)\, y\cdot x(\xi)
+   =\sum_C \Im\Tr\big(w_r W_y D_C(\rho)(\xi)\big)
+   \le \|y\|_2\sum_C\|D_C(\rho)(\xi)\|_1 .
+\]
+The equality is simultaneous for all $y$ by linearity in finitely
+many coordinates. Set $y=x(\xi)$ and divide when the norm is
+positive. Integrating gives
+\begin{equation}\label{rowprice}
+              \E_\rho\|x\|_2 \le \sum_C W(C).
+\end{equation}
+The set of allowable components and their prices can be taken
+identical for the two possible source indices at $i$.
+
+\subsection{A single leg with a matrix input}
+Let $X$ be an arbitrary matrix on the physical sites and a finite
+spectator. If $w_r$ is physical, partial trace over the physical
+system gives
+\begin{equation}\label{amplified}
+ \int\!\left\|\Tr_{\rm phys}\left[(w_r\otimes I)
+    (K\otimes I) X (K^*\otimes I)\right]\right\|_1\dd\xi
+       \le \|X\|_1 \sum_{C\ {\rm initial}} W(C).
+\end{equation}
+Indeed partial trace contracts trace norm by duality, and its
+pairing with any spectator matrix forces exactly the one odd
+physical leg at the end. Now apply Lemma~\ref{resum}. This use
+of an unnormalized, possibly non-Hermitian input will be essential
+in Section~\ref{oneleg}.
+
+\section{Two ways to count a component}\label{count}
+
+Attach $u>1$ to each horizontal bond and $q^{-1}=e^{v\tau}>1$
+to each visited block. Write
+\[
+            P(C)=W(C)u^{b(C)}q^{-m(C)} .
+\]
+The first count starts at a final leg. The second count starts at an
+edge of the spatial boundary at a specified time. Both use the same
+prices on the same components.
+
+\subsection{A prescribed entry}
+For an incoming odd vertical edge, suppose the next block has $k$
+bonds on $r$ vertices. Then $r\le k+1$. One incident label is
+known and the other $2r-1$ have prescribed total parity. This leaves
+at most $2^{2r-2}\le4^k$ choices. For $k=0$ the continuation is
+forced. On the chain there are at most $k+1$ possible positions
+of a block with $k$ edges containing the entry site.
+
+On a graph of maximum degree $\Delta$, there are at most
+$(4\Delta)^k$ connected $k$-edge sets containing a prescribed
+vertex. Here is an encoding that retains cycles. Order each
+vertex's neighbors. Start a depth-first search at the given
+vertex. Each time an unused edge of the set is encountered, mark it
+and append a child in an ordered tree. Label the edge to this child
+by the neighbor number at the parent. Recurse upon first reaching a
+new vertex. If the vertex has been seen, leave the new child a leaf.
+Every edge occurs once. The tree and the neighbor labels recover
+the edge set by following its walks from the root. The tree contour
+has $2k$ binary steps, and the labels have at most $\Delta^k$
+possibilities.
+
+Put $x=16u\Delta\eta$ on the graph and $z=4u\eta$ on the
+chain. The sum of possible weighted prices for a new block is
+bounded respectively by
+\begin{align}
+ q^{-1}\left(e^{-a\tau}+\frac{x}{1-x}\right)
+                       &\quad(x<1),\label{gstep}\\
+ q^{-1}\left(e^{-a\tau}+\frac{1}{(1-z)^2}-1\right)
+                       &\quad(z<1).\label{cstep}
+\end{align}
+The second line uses $\sum_{k\ge1}(k+1)z^k$.
+For deterministic hopping there is a useful refinement of
+\eqref{gstep}. At first order on a single edge both site parities
+flip. The other label of the entry site is even and the two labels
+of the other site differ. Hence there are two choices at first
+order and at most four in the remainder. With $\eta=e^{2h\tau}-1$
+the refined single-step bound is
+\begin{equation}\label{detstep}
+ q^{-1}\left(e^{-a\tau}
+        +4u\Delta(e^{2h\tau}-1-h\tau)+\frac{x^2}{1-x}\right).
+\end{equation}
 
 \begin{lemma}\label{tree}
-If $4u\eta<1$ and
-\begin{equation}\label{treebound}
- e^{v\tau}\left[e^{-a\tau}+
-                 \sum_{r\ge2} r(4u\eta)^{r-1}\right]\le1,
-\end{equation}
-then for a prescribed starting leg
-\[
-       \sum_C W(C)\,u^{b(C)}e^{v\tau m(C)}\le1.
-\]
-With deterministic hopping the same conclusion holds on replacing
-the $r=2$ term inside the brackets by
-\begin{equation}\label{improved}
-          8uh\tau+8u(e^{2h\tau}-1-2h\tau).
-\end{equation}
-Here the sum includes the term labels on the visited two-site
-intervals when this refinement is used.
+If the applicable bound \eqref{gstep}, \eqref{cstep} or
+\eqref{detstep} is at most one, the sum of $P(C)$ over all
+components with a specified final leg is at most one.
+The same bound applies to the product of remaining prices for
+completions of any consistent partial exploration.
 \end{lemma}
 \begin{proof}
-Explore from the specified leg with a fixed ordering of pending
-odd edges. On entering a new interval we know one of its incident
-vertical edges is odd. If its length is $r$, there are at most
-$r$ possible positions containing the entry site. The remaining
-$2r-1$ vertical labels have prescribed total parity, hence at
-most $2^{2r-2}$ possibilities. Choices already specified by other
-intervals can only reduce the count. For a singleton there is
-exactly one possible continuation unless it is inconsistent.
-
-For precision, keep a list of discovered intervals and the
-specified labels, and a queue of odd edges leading out of them.
-A leg at the time boundary, or an edge whose destination has
-already been discovered, requires no new choice. Delete such
-entries, rejecting inconsistencies. If the queue is nonempty,
-process its first entry by the rule above. Reject intervals
-overlapping earlier ones or disagreeing with any previously
-fixed edge. Record their newly specified odd edges in the
-fixed order. The initial queue consists of the starting leg.
-Every connected configuration has a unique history in this
-exploration, including when it contains cycles.
-
-At a step requiring a new interval, the sum of the multiplied
-weights of its possible choices is bounded by the left side
-of \eqref{treebound}. Completed lists require no further
-weight. Induction on the number of undiscovered cells bounds
-the total completion weight of any partial list by one.
-For the refined count, at first order the leg on the other
-side of the entry site is even, and exactly one of the two
-legs on the neighboring site is odd. Thus there are two choices
-of labels for each of two positions. The remainder has at most
-four choices for each position. Lemma~\ref{price} gives
-\eqref{improved}.
+Keep an ordered queue of pending odd edges, initially the specified
+leg. An edge already matched, or one leading out to a time boundary,
+requires no new choice. Otherwise choose the entire next block and
+its incident labels. Reject conflicts with previously specified
+labels, overlapping blocks, or inconsistent edges. Enqueue the new
+pending edges in fixed order. Every complete component has a unique
+history, and no complete history strictly extends another. This
+remains true when different branches meet. There are at most $LM$
+new-block steps. Backward induction on the available steps gives
+the bound, since a finished history costs one to complete and the
+sum of the prices of the next choices is at most one.
 \end{proof}
 
-\begin{proof}[Proof of Theorem~\ref{coherence}]
-For \eqref{static} choose $u>1$ with $8uh<a$ and $v>0$
-with $v+8uh<a$. Use $\eta=e^{2h\tau}-1$. With
-\eqref{improved} the left side of \eqref{treebound} is
+\subsection{Choice of parameters}\label{params}
+For \eqref{static} take any $u>1$ with $4u\Delta h<a$, then take
+$0<v<a-4u\Delta h$. The expression in \eqref{detstep} is
 \[
-                    1+(v-a+8uh)\tau+O(\tau^2).
+                1+(v-a+4u\Delta h)\tau+O(\tau^2).
 \]
-It is less than one for every sufficiently small positive $\tau$,
-since the terms of order $r\ge3$ sum to $O(\tau^2)$.
-For any $t>0$ use $M$ equal layers with $\tau=t/M$ this small.
-A single finite partition suffices.
+Choose and fix $\tau>0$ small enough that the bound is below one,
+$x<1$ and $q^{-1}\le21/20$. The chain uses $\Delta=2$.
 
-For \eqref{white} take $\tau=2/a$, $R=32$,
-$u=e^{v\tau}=21/20$. Then $(2Rh+2R^2\nu)\tau\le1/2$.
-Consequently $\eta_R\le e^{1/2}/31<5/93$ and
-$4u\eta_R<7/31$. The left side of \eqref{treebound} is less than
+Under \eqref{white} take $\tau=2/a$, $R=64\Delta$,
+$u=q^{-1}=21/20$, $v=(a/2)\log(21/20)$. Then
+$(2Rh+2R^2\nu)\tau\le1/2$ and
 \[
-       \frac{21}{20}
-       \left(\frac17+\left(\frac{31}{24}\right)^2-1\right)<1 .
+ x\le \frac{16(21/20)\Delta e^{1/2}}{64\Delta-1}<\frac49 .
 \]
-Take $M=\lfloor t/\tau\rfloor$ such layers at the end of the
-time interval. The earlier part gives a random initial state
-to which the estimate applies conditionally and uniformly.
+Using $e^{-2}<1/7$ and $e^{1/2}<5/3$, \eqref{gstep} is less
+than $(21/20)(1/7+4/5)=99/100$. Under the second bound
+in \eqref{chainrates} use $R=32$ and the same $\tau,u,v$.
+Now $z<7/31$ and \eqref{cstep} is less than
+$(21/20)(1/7+(31/24)^2-1)=3271/3840$.
 
-For components avoiding the initial interface the horizontal
-weight gives a factor $u^{-|i-j|}$ upon removal. For those
-meeting that interface the time weight gives $e^{-v\tau M}$.
-By Lemmas~\ref{resum} and~\ref{tree} the sum is bounded by
-the sum of these two factors, with only the second factor
-for one odd site. Since $e^{-v\tau M}\le(21/20)e^{-vt}$ in
-both choices, this proves the theorem, including $M=0$ by
-the trivial norm bound.
+For general time use $M=\lfloor t/\tau\rfloor$ full layers at
+the end of the interval. Put
+\begin{equation}\label{temp}
+       T=q^M\le\tfrac{21}{20}e^{-vt}.
+\end{equation}
+For states, condition on the earlier fraction of the first
+interval. For a general matrix input apply its instrument first
+and integrate the input trace norm to the remaining layers.
+This costs at most the original trace norm.
+
+\begin{proof}[Proof of Theorem~\ref{coherence} and its graph extension]
+Every contributing component has
+$W(C)\le P(C)\max\{u^{-d(i,j)},T\}$ by the endpoint alternatives.
+For one odd site we have $W(C)\le P(C)T$. Apply
+Lemma~\ref{resum}, the Born cancellation \eqref{born}, and
+Lemma~\ref{tree}. For $M=0$ use trace-norm contraction directly.
+In particular the right-hand side of \eqref{amplified} is bounded
+by $T\|X\|_1$. This last assertion for $M=0$ also follows from
+contraction.
 \end{proof}
 
-For example, in the number-conserving model
-$G_{ij}(t)=\Tr(\rho_t c_i^*c_j)$ satisfies
-\[
-       \E |G_{ij}(t)|^2\le \E |G_{ij}(t)|
-         \le u^{-|i-j|}+\tfrac{21}{20}e^{-vt}
-         \qquad (i\ne j).
-\]
-The first inequality uses $|G_{ij}|\le1$. No stationarity
-hypothesis enters this estimate.
+For initial occupation-basis vectors an odd projection at the
+bottom annihilates the input density matrix. We include any
+initial fractional layer in the expansion. A visited singleton in
+that layer would require an odd bottom edge, so we can omit it.
+For other blocks the same prices are upper bounds since the
+fractional layer is shorter. We can keep $q^{-1}$ for every visit
+including visits to this first layer. In this case take $T=0$
+in the correlation and entropy estimates for that state. At
+$t=0$ this conclusion follows directly. The bound for arbitrary
+matrix inputs always uses \eqref{temp}.
 
-\section{From coherence to entropy}
+\subsection{A prescribed crossing}\label{boundary}
+Set $d_i=d(i,A^c)$ and $D_i=u^{-d_i}$, taking $D_i=0$ when
+there is no reachable site of $A^c$. For either source row at $i$,
+\eqref{rowprice} and Lemma~\ref{tree} yield
+\begin{equation}\label{maxrow}
+            \E_\rho\|x\|_2\le\max\{D_i,T\}.
+\end{equation}
+On the chain this will suffice. On general graphs the following
+summed estimate avoids a shell-volume loss at order one half and
+above.
 
-The argument so far used parity and locality. Gaussianity enters
-only now. We give the reduction also for mixed states, since a
+\begin{lemma}\label{charge}
+Use the graph parameters. There are numbers $b_i\ge0$ depending
+only on the allowed components such that for either row at $i$
+\begin{equation}\label{chargeformula}
+ \E_\rho\|x\|_2\le D_i b_i+T,\qquad
+ \sum_{i\in A} b_i\le B|\partial A|,\qquad
+ B=\frac{2x}{(1-x)(1-q)} .
+\end{equation}
+\end{lemma}
+\begin{proof}
+Sum $u^{d_i}W(C)$ over closed components with exactly two final
+legs, one at $i$ and the other outside $A$. Use this as $b_i$,
+with zero for the empty sum. The initial terms have total cost
+at most $T$. For $M=0$ and a general input simply take $b_i=0$.
+A component in the sum identifies $i$ uniquely from the labels
+of its two final legs. The choice of a Majorana coordinate at
+that site adds no label.
+
+Assign each such component to one horizontal boundary bond it uses
+and to the layer of that use, breaking ties by a fixed order.
+Number layers from the top, starting at one. For fixed bond and
+layer $\ell$, explore first the block containing the bond. Its
+position count is bounded by that for one prescribed endpoint of
+this bond. We can use either endpoint fixed in advance, even
+when the component approaches that bond from the other direction.
+There are at most $2^{2r-1}$ labelings with even total parity.
+This costs an extra factor of two compared to a prescribed
+vertical entry. For the deterministic split we can sum both
+term prices at this first block, even allowing all labelings for
+both. The sum of first prices is at most $2q^{-1}x/(1-x)$.
+By Lemma~\ref{tree} the remaining choices cost at most one in
+total. Every counted component reaches a final leg, hence
+$m(C)\ge\ell$, and it has $b(C)\ge d_i$. Thus
+$u^{d_i}W(C)\le q^\ell P(C)$. Sum over $\ell\ge1$ and over
+the boundary bonds to obtain \eqref{chargeformula}.
+\end{proof}
+
+\section{Entropy of a Gaussian trajectory}\label{gauss}
+
+For Gaussian inputs the size of a covariance row
+controls entropy without any factor for the length of the row. We include mixed states since a
 volume contribution from the initial entropy must be retained
 at finite times.
 
-Let $w_{2j-1}=c_j+c_j^*$ and $w_{2j}=i(c_j^*-c_j)$ be Majorana
-operators. They are self-adjoint unitaries. Put
+With the Majoranas of Section~\ref{rowtest} put
 \[
      C_{rs}=\tfrac12\Tr(\rho\, w_r w_s),\qquad
      \Gamma_{rs}=\tfrac i2\Tr(\rho [w_r,w_s]),
@@ -632,104 +824,880 @@ at every nonzero limiting vector. Since the physical evolution
 is even, the ancillary identity used here is the ordinary
 identity on the last $L$ sites in occupation order.
 
-\begin{proof}[Proof of Theorem~\ref{area}]
-On the purified trajectory write $B=A^c$, including the reference
-in $B$. From $C^2=C$ we have
+\subsection{From row norms to the cut}
+Set
 \[
-                   C_A(1-C_A)=C_{AB} C_{AB}^* .
+ \delta=\min(1,2\alpha),\qquad
+ D_\alpha=
+ \begin{cases}
+   2,&\alpha\ge1/2,\\
+   2^\alpha/(1-\alpha),&0<\alpha<1/2 ,
+ \end{cases}
+ \qquad K_\alpha=2^{-\delta}D_\alpha .
 \]
-Set $\delta=\min(1,2\alpha)$. There is $D_\alpha<\infty$ with
-$h_\alpha(x)\le D_\alpha [x(1-x)]^{\delta/2}$.
+The binary entropy in \eqref{entropy} satisfies
+$h_\alpha(y)\le D_\alpha[y(1-y)]^{\delta/2}$.
 For $\alpha\ge1/2$ use
-$h_\alpha(x)\le h_{1/2}(x)=\log(1+2\sqrt{x(1-x)})$
-and $D_\alpha=2$. For $\alpha<1/2$ use symmetry and
-$\log(1+y)\le y$ on the half interval $0\le x\le1/2$ to take
-$D_\alpha=2^\alpha/(1-\alpha)$. Hence
-\begin{equation}\label{entry}
- S_\alpha(\rho_A)\le
- \tfrac12 D_\alpha\Tr (C_{AB}C_{AB}^*)^{\delta/2}
- \le\tfrac12 D_\alpha\sum_{r\in A,\ s\in B}|C_{rs}|^\delta .
-\end{equation}
-The second inequality follows by concavity applied to the
-diagonal of the positive matrix and then by subadditivity of
-the scalar power $\delta/2$. The indices in this sum are
-Majorana indices.
+$h_\alpha(y)\le h_{1/2}(y)=\log(1+2\sqrt{y(1-y)})$.
+For $\alpha<1/2$ take $y\le1/2$ by symmetry, use
+$\log(1+y^\alpha)\le y^\alpha$ and $y\le2y(1-y)$.
+We use monotonicity in the order also for general density
+matrices. It follows from convexity of
+$s\mapsto\log\sum_{p_j>0}p_j^s$ for eigenvalues $p_j$, by taking
+secant slopes from $s=1$.
 
-For two different sites $w_rw_s$ is odd exactly there.
-If the second site belongs to the reference this product
-is odd at just one physical site. Apply Theorem~\ref{coherence}
-and Jensen's inequality. Writing $z=u^{-\delta}$, we obtain
+On the pure Gaussian extension let $B'$ denote the complement of
+$A$, including the reference modes. For each Majorana index $r$
+in $A$ write $x_r$ for the row of Section~\ref{rowtest} with
+all indices in $B'$ as targets. Since $C^2=C$,
 \[
- \E S_\alpha(\rho_A)
- \le 2^{1-\delta}D_\alpha\left[
-   \sum_{i\in A,\,j\in[1,L]\setminus A}z^{|i-j|}
-      +2L^2(21/20)^\delta e^{-\delta vt}\right].
+   C_A(I-C_A)=C_{AB'}C_{AB'}^*,\qquad
+   [C_A(I-C_A)]_{rr}=\tfrac14\|x_r\|_2^2 .
 \]
-There are four Majorana pairs per site pair. For each bond
-of $\partial A$ at most $d$ pairs at distance $d$ cross that
-bond with one endpoint in $A$ and the other outside.
-Charging each pair to a boundary bond on its path bounds the
-sum by $|\partial A|z/(1-z)^2$. This proves \eqref{mainent}.
+For a positive matrix $M$ and $0<p\le1$,
+$\Tr M^p\le\sum_r M_{rr}^p$. Indeed each diagonal entry is a
+convex combination of eigenvalues with weights given by the squared
+moduli of the diagonalizing unitary, and the column sums of these
+weights are one. Hence, summing over the $2|A|$ indices,
+\begin{equation}\label{entry}
+         S_\alpha(\rho_A)
+          \le\frac{K_\alpha}{2}\sum_{r\text{ in }A}
+                              \|x_r\|_2^\delta .
+\end{equation}
+We keep each Euclidean norm intact when taking expectations.
+
+\begin{proof}[Gaussian part of Theorems~\ref{area} and~\ref{graphs}]
+Define
+\begin{equation}\label{spatial}
+ \Bnd_\delta(A)=
+ \begin{cases}
+  |\partial A|/(u^\delta-1), &\text{chain},\\[2pt]
+  B|\partial A|, &\text{graph},\ \delta=1,\\[2pt]
+  \delta B|\partial A|+
+   (1-\delta)\displaystyle\sum_{i\in A} D_i^{\delta/(1-\delta)},
+                        &\text{graph},\ 0<\delta<1 .
+ \end{cases}
+\end{equation}
+We prove the explicit estimate
+\begin{equation}\label{clean}
+ \E_\rho S_\alpha((\rho_t)_A)
+       \le K_\alpha\bigl(\Bnd_\delta(A)+|A|T^\delta\bigr).
+\end{equation}
+Apply Jensen's inequality to each row in \eqref{entry}. On the
+chain \eqref{maxrow} bounds the resulting power by
+$D_i^\delta+T^\delta$. Assign each site of finite $d_i$ to the
+first crossing on a shortest route to the complement. For each
+crossing there is at most one assigned site at each distance
+$1,2,\ldots$, on the $A$ side. The geometric sum gives the first
+line of \eqref{spatial}.
+
+On the graph use \eqref{chargeformula}. At $\delta=1$ the bound
+uses only $D_i\le1$. For $\delta<1$ we have
+\[
+ (D_i b_i+T)^\delta
+   \le (D_i b_i)^\delta+T^\delta
+   \le \delta b_i+(1-\delta)D_i^{\delta/(1-\delta)}+T^\delta
+\]
+by subadditivity and weighted arithmetic-geometric mean. Summing
+over the two rows at each site proves \eqref{clean}. In a subgraph
+of the cubic lattice of dimension $d$, sites assigned to a crossing
+at distance $n$ lie in a box with at most $(2n+1)^d$ sites.
+This proves \eqref{shellsum} by geometric summation against a
+polynomial. On any graph of the given degree the corresponding
+count is at most $(\Delta-1)^{n-1}$ for $n>1$, and one for $n=1$,
+so $u^{\delta/(1-\delta)}>\Delta-1$ also suffices.
+If $A$ is the whole system there is no crossing and all $D_i=0$.
+The claims follow using \eqref{temp} or the occupation-input
+argument after Lemma~\ref{tree}.
 \end{proof}
 
-\begin{corollary}\label{productinitial}
-For every initial occupation-basis vector, \eqref{mainent} holds
-without the transient term, uniformly over all times.
-For deterministic hopping at any fixed $a>8h$, one may take
-any $1<u<a/(8h)$ in the spatial estimate when $h>0$.
-\end{corollary}
+\section{Transport in two copies}\label{doubled}
+
+Here is a reason to use two copies of \emph{the same} record.
+Swapping a subsystem between two copies of a vector produces a
+matrix whose trace norm measures its order-$1/2$ entropy. We can
+implement the swap, up to a parity phase, by commuting rotations.
+If all final legs of a closed component are swapped, those rotations
+cancel. With a real exponential in place of a rotation the same
+calculation gives information about much smaller eigenvalues.
+
+\subsection{The conserved operator}
+Vectorize a matrix $X$ as $\sum_{ij}X_{ij}|i\rangle\otimes|j\rangle$.
+Write $\|\cdot\|_\pi$ for its trace norm, the sum of Schmidt
+coefficients between copies. Each copy may contain its own
+spectator. In particular a product vector has norm equal to the
+product of its two Hilbert norms. Act by $K\otimes K$, which
+corresponds to $X\mapsto KXK^{\mathsf T}$. The map on the right
+of $X$ is now the adjoint of $\bar K$. The rank-one argument of
+Section~\ref{law} applies unchanged. So do the estimates for mixed
+differences, including the split on a single deterministic edge.
+In the Cauchy argument use $K_z\otimes K_z$ and the squared-norm
+bound on each factor. The first-order generator is now
+$-i(H_e\otimes I+I\otimes H_e)$, which again flips the two labels.
+The projections are $(I\pm Z_j\otimes Z_j)/2$.
+
+Use the two-copy operator of Bravyi \cite[Lemma~1]{Bravyi},
+\[
+ G_j=w_{2j-1}\otimes w_{2j-1}+w_{2j}\otimes w_{2j},\qquad
+ G_D=\sum_{j\in D}G_j,\qquad G=G_{\{1,\ldots,L\}} .
+\]
+These summands commute, including the two terms at each site.
+On an even label $G_j$ vanishes. On an odd label it equals
+$2w_{2j-1}\otimes w_{2j-1}$. Indeed
+$w_{2j}=i w_{2j-1} Z_j$. The operators preserve all the labels.
+A quadratic exponential $K$ on a set $D$ satisfies
+\begin{equation}\label{conserve}
+   (K\otimes K)G_D=G_D(K\otimes K)
+\end{equation}
+and commutes in two copies with every $G_j$ off $D$. For the
+first assertion, conjugation acts on the Majoranas in $D$ by a
+complex orthogonal matrix, by the commutator rule and the
+anticommutators. This also follows by differentiating on
+quadratic generators. The second assertion uses evenness.
+The identity extends by limits to occupation projections and
+the continuous evolution of Section~\ref{gauss}, hence by linearity
+to mixed differences and their first derivatives. It holds for
+each block separately. Orthogonal changes of all Majoranas also
+preserve $G$.
+
+Tarabunga \cite[Secs.~III--IV]{Bell} uses the spectrum of this
+operator to study fermionic non-Gaussianity by Bell sampling.
+Leone and Bittel \cite{LB} study a related pure-state monotone
+based on the Frobenius norm of the covariance. Here the needed
+information is spatial. The generator restricted to a single block
+moves through its recorded evolution by \eqref{conserve}, even if
+the sites of that block change from layer to layer.
+
+\begin{lemma}[Marking components]\label{mark}
+In the two-copy expansion consider $e^{zG_A}$ at the final time,
+where $z$ is real or purely imaginary. At a component $C$ write
+$F_C$ for its final odd sites. Its mark is
+\[
+                  e^{z G_{F_C\cap A}}-I .
+\]
+The expansion is a sum over families of distinct compatible
+marked components, including the empty family. Once the marked
+components have been fixed, everything else sums to the exterior
+instrument as in Lemma~\ref{resum}. A mark on a component with
+$F_C\subset A$ can be moved to any interface, replacing $F_C$ by
+the set of odd edges of $C$ there. In particular such a mark
+vanishes if an interface has no edges of $C$.
+
+Suppose that at a chosen position each mark can be applied at
+cost $l(C)$ in $\|\cdot\|_\pi$ on its prescribed labels. Then,
+for a vector $X$ in the two copies,
+\begin{equation}\label{marked}
+ \int\|e^{z G_A}(K\otimes K)X\|_\pi\,\dd\xi
+      \le\|X\|_\pi\exp\left(\sum_C l(C)W(C)\right).
+\end{equation}
+Components with vanishing mark have zero cost.
+\end{lemma}
+
 \begin{proof}
-Every component hitting the initial interface has an odd
-projection there and therefore annihilates the initial density
-matrix. To use this fact with Brownian hopping we must include the
-initial fractional layer in the expansion.
+With all layer and parity labels fixed, $e^{zG_A}$ is the product
+over components of the identity plus the displayed mark.
+Expanding this product selects the family. Compatibility means the
+components can occur together in one labeled term. Their visited
+blocks are disjoint and every label touching any of them is fixed.
+Thus the remaining labels can be summed freely. This is the
+exterior summation of Lemma~\ref{resum} for the union of the
+visited cells. Terms that vanish at other blocks can be included
+in the sum.
 
-For deterministic hopping take only equal sufficiently small
-layers as before. For Brownian hopping use length $\tau=2/a$
-except at the initial layer of length $\tau'\le\tau$.
-In that layer every incident bottom label is even. A visited
-singleton would require an odd bottom label and gives zero.
-For intervals of length at least two the bound of
-Lemma~\ref{price} with $\tau'$ is no larger than with $\tau$.
-Thus the exploration with $v=0$ still has total weight at most
-one. All contributing components connect the two final legs.
-The initial state is pure, so the entropy argument uses only
-physical site pairs.
+For a full mark, apply \eqref{conserve} at all blocks of $C$ in
+one layer. The even labels contribute zero to the generator.
+Its sum at the upper odd sites therefore passes to its sum at
+the lower odd sites. The same holds for the exponential minus
+the identity. Other blocks commute with this operation, even
+when their sites intervene in the occupation ordering. Marks
+from different components commute at common interfaces. This
+proves the movement assertion one layer at a time.
+
+On any prescribed odd set the local operators used by a mark
+are products of unitaries in the two copies or linear combinations
+of such products. We can bound their norm at the chosen interface
+without reinserting any parity projections. In particular they
+preserve every label. A singleton cost in \eqref{isolated} uses
+its lower odd projection. If a mark intervenes there, the lower
+label is still odd and the singleton has the same bound on that
+subspace. Equivalently extend each $G_j$ on a prescribed odd label
+by $2w_{2j-1}\otimes w_{2j-1}$ on the full space and commute the
+projections past this extension. Tensoring within each layer and
+composing between layers gives the product of $l(C)W(C)$ over
+the family. Dropping incompatibilities bounds the sum by
+$\prod_C(1+l(C)W(C))$, giving \eqref{marked}. When only complete
+layers at the end are used, the earlier evolution contracts the
+integrated norm, as in the argument for \eqref{temp}.
 \end{proof}
 
-\section{Verification on two layers}
+\subsection{An exponential moment of the entropy}\label{swap}
 
-The accompanying program \texttt{check.py} tests the resummation
-in Lemma~\ref{resum} using integer arithmetic. Each of two layers
-on three sites contains two neighboring real hopping rotations
-with cosine $3/5$ and sine $4/5$, followed by diagonal readout
-with entries proportional to $2,3$ or $3,2$. We clear the common
-denominators also for disabled gates. Fix a final parity and a
-record. There are $4^2$ horizontal choices, $8$ initial parity
-labels and $8$ intermediate ones. The program expands all of
-them. For each rooted component it compares the sum of its
-terms with a direct calculation leaving all exterior bonds on
-and retaining exactly the prescribed interface projections.
-The total is also compared to the original evolution.
+Use the following constant for a prescribed boundary crossing:
+\begin{equation}\label{bdryprice}
+ B_*=
+ \begin{cases}
+  2z/((1-z)^2(1-q)),&\text{when using \eqref{cstep}},\\[2pt]
+  2x/((1-x)(1-q)),&\text{when using \eqref{gstep} or \eqref{detstep}} .
+ \end{cases}
+\end{equation}
+Here $z=4u\eta$ again denotes the chain parameter.
 
-Two final parities and four records give 8,192 labeled patterns
-in 2,616 groups. The program checks the necessary endpoint and
-distance conditions on every nonzero group. It separately checks
-the local label count through length ten and the rational upper
-bound $3271/3840$ in the Brownian estimate. The tests concern
-the finite expansion and constants. They use no sampling of
-continuous trajectories.
+\begin{proposition}\label{expent}
+For any initial density matrix and $\alpha\ge1/2$,
+\begin{equation}\label{moment}
+ \E_\rho \exp S_\alpha((\rho_t)_A)
+       \le \exp\big(2 B_*|\partial A|+2|A|T\big).
+\end{equation}
+For occupation-basis vectors one may use $T=0$.
+\end{proposition}
+\begin{proof}
+First assume the density matrix commutes with total parity.
+Purify it to a unit vector $\Psi$ of fixed even parity by giving
+the spectator the corresponding parity in an eigenbasis of the
+input. Put the modes of $A$ first. The normalized output vector
+$\Phi$ on a record has the same total parity.
+
+Let $R_A=e^{i\pi G_A/4}$. On two occupation strings it exchanges
+their $A$ parts. To compute its phase, consider the $d$ positions
+in $A$ at which the two strings differ. Each contributes $i$ for
+the flip, times the sign of the number of preceding differences
+from its two parity strings. The total phase is
+$i^d(-1)^{d(d-1)/2}$, equal to $1$ for even $d$ and $i$ for odd
+$d$. This is a local phase on the first copy \emph{after} the
+exchange, since its new parity is $(-1)^d$. It leaves the Schmidt
+coefficients between copies unchanged.
+
+If $\Phi$ has Schmidt coefficients $s_i$ across the cut of $A$
+against everything else, its two copies after the ordinary exchange
+have coefficients $s_i s_j$ across the copies. Consequently
+\[
+       \|R_A(\Phi\otimes\Phi)\|_\pi
+             =(\textstyle\sum_i s_i)^2=\exp S_{1/2}((\rho_t)_A).
+\]
+Each unnormalized vector contributes $\sqrt p$ with
+$p=\Tr K\rho K^*$, so the record integral on the left of
+\eqref{marked} for $X=\Psi\otimes\Psi$ is exactly the desired
+physical expectation at order $1/2$.
+
+On prescribed odd labels the rotation is a product of flips
+times a phase, hence a mark costs at most two. Initial components
+with a final leg in $A$ have total weight at most $|A|T$ by
+Lemma~\ref{tree}. A closed component with nonzero mark must have
+a final leg on each side of the cut. Charge it to one crossing
+and one layer exactly as in Lemma~\ref{charge}. That proof
+with the factor $u^{d_i}$ omitted counts each such component
+once regardless of the number of final legs. On the chain a
+block of $k$ edges containing a specified bond has at most
+$k$ positions. Its first-step sum over $k\ge1$ is at most
+$2q^{-1}\sum_{k\ge1}k z^k=2q^{-1}z/(1-z)^2$. Summation over
+layers gives \eqref{bdryprice}. Apply \eqref{marked} and
+monotonicity in the order. When $M=0$ use $S_{1/2}\le |A|\log2$
+directly. For occupation-basis inputs the argument with the
+initial fractional layer still works since the two input strings
+coincide.
+
+Finally average an arbitrary input with its total parity conjugate.
+All $K$ commute with total parity, so this keeps $p$ unchanged.
+The reduced output becomes the average with its conjugate by
+$Z_A=\prod_{i\in A} Z_i$. Concavity and unitary invariance of
+$\Tr\sqrt{\cdot}$ show that the order-$1/2$ entropy can only
+increase. This proves the bound for every input.
+\end{proof}
+
+In particular for $s\ge0$, the probability of exceeding
+$2 B_*|\partial A|+2|A|T+s$ at order $1/2$ or above is at most
+$e^{-s}$. The estimate concerns the conditional state itself,
+including the randomness of its normalization.
+
+\subsection{A real exponential and the thinnest interface}
+
+Let
+\begin{equation}\label{scale}
+ \lambda=\min\{\log u,v\tau\}>0,\qquad
+ \theta=M\lambda/4,\qquad r=e^{-M\lambda/6}.
+\end{equation}
+In particular $e^{-2\theta}=r^3$ and $0<r\le1$.
+
+\begin{lemma}\label{boost}
+For any two unit vectors $\Psi,\Theta$, including spectators,
+\begin{equation}\label{realcost}
+ \int\|e^{\pm\theta G}(K\otimes K)(\Psi\otimes\Theta)\|_\pi\,\dd\xi
+                    \le \exp(2Lr^3).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Take $A$ to be the whole system. For each marked component let $d$
+be the minimum number of its odd edges at any of the $M+1$
+interfaces. By Lemma~\ref{mark} we need only $d\ge1$, and can put
+the mark at a minimizing interface. There, each local exponential
+is the sum of $\cosh(2\theta)$ times the identity and $\pm\sinh(2\theta)$
+times a product of unitaries. The cost of the mark is at most
+$2e^{2\theta d}$.
+
+In every layer at least $d$ sites are visited. A visited block
+with $k$ edges has at most $1+k$ sites, whence
+$m(C)+b(C)\ge Md$. It follows that
+\[
+   2e^{2\theta d} W(C)
+     \le 2P(C)e^{(2\theta-M\lambda)d}
+     \le 2P(C)r^3 .
+\]
+Sum over the possible final legs using Lemma~\ref{tree}, and
+then use \eqref{marked}. For $M=0$ we have $\theta=0$ and integrated
+contraction suffices.
+\end{proof}
+
+The minimum over interfaces matters here. A component may have
+many legs at the top and just one at an earlier time. Charging a
+large real exponential for every top leg would lose the decay
+from visiting many layers.
+
+\section{A filter on individual modes}\label{nong}
+
+At orders below one half the sum of Schmidt coefficients leaves
+too much freedom in the tail of the spectrum. To see what has to
+be controlled, consider singular values $1$ and $n$ copies of
+$1/n$, with an overall normalization to unit Euclidean norm.
+Their sum stays bounded while the sum of their $2\alpha$ powers
+diverges for $\alpha<1/2$. We will use \eqref{realcost} to
+bound an exponential moment of the number of occupied modes in
+a basis chosen from the record operator itself.
+
+\subsection{Normal form, including projections}
+Call a unitary a change of Majorana basis if its conjugation on the
+Majoranas is a real orthogonal transformation. Both orientations
+are allowed. Plane rotations are implemented by exponentiating
+multiples of $w_a w_b$, $a\ne b$, and conjugation by one Majorana
+has negative determinant.
+
+\begin{lemma}\label{form}
+Almost everywhere on the records with $K\ne0$ there are changes
+of Majorana basis $U,V$, numbers $0\le r_j\le1$ and a scalar
+$s=\|K\|_\infty$ such that
+\begin{equation}\label{svd}
+ K=s U D V^*,\qquad D=\prod_{j=1}^L(1-n_j+r_j n_j).
+\end{equation}
+These choices may be made measurably.
+\end{lemma}
+
+\begin{proof}
+Start with a product of invertible quadratic exponentials.
+Conjugation by each factor and its adjoint preserves the complex span
+of the Majoranas, by the commutator rule for quadratics. Put
+$B=K^*K$. On matrices with the Hilbert--Schmidt inner product,
+$X\mapsto BXB^{-1}$ is positive definite and self-adjoint.
+Its logarithm is $X\mapsto[\log B,X]$, as is seen in the matrix
+units of an eigenbasis of $B$. The logarithm still preserves the
+Majorana span by finite-dimensional spectral calculus.
+
+The matrix of $[\log B,\cdot]$ on that span is purely imaginary by
+taking adjoints, and skew-symmetric by differentiating the
+anticommutators. It is the commutator of a self-adjoint quadratic
+with the Majoranas. Indeed
+$[w_a w_b,w_c]=2(\delta_{bc}w_a-\delta_{ac}w_b)$ for $a\ne b$.
+The remaining part of $\log B$ commutes with every Majorana and
+is scalar since the monomials span the full matrix algebra.
+An orthogonal normal form of the associated real skew matrix,
+with signs chosen so the vacuum has the highest eigenvalue, gives
+$B^{1/2}=sVDV^*$. The polar unitary $KB^{-1/2}$ also preserves
+the Majorana span, so $U=KB^{-1/2}V$ works.
+
+Each occupation projection is a limit of invertible quadratic
+exponentials, for example $1-n_j=\lim_{b\to\infty}e^{-b n_j}$.
+The product approximation in Section~\ref{gauss} therefore puts
+$K$ almost surely in the closure of the products just considered.
+The unitaries preserving the Majorana span form a compact set,
+and $[0,1]^L$ is compact. This proves \eqref{svd} by passage to
+a subsequence. To make the choice measurable, use nested finite
+closed covers of the compact parameter space with diameters
+tending to zero. Within each chosen set take the first child whose
+continuous image under $(U,V,r)\mapsto UDV^*$ contains $K/s$.
+Each test is membership in a compact set. The selected sets
+shrink to a measurable choice.
+\end{proof}
+
+Write $p=\Tr K\rho K^*$ and use only $p>0$ under $\PP_\rho$.
+For $J\subset\{1,\ldots,L\}$ let $|J\rangle$ have exactly the
+occupations in $J$. Put
+\[
+ p_J=\langle J|U^*\rho_t U|J\rangle,\qquad
+ N=\sum_J |J|p_J,\qquad P=U|\varnothing\rangle
+                         \langle\varnothing|U^* .
+\]
+Thus $N$ counts the expected excitations above a pure Gaussian
+state chosen from $K$ alone. The state can depend on the entire
+record. Even at a degeneracy any choice given by Lemma~\ref{form}
+will do.
+
+\subsection{Exponential control of occupied modes}
+
+A small probability of many excitations could still contribute a
+large entropy at low order. We control all the occupation
+probabilities at once. The following is a physical expectation
+for the given input $\rho$, including when its rank is one.
+
+\begin{proposition}\label{occupations}
+With $r,\theta$ as in \eqref{scale},
+\begin{equation}\label{genfn}
+       \E_\rho \sum_J p_J(1+r^{-1})^{|J|}
+                   \le e^{6Lr},\qquad \E_\rho N\le 9Lr .
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Purify $\rho$ to $\Psi$ and suppress identities on the spectator.
+For $J$ a subset of the modes, put
+\[
+ \pi_J=\sum_{B\supset J}p_B,\qquad
+ A_J=V\left(\prod_{j\in J}^{\longrightarrow} c_j\right)V^*,
+ \qquad \psi=K\Psi,\qquad \varphi_J=K A_J\Psi ,
+\]
+using increasing index order for all products. The second vector
+is obtained by emptying the modes in $J$ \emph{before} applying
+the filter in \eqref{svd}. For example, a term with input
+occupations $B\supset J$ now pays the singular ratios on
+$B\setminus J$ alone. The resulting sets $B\setminus J$ are
+distinct. Thus, in the output basis $U$, these modes are empty
+in $\varphi_J$ and
+\begin{equation}\label{empty}
+             \|\varphi_J\|^2\ge p\pi_J.
+\end{equation}
+This uses no division by a singular ratio.
+
+We first show the recordwise estimate, with Hilbert norms,
+\begin{equation}\label{compareboost}
+  p\pi_J\,c^{|J|}
+    \le \tfrac12\sum_{\pm}
+              \|e^{\pm\theta G}(\psi\otimes\varphi_J)\|_2,
+       \qquad c=\sqrt{\cosh(4\theta)} .
+\end{equation}
+Pass to coordinates given by $U$ in both copies, which leaves
+$G$ invariant. To evaluate the squared norm on the right we need
+$e^{\pm 2\theta G}$ between vectors with $J$ empty in the second
+copy. At site $j\in J$ its local factor compresses to
+\[
+                      (1-n_j)+\cosh(4\theta)n_j
+\]
+on the first copy. The odd power of the flip drops out since
+it would fill the second site. A product of flips at distinct
+sites of $J$ also drops out, and the remaining exponential
+$e^{\pm2\theta G_{J^c}}$ preserves both occupation labels at
+each site of $J$. Keep just the positive contribution with
+$J$ fully occupied in the first copy. Calling this projection
+of the two-copy vector $Y$, we have
+\[
+ \|e^{\pm\theta G}(\psi\otimes\varphi_J)\|_2^2
+       \ge c^{2|J|}\|e^{\pm\theta G_{J^c}}Y\|_2^2,\qquad
+ \|Y\|_2^2=p\pi_J\|\varphi_J\|^2 .
+\]
+The product of the two norms involving $Y$ is at least
+$\|Y\|_2^2$ by Cauchy--Schwarz, since the two positive
+exponentials are inverse to each other. Taking the arithmetic
+mean and using \eqref{empty} proves \eqref{compareboost}.
+
+The operator $A_J$ depends on the record, while \eqref{realcost}
+requires fixed input vectors. For $k=|J|$ expand
+$A_J=\sum_{|I|=k} a_{JI}w_I$ in ordered words of $k$ distinct
+Majoranas. There are no lower degrees. The factors are mutually
+anticommuting linear forms, so their product equals its
+antisymmetrization, which cancels all repeated indices. Each
+coefficient has absolute value at most one by orthonormality of
+the words for normalized trace and $\|A_J\|_\infty\le1$.
+
+Let $Y_I$ be the mean over the two signs of the $\pi$-norms in
+\eqref{realcost} for $\Theta=w_I\Psi$, evaluated before
+integration, and set $Y_*=\sum_I r^{|I|} Y_I$. Since the Hilbert
+norm is bounded by the $\pi$-norm, \eqref{compareboost} gives
+\[
+    p\pi_J c^k\le\sum_{|I|=k} Y_I\le r^{-k}Y_*,
+    \qquad \int Y_*\,\dd\xi\le (1+r)^{2L}e^{2Lr^3}.
+\]
+Summing over $J$ now gives
+\begin{align*}
+ \E_\rho \sum_B p_B(1+r^{-1})^{|B|}
+   &=\E_\rho \sum_J r^{-|J|}\pi_J\\
+   &\le (1+1/(c r^2))^L(1+r)^{2L}e^{2Lr^3}\le e^{6Lr}.
+\end{align*}
+Indeed $c\ge e^{2\theta}/\sqrt2=r^{-3}/\sqrt2$.
+Jensen's inequality under the joint law of the record and $B$
+gives $\E_\rho N\le6Lr/\log(1+r^{-1})\le 9Lr$.
+\end{proof}
+
+\subsection{Row estimates under the original law}
+Suppose $\E_\rho N\le L\varepsilon$ for a positive
+$\varepsilon$. We will also use this implication with a
+different value of $\varepsilon$ in Section~\ref{oneleg}.
+
+For any density matrix the covariance $\Gamma$ is a real skew
+contraction. Indeed $(I-i\Gamma)/2$ is positive by the Gram
+representation $\tfrac12\Tr(\rho w_r w_s)$, and its complex
+conjugate is its complement. The covariance $\Gamma^P$ of $P$ is
+orthogonal. In the $U$ basis the diagonal two-dimensional block
+of $\Gamma$ is the corresponding vacuum block times
+$1-2\Tr(\rho_t U n_j U^*)$. Consequently
+\[
+ \langle\Gamma,\Gamma^P\rangle_{\Frob}=2L-4N,\qquad
+ \|\Gamma-\Gamma^P\|_{\Frob}^2\le8N .
+\]
+Write $x_r^P$ for the rows tested across the physical cut on $P$ and
+$x_r$ for those on the actual output. The squared lengths of all
+their differences sum to at most $8N$.
+Take $\beta=\min(\alpha,1/2)$, so $\delta=2\beta$. By
+\eqref{entry}, the triangle inequality and subadditivity of the
+$\delta$ power,
+\begin{align}
+ \E_\rho S_\beta(P_A)
+ &\le \frac{K_\beta}{2}\sum_{r\text{ in }A}\E_\rho\|x_r\|_2^\delta
+       +\frac{K_\beta}{2}(2|A|)^{1-\beta}(8L\varepsilon)^\beta
+                                                              \nonumber\\
+ &\le K_\beta\bigl(\Bnd_\delta(A)+|A|T^\delta\bigr)
+               +D_\beta L\varepsilon^\beta.                  \label{proxy}
+\end{align}
+The first line uses concavity across rows and then across records.
+The second uses \eqref{maxrow} or \eqref{chargeformula} for the
+actual input, for which no Wick identity was used. This distinction
+keeps the probability measure fixed.
+
+\subsection{From occupation weights to Schmidt coefficients}
+
+\begin{lemma}\label{sumvectors}
+For $0<\beta\le1/2$ we have
+\begin{equation}\label{sumcost}
+ S_\beta((\rho_t)_A)\le S_\beta(P_A)+
+  \frac{1}{1-\beta}\log\left(
+                 \sum_J 2^{(1-\beta)|J|}p_J^\beta\right).
+\end{equation}
+\end{lemma}
+\begin{proof}
+For a bipartite vector with coefficient matrix $Y$, put
+$F_b(Y)=\sum_j s_j(Y)^b$, with $s_j$ the singular values.
+For $0<b\le1$, $F_b$ is subadditive.
+Here is a short argument. For $t>0$,
+\[
+  \sum_j\min\{s_j(Y),t\}
+      =\inf_Z\{\|Y-Z\|_1+t\rank Z\}.
+\]
+Truncating the singular value decomposition gives one direction.
+For a rank-$k$ approximation, the min--max principle on the
+kernel of $Z$ gives $s_{j+k}(Y)\le s_j(Y-Z)$. This gives the
+other direction. The infimum is subadditive by adding the two
+approximants. For $0<b<1$, integrate against
+$b(1-b)t^{b-2}\dd t$ on $(0,\infty)$ to get $F_b$.
+For $b=1$ use the trace-norm triangle inequality.
+
+Purify $\rho_t$ by an ordinary auxiliary space on the complement
+side of the cut. The vector takes the form
+$\sum_J U|J\rangle\otimes\chi_J$, with $\|\chi_J\|^2=p_J$.
+For a normalized vector $F_{2\beta}$ equals the trace of the
+$\beta$th power of its reduced state. The vector $U|J\rangle$ is
+obtained from $U|\varnothing\rangle$ by $|J|$ Majorana flips up to
+a sign. In the ordering with $A$ first, each transformed Majorana
+can be written
+\[
+            c\,W_A\otimes I+d\,Z_A\otimes W_{A^c},
+       \qquad c,d\ge0,\quad c^2+d^2=1 ,
+\]
+where $Z_A=\prod_{i\in A}Z_i$ and the nonzero terms involve
+normalized real linear combinations of Majoranas on the indicated
+side. These are unitaries. This formula follows by separating the
+coefficients on the two sets, keeping the parity string for the
+second set. A flip thus increases $F_{2\beta}$ by at most the
+factor $c^{2\beta}+d^{2\beta}\le 2^{1-\beta}$.
+Adding the vectors over $J$ by the same subadditivity, with the
+factor $p_J^\beta$ from $\chi_J$, proves \eqref{sumcost}.
+\end{proof}
+
+\begin{proof}[Arbitrary-input part of Theorems~\ref{area} and~\ref{graphs}]
+Apply \eqref{proxy} with $\varepsilon=9r$. To estimate the
+remaining term in \eqref{sumcost} put $z=1+r^{-1}$.
+H\"older's inequality with exponents $1/\beta$ and $1/(1-\beta)$
+gives
+\begin{align*}
+ \sum_J 2^{(1-\beta)|J|}p_J^\beta
+   &=\sum_J(p_J z^{|J|})^\beta
+                     (2z^{-\beta/(1-\beta)})^{(1-\beta)|J|}\\
+   &\le\left(\sum_J p_J z^{|J|}\right)^\beta
+             (1+2 z^{-\beta/(1-\beta)})^{L(1-\beta)}.
+\end{align*}
+Take logarithms, divide by $1-\beta$ and average. By Jensen's
+inequality and Proposition~\ref{occupations} this costs at most
+\[
+           \frac{6\beta Lr}{1-\beta}
+              +2L z^{-\beta/(1-\beta)}\le 8Lr^\beta .
+\]
+Thus with $\beta=\min(\alpha,1/2)$ and $\delta=2\beta$,
+\begin{equation}\label{twocopy}
+ \E_\rho S_\alpha((\rho_t)_A)
+  \le K_\beta\bigl(\Bnd_\delta(A)+|A|T^\delta\bigr)
+         +(9^\beta D_\beta+8)Lr^\beta .
+\end{equation}
+The definition of $M$ gives
+$r\le e^{\lambda/6}\exp(-\lambda t/(6\tau))$.
+This and \eqref{temp} prove \eqref{generalent}. At orders
+$\alpha\ge1/2$ Proposition~\ref{expent} gives the sharper regional
+estimate and the exponential moment.
+\end{proof}
+
+\section{An alternative using a single odd site}\label{oneleg}
+
+The argument with two copies used the whole component expansion.
+Here we give a separate criterion for Gaussian instruments for which
+only the single-site estimate is available. It also gives control
+of the singular ratios themselves. Assume
+$\int K^*K\,\dd\xi=I$, the normal form \eqref{svd}, and the
+bound \eqref{amplified} with right side $T\|X\|_1$, for some
+$0<T\le1$. Use the definitions of $p,p_J,N,P$ from
+Section~\ref{nong}.
+
+\begin{proposition}[One-leg transfer]\label{transfer}
+For every input density matrix, with $T$ as above,
+\begin{equation}\label{totals}
+ \E_\rho N\le L\varepsilon,\qquad
+ \E_\rho\sum_{j=1}^L r_j\le L\varepsilon,\qquad
+ \varepsilon=\min\{1,\sqrt{2L}\,T\}.
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+On one mode $D=\operatorname{diag}(1,r)$, the flip
+$w=\left(\begin{smallmatrix}0&1\\1&0\end{smallmatrix}\right)$
+satisfies $DwDw=rI$. Its two diagonal entries dominate both those
+of $rD^2$ and those of $DnD$. This simple identity also works at
+$r=0$.
+
+For a Majorana index $a$ of mode $j$, let $U_a=Uw_a U^*$,
+$V_a=Vw_a V^*$ and let $D_{\widehat j}$ omit mode $j$ in $D$.
+Spectator parity strings cancel in the double flip. Therefore
+\begin{equation}\label{flip}
+ K^*U_a K V_a=s^2 r_j V D_{\widehat j}^2 V^*
+       \ \ge\ r_j K^*K,\qquad
+ K^*U_a K V_a\ \ge\ K^*U n_j U^* K .
+\end{equation}
+Both inequalities are in positive semidefinite order. Since both
+Majoranas flip the occupation, the sum
+$H=\sum_a\Tr(K^*U_a K V_a\rho)$ dominates each of
+$2p\sum_j r_j$ and $2pN$.
+
+Set $m=2L$ and
+$M_{ab}=\Tr(w_a K w_b\rho K^*)$. The changes of basis give
+$H=\sum_{a,b}Q_{ab} M_{ab}$ for a real orthogonal $m$ by $m$
+matrix $Q$, possibly varying with the record. Cauchy--Schwarz on
+each row gives $H\le\sum_a(\sum_b |M_{ab}|^2)^{1/2}$.
+To integrate this bound, take the auxiliary matrix
+\[
+     X=\sum_{b=1}^m w_b\rho\otimes |b\rangle\langle1|.
+\]
+Here $|b\rangle$ is an orthonormal basis of a spectator of dimension
+$m$. We have $X^*X=m\rho^2\otimes|1\rangle\langle1|$, hence
+$\|X\|_1=\sqrt m$. Partial trace in \eqref{amplified} produces
+the column with entries $M_{ab}$ for the chosen row $a$.
+Its trace norm is its Euclidean norm, so
+\[
+        \int H\,\dd\xi\le m\sqrt m\,T.
+\]
+Dividing by two and using $\dd\PP_\rho=p\,\dd\xi$ proves
+\eqref{totals}, with the cap at one following from $N,\sum r_j\le L$.
+In particular no estimate on a likelihood ratio between initial
+states is required.
+\end{proof}
+
+\subsection{A degree bound for the occupation weights}
+\begin{lemma}\label{exterior}
+Let $q_J=s^2\langle J|V^*\rho V|J\rangle/p$ on records with
+$p>0$. Then $p_J=q_J\prod_{j\in J}r_j^2$ and for every $0\le k\le L$
+\begin{equation}\label{powmean}
+              \E_\rho\sum_{|J|=k}q_J\le\binom{2L}{k}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+The identity is immediate from \eqref{svd}. For $J$ with $k$ modes
+let $V_J$ be the ordered product of $V_{2j-1}$ for $j\in J$.
+This takes $V|J\rangle$ to $V|\varnothing\rangle$ up to a sign.
+Since the latter is a top right singular vector,
+\[
+       p q_J\le\Tr(K V_J\rho V_J^* K^*).
+\]
+We must account for the dependence of $V_J$ on the record.
+Write $w_I$ for ordered Majorana products of degree $k$ indexed
+by $k$-subsets of $\{1,\ldots,2L\}$. The coefficients of $V_J$
+in the $w_I$ are rows of the $k$th exterior power of the orthogonal
+basis change. Indeed the distinct transformed Majoranas
+anticommute, so their product equals its antisymmetrization.
+Expanding yields the minors of the basis change and eliminates
+repeated indices. These rows are orthonormal by Cauchy--Binet.
+Applying the resulting contraction to the list of Hilbert--Schmidt
+vectors $K w_I\sqrt\rho$ gives, record by record,
+\[
+   p\sum_{|J|=k} q_J
+       \le \sum_{|I|=k}\|K w_I\sqrt\rho\|_{\Frob}^2 .
+\]
+Each summand integrates to one over the full reference space by
+trace preservation and unitarity of $w_I$. Integrate the left side
+over $p>0$ only. This also covers $k=0$.
+\end{proof}
+
+\begin{proposition}\label{alternative}
+Under the hypotheses of this section, for
+$\beta=\min(\alpha,1/2)$, $\delta=2\beta$ and $\varepsilon$
+as in \eqref{totals}, suppose further that
+\[
+ \tfrac12\sum_{i\text{ in }A}\E_\rho\|x_i\|_2^\delta\le \mathcal H_A
+\]
+for the actual output rows across the cut. Then
+\[
+  \E_\rho S_\alpha((\rho_t)_A)
+       \le K_\beta \mathcal H_A +(D_\beta+6)L\varepsilon^\beta.
+\]
+\end{proposition}
+\begin{proof}
+Let $\beta=\min(\alpha,1/2)$ and use $\varepsilon$ from
+\eqref{totals}. It is positive by hypothesis. Apply H\"older's inequality to the sum in
+\eqref{sumcost} with powers $1/\beta$ and $1/(1-\beta)$,
+writing $p_J^\beta=(q_J\varepsilon^{|J|})^\beta
+  \prod_{j\in J}(r_j^2/\varepsilon)^\beta$.
+The excess over $S_\beta(P_A)$ is bounded by
+\begin{align}
+ &\frac{\beta}{1-\beta}
+       \log\left(\sum_J q_J\varepsilon^{|J|}\right)
+  +\sum_{j=1}^L
+       \log\left(1+2(r_j^2/\varepsilon)^{\beta/(1-\beta)}\right).
+                                                        \label{holder}
+\end{align}
+By Jensen's inequality and \eqref{powmean}, the mean of the first
+term is at most
+$2L\beta\log(1+\varepsilon)/(1-\beta)
+ \le 2L\varepsilon^\beta$.
+For $0<b\le1$ and $x\ge0$, $\log(1+x)\le x^b/b$ by integrating
+$1/(1+x)\le x^{b-1}$. With $b=1-\beta$, the mean of the other
+term is at most
+\[
+ \frac{2^{1-\beta}}{1-\beta}\varepsilon^{-\beta}
+    \E_\rho\sum_j r_j^{2\beta}
+       \le 4L\varepsilon^\beta ,
+\]
+where we used concavity and \eqref{totals}. The logarithms are
+integrable since $\sum_J q_J\varepsilon^{|J|}
+\ge\varepsilon^L\sum_J p_J=\varepsilon^L$, and the upper bounds
+are integrable. Monotonicity in the order and the first line of
+\eqref{proxy} give the result.
+\end{proof}
+
+For our component expansion $\mathcal H_A=\Bnd_\delta(A)+|A|T^\delta$
+works. At fixed rate bounds the factor $L\varepsilon^\beta$ here
+can be as large as $2^{\beta/2}L^{1+\beta/2}T^\beta$. The two-copy
+argument avoids this extra power of $L$.
+
+\section{An exact one-site comparison}\label{benchmark}
+
+The no-hopping example admits a further check with continuous
+readout. Put $\kappa=\gamma\cos^2\phi$. For a maximally mixed input
+and no bonds, let $s_\alpha(t)$ be the expected entropy of one
+site. The mean entropy of $A$ is $|A|s_\alpha(t)$. With
+$\kappa=0$ we found $s_\alpha(t)=e^{-\mu t}\log 2$.
+For $\kappa>0$ let $Y$ be a centered normal variable of variance
+$\kappa t$. The one-site amplitudes in Section~\ref{law} give
+\begin{equation}\label{onesite}
+ s_\alpha(t)=e^{-at}\E g_\alpha(Y),\qquad
+ g_\alpha(y)=\cosh y\, h_\alpha\left(\frac{e^y}{2\cosh y}\right).
+\end{equation}
+Indeed a clock ring makes the occupation certain. Given no ring,
+the Born density is $e^{-\kappa t/2}\cosh Y$ and the two posterior
+weights are proportional to $e^{\pm Y}$. For the corresponding qubit
+integral without feedback see \cite[Eqs.~(66)--(69)]{TCW}.
+
+There is a change of asymptotic behavior at exactly the order where
+the linear row estimate becomes available. As $t\to\infty$,
+\[
+ s_\alpha(t)\sim
+ \begin{cases}
+ \displaystyle
+ \frac{e^{-at}}{\sqrt{2\pi\kappa t}}\int_{\R}g_\alpha(y)\,\dd y ,
+                     &\alpha>1/2,\\[5pt]
+ e^{-at},            &\alpha=1/2,\\[3pt]
+ \displaystyle
+ \frac{1}{1-\alpha}
+       e^{-(\mu+2\alpha(1-\alpha)\kappa)t}, &0<\alpha<1/2 .
+ \end{cases}
+\]
+For the first line the smaller probability is of order
+$e^{-2|y|}$. The binary entropy is $O(e^{-2\alpha|y|})$ for
+$1/2<\alpha<1$, and $O((1+|y|)e^{-2|y|})$ for $\alpha\ge1$.
+Thus $g_\alpha$ is integrable, and dominated convergence applies
+after extracting the normalizing factor of the Gaussian density.
+At order one half, $g_{1/2}(y)=\cosh y\log(1+1/\cosh y)$ is
+bounded by one and tends to one at either infinity. Write
+$Y=\sqrt{\kappa t}\,Z$ with $Z$ standard normal and apply
+bounded convergence. Below one half set $b=1-2\alpha>0$. By
+the small-probability expansion,
+$g_\alpha(y)e^{-b|y|}\to1/(2(1-\alpha))$. This ratio is bounded.
+By symmetry, integrate first on $Y\ge0$ and complete the square
+in the factor $e^{bY}$. The resulting normal variable has mean
+$b\kappa t$ and variance $\kappa t$, so its probability of any
+fixed left half-line tends to zero. This gives
+$\E g_\alpha(Y)\sim e^{b^2\kappa t/2}/(1-\alpha)$, proving the
+last line.
+
+\section{Verification and scope}\label{checks}
+
+The accompanying Lean development checks finite and analytic
+implications in the proof. Its inputs include the grouped maps,
+their record-norm bounds, and the association of components with
+bounded explorations and spatial or temporal endpoints. Given these
+data it proves the history sum, the boundary count from restarted
+searches, the passage from linear tests to expected row powers,
+and the spectral entropy estimate from a Hermitian compression of a
+projection. It includes the deterministic small-step argument and
+the explicit bounds used with Brownian hopping.
+
+For the two-copy argument, Lean checks the sum over compatible
+families given their costs, the cost at the minimum interface, and
+the implication from marked-expansion bounds and the swap identity
+to the entropy moment. It also checks the generating-function
+estimate from fixed-word comparisons, the occupation and entropy
+bounds from that moment, and the alternative using \eqref{totals}
+and \eqref{powmean}. The physical constructions remain in the
+paper. These include the stochastic estimates, the actual
+component decomposition and its encoding, the Gaussian and
+Schmidt identities, the normal form of $K$, the movement of
+marks, and the operator comparisons supplying the inputs. The
+repository lists the hypotheses of the main formal results.
+
+There are three finite tests with integer arithmetic.
+\texttt{check.py} checks a prescribed pair of final parity
+patterns on two layers of a three-site chain. It compares the
+exterior summation with all 8,192 labeled terms across four
+records and the two final patterns. The program
+\texttt{check\_graph.py} uses a triangle. It includes a pairing
+rotation and a bond with an intervening fermion sign. The test
+leaves the final labels away from the root free. It verifies
+the grouped maps, including 1,080 nonzero groups with an omitted
+chord. It then checks the marked expansion, including families
+with multiple marks, for both the swap and a real exponential,
+and compares the latter at the final and minimum interfaces.
+The same program checks the tree encoding on all rooted connected
+edge sets of the complete graph on five vertices.
+
+Finally \texttt{check\_modes.py} uses three four-mode instruments
+with rotated singular bases. It includes zero singular ratios,
+ties, zero-weight records, a coherent superposition of vacuum and
+full occupation, and an input with a spectator. It checks
+completeness, the two flip identities per mode, the degree bound,
+and 3,072 instances of the squared-norm comparison for the two
+opposite real exponentials. These are finite tests of the formulas.
 
 \needspace{8\baselineskip}
 \section*{Acknowledgment}
-The author set the research objective and requested complete
-arguments and reproducible checks. Astra, an OpenAI Codex assistant,
-selected the strong-monitoring problem, reviewed the literature,
-developed the parity expansion, norm and entropy estimates,
-and wrote the paper and verification program.
+The author set the research objective and requested stronger
+results, complete arguments and reproducible checks. Astra,
+an OpenAI Codex assistant, selected the strong-monitoring problem,
+reviewed related work, developed the component expansion, row
+estimates, two-copy argument and singular-mode bounds, and wrote
+the manuscript, Lean proofs and test programs.
 
 \begin{thebibliography}{99}
 \raggedright
+\setlength{\itemsep}{6bp}
+\setlength{\parsep}{0pt}
 \bibitem{ABD}
 O. Alberton, M. Buchhold and S. Diehl,
 \emph{Entanglement transition in a monitored free fermion
@@ -776,5 +1744,38 @@ I. Poboiko, P. P\"opperl, I. V. Gornyi and A. D. Mirlin,
 \emph{Theory of free fermions under random projective measurements},
 Phys. Rev. X \textbf{13} (2023), 041046.
 \href{https://arxiv.org/abs/2304.03138}{arXiv:2304.03138}.
+
+\bibitem{B21}
+Open Quantum Problems, \emph{Area law for monitored free
+fermions at every measurement rate},
+\href{https://openquantumproblems.com/p/B21}{problem B21}.
+
+\bibitem{CB}
+K. Chahine and M. Buchhold,
+\emph{Entanglement phases, localization and multifractality
+of monitored free fermions in two dimensions},
+\href{https://arxiv.org/abs/2309.12391}{arXiv:2309.12391} (2023).
+
+\Needspace{12\baselineskip}
+\bibitem{Loio}
+H. L\'oio, A. De Luca, J. De Nardis and X. Turkeshi,
+\emph{Purification timescales in monitored fermions},
+\href{https://arxiv.org/abs/2303.12216}{arXiv:2303.12216} (2023).
+
+\bibitem{TCW}
+C. Teo, J. Combes and H. M. Wiseman,
+\emph{Global versus local optimality in feedback-controlled qubit
+purification: new insights from minimizing R\'enyi entropies},
+\href{https://arxiv.org/abs/1312.1015v2}{arXiv:1312.1015v2} (2014).
+
+\bibitem{Bell}
+P. S. Tarabunga, \emph{Fermionic non-Gaussianity via Bell sampling:
+monotones and efficient quantum algorithms},
+\href{https://arxiv.org/abs/2606.05066}{arXiv:2606.05066} (2026).
+
+\bibitem{LB}
+L. Leone and L. Bittel, \emph{Fermionic entropy: an efficiently
+measurable strong monotone for non-Gaussianity},
+\href{https://arxiv.org/abs/2607.29670}{arXiv:2607.29670} (2026).
 \end{thebibliography}
 \end{document}

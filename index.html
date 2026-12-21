@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>An area law for free fermions under strong local monitoring · Zirun Nie</title>
-<meta name="description" content="A uniform bound on trajectory entanglement in one dimension under diffusive or Poisson monitoring, including white-noise hopping. Exponential decay of conditional coherence and purification from mixed Gaussian initial data.">
+<meta name="description" content="A strong-monitoring area law for free fermions with arbitrary initial states. Exponential entropy moments, all positive Rényi orders on chains and lattices, and logarithmic purification time. Includes Lean 4 proofs of the quantitative implications.">
 <meta name="citation_title" content="An area law for free fermions under strong local monitoring">
 <meta name="citation_author" content="Nie, Zirun">
-<meta name="citation_publication_date" content="2026/12/19">
+<meta name="citation_publication_date" content="2026/12/22">
 <meta name="citation_pdf_url" content="https://ghoulrabbit.github.io/monitored-fermion-area-law/paper.pdf">
 <meta name="citation_technical_report_institution" content="Qiuzhen College, Tsinghua University">
 <link rel="canonical" href="https://ghoulrabbit.github.io/monitored-fermion-area-law/">
@@ -29,31 +29,49 @@ nav a:first-child:hover{background:#183d39}
 a:focus-visible{outline:3px solid #ec9f2e;outline-offset:.25rem}
 [lang=zh]{font-family:'Songti SC','SimSun',serif;line-height:1.9}
 footer{margin-top:2.6rem;overflow-wrap:anywhere;border-top:1px solid #bdcdc8;padding-top:.65rem}
+
+li{margin:.4rem 0}li span{color:#526861;white-space:nowrap;font: .85rem system-ui}
+code{font-size:.9em}blockquote{margin:1rem 0;padding-left:1.2rem;border-left:2px solid #95b5ac}
 </style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"ScholarlyArticle","name":"An area law for free fermions under strong local monitoring","author":{"@type":"Person","name":"Zirun Nie","affiliation":{"@type":"CollegeOrUniversity","name":"Qiuzhen College, Tsinghua University"}},"url":"https://ghoulrabbit.github.io/monitored-fermion-area-law/","version":"2.0","datePublished":"2026-12-19","dateModified":"2026-12-22","description":"A strong-monitoring area law for free fermions with arbitrary initial states. Exponential entropy moments, all positive Rényi orders on chains and lattices, and logarithmic purification time. Includes Lean 4 proofs of the quantitative implications.","encoding":{"@type":"MediaObject","contentUrl":"https://ghoulrabbit.github.io/monitored-fermion-area-law/paper.pdf","encodingFormat":"application/pdf"},"keywords":["measurement-induced entanglement","monitored free fermions","area law","strong monitoring","B21","quantum trajectories","fermionic Gaussian states","Rényi entropy","自由费米子面积律","量子监测"]}</script>
 </head>
 <body><main>
 <header>
-<div class="series">Quantum many-body dynamics · Preprint 1.0</div>
+<div class="series">Quantum many-body dynamics · Preprint 2.0</div>
 <h1>An area law for free fermions under strong local monitoring</h1>
-<p>Zirun Nie · Qiuzhen College, Tsinghua University<br>19 December 2026</p>
+<p>Zirun Nie · Qiuzhen College, Tsinghua University<br>22 December 2026</p>
 </header>
-<nav aria-label="Paper and reproducibility">
+<nav aria-label="Paper and verification">
 <a href="paper.pdf">Read the paper</a>
 <a href="paper.tex">Source</a>
-<a href="https://github.com/GhoulRabbit/monitored-fermion-area-law/tree/v1.0">Version 1.0</a>
-<a href="https://github.com/GhoulRabbit/monitored-fermion-area-law/blob/v1.0/check.py">Exact tests</a>
+<a href="https://github.com/GhoulRabbit/monitored-fermion-area-law/tree/v2.0">Version 2.0</a>
+<a href="https://github.com/GhoulRabbit/monitored-fermion-area-law/blob/v2.0/lean/README.md">Lean proofs</a>
+<a href="checks.txt">Exact checks</a>
 </nav>
-<h2>Is there a rigorous area law for monitored free fermions at strong monitoring?</h2>
-<p>Yes for the single-flavor chain specified here. The question is posed in <a href="https://arxiv.org/abs/2407.08045">Fava, Piroli, Bernard and Nahum, Sec. V.A</a>. For nearest-neighbor deterministic or white-noise hopping and sufficiently strong diffusive or Poisson occupation measurements, the expected conditional entanglement satisfies an area law at every positive Rényi order, including the von Neumann entropy.</p>
-<p>For occupation-basis initial vectors the bound holds uniformly in time. Arbitrary mixed Gaussian inputs contribute an exponentially decaying transient. For ordinary deterministic hopping of amplitude J, a sufficient per-site rate for projective readout alone is greater than 8|J|. These are sufficient rates. The weak-monitoring part of <a href="https://openquantumproblems.com/p/B21">problem B21</a> remains open.</p>
-<h2>How are correlations estimated after conditioning?</h2>
-<p>The proof bounds the average absolute coherence directly. Retaining the measurement records cancels the Born normalization. Local parity then selects one connected set of spacetime cells. Summing its exterior restores a normalized quantum instrument. A complex parameter on each bond controls the contribution of a whole interval of Brownian hopping.</p>
-<h2 lang="zh">监测下的自由费米子能严格证明面积律吗？</h2>
-<p lang="zh">一维单组分自由费米子在足够强的局域监测下，平均轨迹纠缠熵满足面积律。证明覆盖确定跃迁、白噪声跃迁、连续读出和泊松投影。任意混合高斯初态的附加项随时间指数衰减。弱监测情形仍待解决。</p>
+<h2>Is there an area law for free fermions under strong monitoring?</h2>
+<p>Yes, under the explicit rate bounds below. The strong-monitoring question is raised by <a href="https://arxiv.org/abs/2407.08045">Fava, Piroli, Bernard and Nahum in Section V.A</a>. The question at all positive rates in <a href="https://openquantumproblems.com/p/B21">B21</a> remains open here.</p>
+<p>On an open chain let <i>h</i> bound the norm of a deterministic bond and <i>ν</i> bound the sum of squared norms of its Brownian coefficients. With Poisson rate μ, diffusive strength γ and phase φ, put <i>a</i> = μ + γ cos²(φ)/2. Sufficient conditions are <i>a</i> &gt; 8<i>h</i> for deterministic hopping, or <i>a</i> ≥ 256<i>h</i> + 8192<i>ν</i> with <i>a</i> &gt; 0 when Brownian hopping is included.</p>
+<p>For any initial density matrix and every positive Rényi order α, there are constants independent of the size <i>L</i> and of the set of sites <i>A</i> such that</p>
+<blockquote>E S<sub>α</sub>(ρ<sub>A</sub>) ≤ C (|∂A| + L e<sup>−ct</sup>).</blockquote>
+<p>Here |∂A| counts the edges crossing the cut. For even Gaussian inputs |A| replaces L. At orders at least one half, log E exp(S<sub>α</sub>) satisfies this regional estimate for every input. The paper also gives graph conditions, a logarithmic time bound for purification to fixed mean entropy, and the change in the single-site asymptotics at order one half.</p>
+<h2>Inside the proof</h2>
+<p>Two copies see the same measurement record. A rotation exchanging their observed regions cancels on closed components away from the boundary. Its real exponential measures the contribution from many occupied singular modes, which can matter even when their total probability is small.</p>
+<ul>
+<li><a href="paper.pdf#page=2">Trajectory area law on a chain</a> <span>p. 2</span></li>
+<li><a href="paper.pdf#page=3">Coherence and bounded-degree graphs</a> <span>p. 3</span></li>
+<li><a href="paper.pdf#page=9">Exterior summation and the row estimate</a> <span>p. 9</span></li>
+<li><a href="paper.pdf#page=13">A boundary crossing as the root</a> <span>p. 13</span></li>
+<li><a href="paper.pdf#page=18">Exponential moment via a swap</a> <span>p. 18</span></li>
+<li><a href="paper.pdf#page=19">A real exponential at a sparse interface</a> <span>p. 19</span></li>
+<li><a href="paper.pdf#page=21">Occupied modes in the singular basis</a> <span>p. 21</span></li>
+<li><a href="paper.pdf#page=24">An alternative one-site criterion</a> <span>p. 24</span></li>
+<li><a href="paper.pdf#page=27">One-site asymptotics and verification</a> <span>p. 27</span></li>
+</ul>
 <h2>Verification</h2>
-<p>Run <code>python check.py</code> with standard Python 3 for the exact finite checks, including all 8,192 patterns in the two-layer experiment. The continuous-time estimates are proved in the paper. Compile <code>paper.tex</code> twice with XeLaTeX using Times New Roman and TeX Gyre Termes Math.</p>
-
-<footer>
-<p>Zirun Nie (2026). <cite>An area law for free fermions under strong local monitoring</cite>. Preprint, version 1.0. <a href="https://github.com/GhoulRabbit/monitored-fermion-area-law/tree/v1.0">https://github.com/GhoulRabbit/monitored-fermion-area-law/tree/v1.0</a></p>
-<p>The author set the research objective and requested explicit proofs and reproducible checks. Astra, an AI assistant from OpenAI, selected the problem, developed the constructions and proofs, reviewed the literature, wrote the manuscript, and prepared the finite checks.</p>
-</footer></main></body></html>
+<p>The <a href="lean/verification.txt">Lean audit</a> covers 42 modules of quantitative implications with explicit hypotheses. The stochastic construction and physical identifications are proved in the paper. Download the <a href="https://codeload.github.com/GhoulRabbit/monitored-fermion-area-law/zip/refs/tags/v2.0">v2.0 source archive</a> to run the formal verification and three exact tests. Compare against the <a href="SHA256SUMS">manifest</a>.</p>
+<section lang="zh"><h2>强监测下自由费米子的纠缠熵是否满足面积律？</h2>
+<p>在给定的充分条件下成立。对开放链和固定维立方格的有限子图，结论覆盖任意初态和所有正的 Rényi 阶数。对半阶及以上，还能在一般有界度图上控制熵的指数矩。将两份系统置于同一条测量记录下，可以直接估计小概率激发对熵的贡献。任意正监测率的 B21 问题仍然开放。</p></section>
+<footer><p>Zirun Nie (2026). An area law for free fermions under strong local monitoring. Version 2.0, 22 December 2026. <a href="https://github.com/GhoulRabbit/monitored-fermion-area-law/tree/v2.0">v2.0</a></p>
+<p><a href="CITATION.cff">Citation file</a> · <a href="https://github.com/GhoulRabbit/monitored-fermion-area-law/tree/v1.0">v1.0, 19 December 2026</a> · <a href="https://github.com/GhoulRabbit/monitored-fermion-area-law">Repository</a></p>
+<p>The author set the research objective. Astra, an OpenAI Codex assistant, developed the arguments and wrote the manuscript, Lean proofs and exact tests. The paper gives the full acknowledgment.</p></footer>
+</main></body></html>

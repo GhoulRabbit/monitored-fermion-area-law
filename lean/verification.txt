@@ -1,0 +1,237 @@
+Lean (version 4.19.0, x86_64-w64-windows-gnu, commit 6caaee842e94, Release)
+All local modules rebuilt in an empty object directory.
+Dependency and toolchain pins are in lakefile.toml and lean-toolchain.
+Compiler option: -DwarningAsError=true
+
+Monitoring/Arbitrary.lean  SHA-256 9ccc79444309f485ad48960aa245cca93ad7e8018cc25ce32c1b0e1971b0cfc6
+Monitoring/Area.lean  SHA-256 a4384d3449a491362fe1db656acedf9a8c80d6b175f9f7f04187f3729e5ee128
+Monitoring/AreaLaw.lean  SHA-256 e1f7150b13ae4c512f8915ae46a2fbdd98e72863dec12091acb68895f9c00d0d
+Monitoring/BinaryEntropy.lean  SHA-256 fd134822d5e93c55ef31ed8c63343716c5ed190d7fdd7242b138395d90847adb
+Monitoring/BoostLoss.lean  SHA-256 fa86bfedd2ef718c4d19d2f3434f9e0f34645bf68e30e755116e74bbb7269eb7
+Monitoring/Clifford.lean  SHA-256 f362a97f541fe3ff53f8254200f8750213a4e36785798569f6a1f91f197ab3f2
+Monitoring/ComponentCost.lean  SHA-256 01ff510eeec9efcd3602ee0e3b60be520463e88a6d5a3716fb7b0c073c992cf0
+Monitoring/Compression.lean  SHA-256 e80f95e6072b490f022f37981800d0b881cd3a050bfac2fecaef229e1e0ddd39
+Monitoring/CompressionTest.lean  SHA-256 559450e7d715f5f84856f4d7e8b47351efb129f2bf25b1eb31398cda93f40360
+Monitoring/Cut.lean  SHA-256 3e63d52dd8ce4d5e589d9d501fe30510cc983417dc9138064fd94ce229f33ad5
+Monitoring/Deterministic.lean  SHA-256 12e7d25e9fb73f95d808017fcca28fb6534dc3000b50d0ddc11b55b0f6eaf78c
+Monitoring/Doubly.lean  SHA-256 3e38bcf49e3d94aae169467ca9cd62efc3b851d097a92a439d544e0b8d14e538
+Monitoring/Excitations.lean  SHA-256 7b140e48af8a1843a8d95346da4acf68302239eb3c33b6f5bd7a718ee3b45961
+Monitoring/Expansion.lean  SHA-256 e5330dacc2ec4a240641cc974de3d3f135c160dd4e2c82c4fe025c224d739978
+Monitoring/ExteriorMean.lean  SHA-256 78318c8605528f1dca3b9ab918dd741dd45df8808841f74cdf2b2f2e8c8ffdd5
+Monitoring/Flips.lean  SHA-256 c604c759565500b143ee951e9410dd27711ef2593f53e11cfc963e700e7307ce
+Monitoring/Generating.lean  SHA-256 2acf9b25b14e39f51d159f887f2e89ab03b0012630882a2df2e962865888a729
+Monitoring/Gram.lean  SHA-256 1695f59201336510502a1b08b3edefda710bb9cf8c62c18da1073c0bbb2eb72a
+Monitoring/GraphArea.lean  SHA-256 b1c4ff6b6dd12ccb48a4903d83f46eabb385f7a22b08b772e4263fe9311e4b66
+Monitoring/GraphCount.lean  SHA-256 94f2f3a43300740645f967f53271dd001caca09714b55a945d05778e1e5ac8f4
+Monitoring/GraphIntegral.lean  SHA-256 62c6a829151f31c65e44c1292c58711dfd4ded104a9ea22ea51c7f62df92a1e7
+Monitoring/GraphRow.lean  SHA-256 c9bb90238bcb9388fc6102af3032326bbdea6d25150bf0ec10d7ab40889f39bf
+Monitoring/History.lean  SHA-256 9e783a09524d32442679063f6d3b7d6f9931c5fcd5f7b8b4a4543e742e2d9ca1
+Monitoring/Layers.lean  SHA-256 9d5229a06ac4501f003b9d7e5fdd9e1aee803e8360af0ca168751f4d375fe9b3
+Monitoring/LogLoss.lean  SHA-256 51a2af894d37d2e9538a46198f23473049b88f0becbf8226e4b52107b3cef7bc
+Monitoring/LogMean.lean  SHA-256 0b4107ed511ef746f403acff5423ee7c336d189236711ea39dcb6f7664f4c8b8
+Monitoring/Marks.lean  SHA-256 fff58b5357bdcc3351379f7ddb65ac40a72a637f70a1004fb5153cb2a87e3b00
+Monitoring/OneLeg.lean  SHA-256 d7067d4fb3eafb8fa7522300b4d44b437dfd38337290522d97b5dd0292cbf0ce
+Monitoring/PowerSum.lean  SHA-256 f59b24a326c4930c2433e74a181ae86f4f717aeb3c8eaf7135b2aa1fc877eb27
+Monitoring/Prices.lean  SHA-256 c0fcc313a60e6b2485f1b2aedbfbf190ad70ede48719781be1ff52b271cbc138
+Monitoring/Proxy.lean  SHA-256 9c8f11ef274050e84118f1ceeea534307ee31a60b4b251f1c51d0d75ddde07b4
+Monitoring/ProxyMean.lean  SHA-256 c67db007fe4ec09ee2c3e3dad11d79dfdcbccc18d8c66e5c2258862e27976eb2
+Monitoring/Records.lean  SHA-256 a692c741cfdb3c1e5cd176bc6a59b52d6ad8cfa7dad07b5791231d760fdd1c3e
+Monitoring/Rooted.lean  SHA-256 4e20be081b85e304b083531e72a4b079f7a9338e5643424c96e789f63c80647f
+Monitoring/Row.lean  SHA-256 1cb5b0a6bf8449d7da586da1b307ca9647e4573bb7f8478dfd863dd808b25d37
+Monitoring/RowDecay.lean  SHA-256 5f1d2e82e13a45fb87edd4f936d854f8d6d6448d46753fc674c00565a60c029d
+Monitoring/Shell.lean  SHA-256 c2c3dca58aeda076de2696731ef1f0f5a863d247ee9dbcae7181be41f11fc26b
+Monitoring/Swap.lean  SHA-256 2f1e9834e0495d58bbfbfedf57ff1a83bba872a43ef02495ca418d78a3abc7ed
+Monitoring/TailBound.lean  SHA-256 05d9d7f20bd6ce31093f5a6b70907d8857c64f170a207a38c4e6036f9ed6acfc
+Monitoring/Tilt.lean  SHA-256 97550cc8d1577b55cb56b9de273538b0dbd573f385765d5dfa18bf50be6e8a47
+Monitoring/Transport.lean  SHA-256 8d32145c5babc98caf7a00cb944b06b918ff6294fe245344e0a106cd21ae9c8e
+Monitoring/TwoCopy.lean  SHA-256 015771b4891a79be504bb9310c5d6fc6fde8d0862bbaf8484ba673336e78684e
+Monitoring.lean  SHA-256 4d67b354210d1e675562288eaa6767c950b7ca16d7b1ab423b54da66f74ec605
+
+def Monitoring.Anchors.bill [Classical.choice, Quot.sound, propext]
+theorem Monitoring.Anchors.bill_nonneg [Classical.choice, Quot.sound, propext]
+theorem Monitoring.Anchors.sum_bill [Classical.choice, Quot.sound, propext]
+theorem Monitoring.Budget.next [Classical.choice, Quot.sound, propext]
+theorem Monitoring.Budget.path [Classical.choice, Quot.sound, propext]
+theorem Monitoring.Clifford.norm [Classical.choice, Quot.sound, propext]
+theorem Monitoring.Clifford.square [Classical.choice, Quot.sound, propext]
+theorem Monitoring.Clifford.test [Classical.choice, Quot.sound, propext]
+theorem Monitoring.Discounts.cap [Classical.choice, Quot.sound, propext]
+theorem Monitoring.Discounts.either [Classical.choice, Quot.sound, propext]
+theorem Monitoring.Discounts.mono [Classical.choice, Quot.sound, propext]
+theorem Monitoring.Discounts.power_cap [Classical.choice, Quot.sound, propext]
+theorem Monitoring.Discounts.profile_cap [Classical.choice, Quot.sound, propext]
+theorem Monitoring.Expansion.coherence [Classical.choice, Quot.sound, propext]
+theorem Monitoring.Expansion.power [Classical.choice, Quot.sound, propext]
+theorem Monitoring.Expansion.row [Classical.choice, Quot.sound, propext]
+theorem Monitoring.Marks.estimate [Classical.choice, Quot.sound, propext]
+theorem Monitoring.Mixing.diagonal [Classical.choice, Quot.sound, propext]
+theorem Monitoring.Mixing.entropy_le [Classical.choice, Quot.sound, propext]
+def Monitoring.Modes.count [Classical.choice, Quot.sound, propext]
+theorem Monitoring.Modes.count_bound [Classical.choice, Quot.sound, propext]
+def Monitoring.Modes.density [Classical.choice, Quot.sound, propext]
+def Monitoring.Modes.flipSum [Classical.choice, Quot.sound, propext]
+def Monitoring.Modes.mass [Classical.choice, Quot.sound, propext]
+lemma Monitoring.Modes.nonneg [Classical.choice, Quot.sound, propext]
+theorem Monitoring.Modes.occupied [Classical.choice, Quot.sound, propext]
+theorem Monitoring.Modes.ratio [Classical.choice, Quot.sound, propext]
+theorem Monitoring.Modes.ratio_bound [Classical.choice, Quot.sound, propext]
+def Monitoring.Modes.toggle [Classical.choice, Quot.sound, propext]
+lemma Monitoring.Modes.toggle_nonneg [Classical.choice, Quot.sound, propext]
+def Monitoring.Reaches [Classical.choice, Quot.sound, propext]
+def Monitoring.Rebased [Classical.choice, Quot.sound, propext]
+theorem Monitoring.Rooted.bound [Classical.choice, Quot.sound, propext]
+abbrev Monitoring.Rows [Quot.sound, propext]
+def Monitoring.Terminal [Quot.sound, propext]
+lemma Monitoring.above_one [Classical.choice, Quot.sound, propext]
+def Monitoring.activity [Classical.choice, Quot.sound, propext]
+theorem Monitoring.activity_slope [Classical.choice, Quot.sound, propext]
+lemma Monitoring.activity_zero [Classical.choice, Quot.sound, propext]
+theorem Monitoring.arbitrary_bound [Classical.choice, Quot.sound, propext]
+def Monitoring.areaBound [Classical.choice, Quot.sound, propext]
+theorem Monitoring.area_law [Classical.choice, Quot.sound, propext]
+theorem Monitoring.average_power [Classical.choice, Quot.sound, propext]
+lemma Monitoring.below_one [Classical.choice, Quot.sound, propext]
+def Monitoring.binary [Classical.choice, Quot.sound, propext]
+theorem Monitoring.binary_bound [Classical.choice, Quot.sound, propext]
+theorem Monitoring.boost_constant [Classical.choice, Quot.sound, propext]
+theorem Monitoring.boosted_loss [Classical.choice, Quot.sound, propext]
+def Monitoring.boundaryPrice [Classical.choice, Quot.sound, propext]
+theorem Monitoring.boundary_bound [Classical.choice, Quot.sound, propext]
+theorem Monitoring.chain_parameter [Classical.choice, Quot.sound, propext]
+theorem Monitoring.chain_tail [Classical.choice, Quot.sound, propext]
+theorem Monitoring.chain_white [Classical.choice, Quot.sound, propext]
+theorem Monitoring.choose_weights [Classical.choice, Quot.sound, propext]
+theorem Monitoring.coeff_error [Classical.choice, Quot.sound, propext]
+def Monitoring.coefficient [Classical.choice, Quot.sound, propext]
+theorem Monitoring.coefficient_pos [Classical.choice, Quot.sound, propext]
+theorem Monitoring.compare_vectors [Classical.choice, Quot.sound, propext]
+theorem Monitoring.component_row [Classical.choice, Quot.sound, propext]
+theorem Monitoring.compressed_row [Classical.choice, Quot.sound, propext]
+def Monitoring.contained [Classical.choice, Quot.sound, propext]
+theorem Monitoring.count_rows [Classical.choice, Quot.sound, propext]
+def Monitoring.crossBlock [Classical.choice, Quot.sound, propext]
+theorem Monitoring.cross_diag [Classical.choice, Quot.sound, propext]
+theorem Monitoring.crossing [Classical.choice, Quot.sound, propext]
+def Monitoring.cuts [Classical.choice, Quot.sound, propext]
+theorem Monitoring.defect [Classical.choice, Quot.sound, propext]
+def Monitoring.depth []
+def Monitoring.detStep [Classical.choice, Quot.sound, propext]
+theorem Monitoring.det_slope [Classical.choice, Quot.sound, propext]
+theorem Monitoring.deterministic [Classical.choice, Quot.sound, propext]
+def Monitoring.diagR [Classical.choice, Quot.sound, propext]
+theorem Monitoring.diagR_sub [Classical.choice, Quot.sound, propext]
+lemma Monitoring.discount_two [Classical.choice, Quot.sound, propext]
+theorem Monitoring.discounts [Classical.choice, Quot.sound, propext]
+def Monitoring.entropy [Classical.choice, Quot.sound, propext]
+theorem Monitoring.entropy_from_projection [Classical.choice, Quot.sound, propext]
+theorem Monitoring.excitation_jensen [Classical.choice, Quot.sound, propext]
+theorem Monitoring.excitation_mean [Classical.choice, Quot.sound, propext]
+def Monitoring.excitations [Classical.choice, Quot.sound, propext]
+lemma Monitoring.exp_line [Classical.choice, Quot.sound, propext]
+lemma Monitoring.exp_order [Classical.choice, Quot.sound, propext]
+theorem Monitoring.expected_power_sum [Classical.choice, Quot.sound, propext]
+def Monitoring.exponent [Classical.choice, Quot.sound, propext]
+theorem Monitoring.exponent_mem [Classical.choice, Quot.sound, propext]
+theorem Monitoring.exterior_mean [Classical.choice, Quot.sound, propext]
+theorem Monitoring.fixed_words [Classical.choice, Quot.sound, propext]
+theorem Monitoring.frobenius_error [Classical.choice, Quot.sound, propext]
+def Monitoring.full [Classical.choice, Quot.sound, propext]
+theorem Monitoring.geometric_cap [Classical.choice, Quot.sound, propext]
+theorem Monitoring.gram_diag [Classical.choice, Quot.sound, propext]
+def Monitoring.graphBound [Classical.choice, Quot.sound, propext]
+theorem Monitoring.graph_area [Classical.choice, Quot.sound, propext]
+theorem Monitoring.graph_integral [Classical.choice, Quot.sound, propext]
+theorem Monitoring.graph_large_order [Classical.choice, Quot.sound, propext]
+theorem Monitoring.graph_one [Classical.choice, Quot.sound, propext]
+theorem Monitoring.graph_row [Classical.choice, Quot.sound, propext]
+theorem Monitoring.graph_white [Classical.choice, Quot.sound, propext]
+lemma Monitoring.growth_half [Classical.choice, Quot.sound, propext]
+def Monitoring.historyMass [Classical.choice, Quot.sound, propext]
+theorem Monitoring.history_bound [Classical.choice, Quot.sound, propext]
+theorem Monitoring.initial_layer [Classical.choice, Quot.sound, propext]
+theorem Monitoring.integral_row [Classical.choice, Quot.sound, propext]
+theorem Monitoring.integrate_area [Classical.choice, Quot.sound, propext]
+theorem Monitoring.integrate_words [Classical.choice, Quot.sound, propext]
+lemma Monitoring.interpolate [Classical.choice, Quot.sound, propext]
+theorem Monitoring.interpolate_sum [Classical.choice, Quot.sound, propext]
+theorem Monitoring.layer_cap [Classical.choice, Quot.sound, propext]
+theorem Monitoring.layer_sum [Classical.choice, Quot.sound, propext]
+lemma Monitoring.log_concave_power [Classical.choice, Quot.sound, propext]
+theorem Monitoring.log_loss [Classical.choice, Quot.sound, propext]
+lemma Monitoring.log_penalty [Classical.choice, Quot.sound, propext]
+lemma Monitoring.log_two_thirds [Classical.choice, Quot.sound, propext]
+def Monitoring.loss [Classical.choice, Quot.sound, propext]
+theorem Monitoring.mean_excess [Classical.choice, Quot.sound, propext]
+lemma Monitoring.mean_log_le [Classical.choice, Quot.sound, propext]
+def Monitoring.moduli [Classical.choice, Quot.sound, propext]
+theorem Monitoring.occupation_log [Classical.choice, Quot.sound, propext]
+theorem Monitoring.occupation_moment [Classical.choice, Quot.sound, propext]
+theorem Monitoring.occupied_generating [Classical.choice, Quot.sound, propext]
+theorem Monitoring.one_leg [Classical.choice, Quot.sound, propext]
+theorem Monitoring.opposite_signs [Classical.choice, Quot.sound, propext]
+theorem Monitoring.orthogonal_pair [Classical.choice, Quot.sound, propext]
+def Monitoring.penalty [Classical.choice, Quot.sound, propext]
+theorem Monitoring.penalty_nonneg [Classical.choice, Quot.sound, propext]
+def Monitoring.prefactor [Classical.choice, Quot.sound, propext]
+theorem Monitoring.prefactor_pos [Classical.choice, Quot.sound, propext]
+def Monitoring.price [Classical.choice, Quot.sound, propext]
+theorem Monitoring.price_le [Classical.choice, Quot.sound, propext]
+theorem Monitoring.price_of_distance [Classical.choice, Quot.sound, propext]
+theorem Monitoring.product_area_law [Classical.choice, Quot.sound, propext]
+def Monitoring.profile [Classical.choice, Quot.sound, propext]
+theorem Monitoring.profile_nonneg [Classical.choice, Quot.sound, propext]
+theorem Monitoring.proxy_mean [Classical.choice, Quot.sound, propext]
+theorem Monitoring.pure_entropy [Classical.choice, Quot.sound, propext]
+theorem Monitoring.pure_spectrum [Classical.choice, Quot.sound, propext]
+theorem Monitoring.purity [Classical.choice, Quot.sound, propext]
+def Monitoring.radius [Classical.choice, Quot.sound, propext]
+theorem Monitoring.radius_nonneg [Classical.choice, Quot.sound, propext]
+theorem Monitoring.radius_sq [Classical.choice, Quot.sound, propext]
+theorem Monitoring.ratio_log [Classical.choice, Quot.sound, propext]
+lemma Monitoring.real_penalty [Classical.choice, Quot.sound, propext]
+theorem Monitoring.real_transport [Classical.choice, Quot.sound, propext]
+lemma Monitoring.root_gap [Classical.choice, Quot.sound, propext]
+def Monitoring.rowSqDiff [Classical.choice, Quot.sound, propext]
+theorem Monitoring.row_bound [Classical.choice, Quot.sound, propext]
+theorem Monitoring.row_count_le [Classical.choice, Quot.sound, propext]
+theorem Monitoring.row_difference [Classical.choice, Quot.sound, propext]
+theorem Monitoring.row_power_error [Classical.choice, Quot.sound, propext]
+theorem Monitoring.row_shell [Classical.choice, Quot.sound, propext]
+theorem Monitoring.sandwich_diag [Classical.choice, Quot.sound, propext]
+lemma Monitoring.shannon_cap [Classical.choice, Quot.sound, propext]
+lemma Monitoring.shannon_point [Classical.choice, Quot.sound, propext]
+def Monitoring.shell [Classical.choice, Quot.sound, propext]
+lemma Monitoring.shell_trade [Classical.choice, Quot.sound, propext]
+lemma Monitoring.small_order [Classical.choice, Quot.sound, propext]
+theorem Monitoring.small_step [Classical.choice, Quot.sound, propext]
+theorem Monitoring.split_price [Classical.choice, Quot.sound, propext]
+lemma Monitoring.step_zero [Classical.choice, Quot.sound, propext]
+theorem Monitoring.sum_marked [Classical.choice, Quot.sound, propext]
+theorem Monitoring.sum_penalty [Classical.choice, Quot.sound, propext]
+theorem Monitoring.sum_per_source [Classical.choice, Quot.sound, propext]
+theorem Monitoring.sum_profile [Classical.choice, Quot.sound, propext]
+theorem Monitoring.sum_shell [Classical.choice, Quot.sound, propext]
+theorem Monitoring.sum_toll [Classical.choice, Quot.sound, propext]
+theorem Monitoring.swap_mean [Classical.choice, Quot.sound, propext]
+theorem Monitoring.swap_moment [Classical.choice, Quot.sound, propext]
+theorem Monitoring.tail_bound [Classical.choice, Quot.sound, propext]
+theorem Monitoring.tangent_power [Classical.choice, Quot.sound, propext]
+theorem Monitoring.tangent_sum [Classical.choice, Quot.sound, propext]
+theorem Monitoring.terminal_empty [Classical.choice, Quot.sound, propext]
+theorem Monitoring.thin_cost [Classical.choice, Quot.sound, propext]
+theorem Monitoring.tilt_all [Classical.choice, Quot.sound, propext]
+theorem Monitoring.tilt_by_degree [Classical.choice, Quot.sound, propext]
+theorem Monitoring.tilt_one [Classical.choice, Quot.sound, propext]
+theorem Monitoring.tilt_uniform [Classical.choice, Quot.sound, propext]
+def Monitoring.tilted [Classical.choice, Quot.sound, propext]
+theorem Monitoring.toggle_pair [Classical.choice, Quot.sound, propext]
+def Monitoring.toll [Classical.choice, Quot.sound, propext]
+theorem Monitoring.toll_nonneg [Classical.choice, Quot.sound, propext]
+theorem Monitoring.two_copy_bound [Classical.choice, Quot.sound, propext]
+theorem Monitoring.unitary_mixing [Classical.choice, Quot.sound, propext]
+theorem Monitoring.weight_positive [Classical.choice, Quot.sound, propext]
+theorem Monitoring.white_layer [Classical.choice, Quot.sound, propext]
+
+42 proof modules and one aggregate import passed.
+146 theorems, 38 definitions and abbreviations.
+Exit status 0.
