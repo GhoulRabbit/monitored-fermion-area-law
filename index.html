@@ -45,7 +45,7 @@ code{font-size:.9em}blockquote{margin:1rem 0;padding-left:1.2rem;border-left:2px
 <a href="paper.pdf">Read the paper</a>
 <a href="paper.tex">Source</a>
 <a href="https://github.com/GhoulRabbit/monitored-fermion-area-law/tree/v2.0">Version 2.0</a>
-<a href="https://github.com/GhoulRabbit/monitored-fermion-area-law/blob/v2.0/lean/README.md">Lean proofs</a>
+<a href="https://github.com/GhoulRabbit/monitored-fermion-area-law/blob/main/lean/README.md">Lean proofs</a>
 <a href="checks.txt">Exact checks</a>
 </nav>
 <h2>Area laws for strongly monitored free fermions</h2><p>Is there an area law for free fermions under strong monitoring?</p>
@@ -68,7 +68,8 @@ code{font-size:.9em}blockquote{margin:1rem 0;padding-left:1.2rem;border-left:2px
 <li><a href="paper.pdf#page=27">One-site asymptotics and verification</a> <span>p. 27</span></li>
 </ul>
 <h2>Verification</h2>
-<p>The <a href="lean/verification.txt">Lean audit</a> covers 42 modules of quantitative implications with explicit hypotheses. The stochastic construction and physical identifications are proved in the paper. Download the <a href="https://codeload.github.com/GhoulRabbit/monitored-fermion-area-law/zip/refs/tags/v2.0">v2.0 source archive</a> to run the formal verification and three exact tests. Compare against the <a href="SHA256SUMS">manifest</a>.</p>
+<p>The supplement of 23 December 2026 extends the <a href="lean/verification.txt">Lean verification</a> to 89 proof modules. It includes estimates for recorded operators, transport along marked components and the entropy comparison. For orders at least one half, <a href="https://github.com/GhoulRabbit/monitored-fermion-area-law/blob/main/lean/Monitoring/HistoryMoment.lean">the exponential moment bound</a> assumes a finite labelled expansion with joint estimates on the grouped terms. The paper establishes the stochastic construction and the geometric estimates.</p>
+<p>Download the <a href="https://codeload.github.com/GhoulRabbit/monitored-fermion-area-law/zip/refs/heads/main">current sources and proofs</a> or the <a href="https://codeload.github.com/GhoulRabbit/monitored-fermion-area-law/zip/refs/tags/v2.0">v2.0 archive</a>. The <a href="SHA256SUMS">manifest</a> covers the current files.</p>
 <section lang="zh"><h2>强监测下自由费米子的纠缠熵面积律</h2><p>强监测下自由费米子的纠缠熵是否满足面积律？</p>
 <p>在给定的充分条件下成立。对开放链和固定维立方格的有限子图，结论覆盖任意初态和所有正的 Rényi 阶数。对半阶及以上，还能在一般有界度图上控制熵的指数矩。将两份系统置于同一条测量记录下，可以直接估计小概率激发对熵的贡献。任意正监测率的 B21 问题仍然开放。</p></section>
 <footer><p>Zirun Nie (2026). An area law for free fermions under strong local monitoring. Version 2.0, 22 December 2026. <a href="https://github.com/GhoulRabbit/monitored-fermion-area-law/tree/v2.0">v2.0</a></p>

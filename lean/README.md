@@ -1,6 +1,6 @@
 # Lean proofs for the strong-monitoring estimates
 
-These proofs accompany [version 2.0](../paper.pdf). They check implications from explicit mathematical data. The construction of the data from a monitored stochastic evolution is in the paper.
+These proofs accompany [version 2.0](../paper.pdf). They check implications from explicit mathematical data. The update of 23 December 2026 adds the recorded-matrix and two-copy arguments to the original 42 modules. The physical stochastic construction remains in the paper.
 
 ## Rebuild
 
@@ -14,7 +14,7 @@ lake env python verify.py --jobs 2 --report my-verification.txt
 
 Alternatively, supply the pinned dependency builds on `LEAN_PATH` and pass the matching Lean executable with `--lean`. The verifier copies the proof sources into a fresh directory and rebuilds them with warnings as errors. It does not use prebuilt project objects. The ordinary library build is `lake build Monitoring`.
 
-The [recorded run](verification.txt) lists hashes of 42 proof files and the aggregate import, with 146 named theorems or lemmas and 38 named definitions or abbreviations. The audit runs `#print axioms` on those 184 declarations and accepts only subsets of `propext`, `Classical.choice` and `Quot.sound`. Structure fields are hypotheses. Automatically generated declarations are outside the count.
+The [recorded run](verification.txt) lists hashes of 89 proof files and the aggregate import, with 419 named theorems or lemmas and 136 named definitions, abbreviations, structures or inductive types. The audit runs `#print axioms` on those 555 declarations and accepts only subsets of `propext`, `Classical.choice` and `Quot.sound`. Structure fields are hypotheses. Automatically generated declarations are outside the count.
 
 ## Reading the statements
 
@@ -36,4 +36,53 @@ All names below are in namespace `Monitoring`. The paper uses site labels 1 thro
 
 The implication in [two_copy_bound](Monitoring/TwoCopy.lean) takes the fixed-word estimates as fields of `Tests`. The construction and use of the marked components in the proof of [real_transport](Monitoring/Transport.lean) are distinct steps. Likewise, the hypotheses of `Occupations` in [TailBound](Monitoring/TailBound.lean) include the two mean inequalities used by the alternative argument.
 
-The stochastic equation, local norm and permutation arguments, graph encoding, actual reconstruction of the grouped expansion, Gaussian preservation, identification of entropy with its covariance formula, physical swap, conservation and motion of marks, the singular basis and its measurable choice, fixed-word operator comparison, exterior minors, Schmidt comparison, and the one-site asymptotics are proved in the paper. The Lean development does not formalize the stochastic process itself.
+## Entropy bound
+
+[RecordMoment.lean](Monitoring/RecordMoment.lean) proves `Monitoring.trajectory_moment`. For a measurable record weight and measurable regional entropy of order a ≥ 1/2, the exponential of the entropy is integrable under the Born measure. Its integral is at most
+
+    exp (2 |cut| boundaryPrice(q,x) + 2 |A| T).
+
+Here |cut| counts boundary edges and |A| counts sites. The variable x in this statement is the input to `boundaryPrice`. The chain substitution is given by `chain_parameter`. A normalized physical law additionally has total Born mass one. Normalization of the law is unnecessary for this inequality.
+
+## Proof and assumptions
+
+* An unnormalized record vector is its coefficient matrix M across the region and the complement, including any spectator. The regional Gram matrix is M M†. The record weight is its trace. `spectralRenyi` uses natural logarithms and the entropy at a = 1 is defined by the Shannon sum.
+* `polar_data` and `schmidt_spectrum` prove the singular value formula, also for rectangular and rank-deficient matrices. `physical_swap` identifies the product of quarter turns in the occupation basis with row exchange followed by a local phase on states of even parity. `even_swap_value` proves the exact weighted half-order identity.
+* For an arbitrary M, `flag` stores regional parity in a spectator bit. Its Gram matrix is the average with the regional parity conjugate. Concavity of the trace of the square root is proved in [RootConcavity.lean](Monitoring/RootConcavity.lean). It yields `arbitrary_swap_value`. The pointwise proof uses a regional parity flag. The final construction below attaches a total parity bit at the input.
+* `renyi_le_half` covers all real orders a ≥ 1/2. A tangent estimate at the rescaled spectral weights proves both power regimes and the logarithmic case. `renyi_swap` handles weight zero separately. `swap_integral` derives integrability and the integral bound from the density with respect to the reference measure.
+* The component expansion and its prices for the flagged two-copy cost enter through `Marks`. The assignments to sites, edges and layers and the counting estimates enter through `Rooted`. These are explicit hypotheses. The proof supplies the integral comparison used by `swap_moment`.
+
+## Transport along a component
+
+[MarkTravel.lean](Monitoring/MarkTravel.lean) proves the transport and local price assertions in Section 7. The dimension, number of layers and site subsets can vary. Each copy uses the full occupation basis with an arbitrary finite spectator. The proof works with the matrix of the two-copy vector and its trace norm.
+
+* [MajoranaEntries.lean](Monitoring/MajoranaEntries.lean) proves the Clifford relations for the concrete Jordan–Wigner matrices. In [SiteHamiltonian.lean](Monitoring/SiteHamiltonian.lean), `regional_conservation` proves commutation for the tensor square of a quadratic exponential with no term across the specified cut. [LocalOutcome.lean](Monitoring/LocalOutcome.lean) treats arbitrary complex diagonal responses at a site, including both occupation projections. Products and convergent limits preserve the relation.
+* The two copies differ on a subset of sites. The projector `sector` fixes this subset. On such a sector the generator of any block acts only on sites where the two copies differ. The theorem `component_step` moves the generator across one projected layer. Linearity and passage to limits of the intertwining relation are in [Travel.lean](Monitoring/Travel.lean).
+* A `MarkPath` gives the full odd label and its subset belonging to the component at each interface. Each layer commutes with the two-copy generator on its union of blocks. The output and input subsets equal the intersections of that union with the respective odd labels. These conditions allow the blocks to change between layers. `MarkPath.cut` splits the actual matrix product at any listed interface.
+* `MarkPath.vanish` proves exact cancellation at an empty interface. `MarkPath.rotation` and `MarkPath.boost_bound` give the local trace norm bounds 2 and 2 exp(2 |t| d) respectively. Here d is the minimum number of odd edges of the component across all interfaces. In the second result a nonzero term has d ≥ 1. Both estimates compare inputs to the same remaining product of layers. The price bound is local to the chosen interface.
+
+## Recorded operators and isolated sites
+
+[FreshRecords.lean](Monitoring/FreshRecords.lean) proves the estimate of Section 2 for recorded matrices acting on either side of an arbitrary input. For each input vector v, suppose the squared norm of A(ω)v is integrable, with integral at most a times the squared norm of v. Impose the corresponding bound b for B. Both a and b are nonnegative and the matrices are measurable entry by entry. The theorem `record_pair_price` bounds the integrated trace norm of
+
+    (A(ω) ⊗ I) M (B(ω) ⊗ I)†
+
+by √(a b) times the trace norm of M. The spectator dimension is arbitrary. The argument treats rectangular input matrices and permits a or b to vanish. It uses two positive matrices from the polar decomposition of M, controls both traces by summing squared column norms, and optimizes a scalar inequality. The trace norm is measurable by the dual formula.
+
+* `instrument_twin` gives the two-copy version with A and its entrywise conjugate. This is the action of A ⊗ A on the two-copy vector. The observation is shared by the two factors.
+* `vectorBound.fresh` and `recordPrice.step` compose estimates over successive independent record spaces, including the integrability assertion, by Fubini's theorem for s-finite measures.
+* `parity_price` proves contractivity of both parity projections. [OddDecay.lean](Monitoring/OddDecay.lean) and [TwinDecay.lean](Monitoring/TwinDecay.lean) give the isolated-site odd price exp(−(μ + γ cos² φ / 2) τ). The two-copy result uses the transpose on the right. These proofs assume the stated exponential amplitudes on the no-ring event of reference mass exp(−μ τ), with arbitrary on-site phases. They assume the two amplitudes have zero product on a ring. The decay follows from cancellation of the record increment and integration of a constant on that event.
+
+## Grouping and the initial spectator
+
+In [FamilyExpansion.lean](Monitoring/FamilyExpansion.lean), `grouped_history` starts with a finite sum of histories having prescribed final parity sectors. In each history the active regions form a disjoint partition of the final odd sites in the observed set. The commuting local exponentials are expanded in a common order. Each subset of marked components multiplies the sum of precisely the histories containing it. The empty subset is included when there is a history. In [GroupedRecords.lean](Monitoring/GroupedRecords.lean), `marks_of_histories` derives the decomposition, integrability and norm bounds required by `Marks` from joint prices on the grouped vectors.
+
+[InitialBit.lean](Monitoring/InitialBit.lean) attaches a bit for the exclusive or of the regional and complementary parities before the record acts. For any propagator preserving total parity, `bit_through` identifies the evolved vector with the flagged output. Its regional Gram matrix agrees with the one for the pointwise flag. The spectator is carried unchanged through the record.
+
+[HistoryMoment.lean](Monitoring/HistoryMoment.lean) proves `history_moment`. Its input is a measurable parity-preserving matrix field K, a finite labelled expansion of the lifted tensor square, the final partitions, measurability of the regional entropy and an integrated trace norm price for each grouped vector. If the latter prices are bounded by products of nonnegative component weights, the exponential moment at every specified real order a ≥ 1/2 is at most the exponential of the sum of those weights. The measured state and the Born measure come from the original K and the original input. The proof uses the initial spectator, the grouped expansion and the quarter-turn identity.
+
+## Remaining hypotheses
+
+The finite histories, their geometric labels, and joint bounds on each grouped exterior sum are inputs to this final result. The local estimates verify separate ingredients of those bounds. Constructing the stochastic evolution, proving the mixed-difference and exterior resummation estimates for it, establishing the required enumeration for those histories and covering the low-order entropy argument require further work.
+
+The stochastic equation, fermionic ordering, Gaussian preservation, covariance interpretation, measurable singular basis, fixed-word operator comparison, exterior minor estimates, Schmidt comparison and one-site asymptotics are treated in the paper. The formal coverage of the main results is partial.

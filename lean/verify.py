@@ -18,7 +18,7 @@ def names(text):
             ns.append(line.split()[1])
         elif line.startswith('end ') and ns and line.split()[1] == ns[-1]:
             ns.pop()
-        m = re.match(r"^(?:@\[[^\]]+\]\s+)?(?:noncomputable )?(theorem|lemma|def|abbrev)\s+([^\s:(\[{]+)", line)
+        m = re.match(r"^(?:@\[[^\]]+\]\s+)?(?:noncomputable )?(theorem|lemma|def|abbrev|structure|inductive)\s+([^\s:(\[{]+)", line)
         if m:
             result.append((m[1], '.'.join([*ns, m[2]])))
     return result
@@ -107,9 +107,42 @@ def main():
                     "Monitoring.excitation_mean",
                     "Monitoring.mean_excess",
                     "Monitoring.two_copy_bound",
+                    "Monitoring.trajectory_moment",
+                    "Monitoring.renyi_le_half",
+                    "Monitoring.arbitrary_swap_value",
+                    "Monitoring.even_swap_value",
+                    "Monitoring.physical_swap",
+                    "Monitoring.schmidt_spectrum",
+                    "Monitoring.polar_data",
+                    "Monitoring.regional_conservation",
+                    "Monitoring.concrete_relations",
+                    "Monitoring.outcome_conservation",
+                    "Monitoring.component_mark",
+                    "Monitoring.MarkPath.vanish",
+                    "Monitoring.MarkPath.insert_at",
+                    "Monitoring.MarkPath.rotation",
+                    "Monitoring.MarkPath.boost_bound",
+                    "Monitoring.flow_quarter",
+                    "Monitoring.flow_real",
+                    "Monitoring.instrument_majorant",
+                    "Monitoring.vectorBound.recorded",
+                    "Monitoring.instrument_twin",
+                    "Monitoring.vectorBound.fresh",
+                    "Monitoring.record_pair_price",
+                    "Monitoring.recordPrice.step",
+                    "Monitoring.parity_price",
+                    "Monitoring.isolated_odd",
+                    "Monitoring.twin_odd_price",
+                    "Monitoring.expand_components",
+                    "Monitoring.grouped_history",
+                    "Monitoring.marks_of_histories",
+                    "Monitoring.bit_through",
+                    "Monitoring.input_swap",
+                    "Monitoring.history_moment",
                     ):
-                if expected.get(required) != "theorem":
-                    raise ValueError("Required theorem missing: " + required)
+                kind = "def" if required == "Monitoring.marks_of_histories" else "theorem"
+                if expected.get(required) != kind:
+                    raise ValueError("Missing or mistyped declaration: " + required)
             if len(expected) != sum(map(len, queries.values())):
                 raise RuntimeError("Duplicate names in audit")
             audit = src/"CheckAxioms.lean"
@@ -153,7 +186,7 @@ def main():
     for name in sorted(checked, key=lambda n: (n == "Monitoring", n)):
         report.extend(checked[name])
     report.extend(["", f"{len(checked)-1} proof modules and one aggregate import passed.",
-                   f"{counts['theorems']} theorems, {counts['definitions']} definitions and abbreviations.", "Exit status 0."])
+                   f"{counts['theorems']} theorems, {counts['definitions']} definitions, abbreviations, structures and inductive types.", "Exit status 0."])
     if any(p.read_bytes() != data for p, data in captured.items()) or set(
             root.glob("Monitoring/**/*.lean")) | {root/"Monitoring.lean"} != set(captured):
         raise RuntimeError("Lean sources were changed while compiling")
