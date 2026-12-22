@@ -4,7 +4,9 @@ Zirun Nie · Qiuzhen College, Tsinghua University · Version 2.0 · 22 December 
 
 [Paper](paper.pdf) · [Source](paper.tex) · [Formal statements and scope](lean/README.md) · [Rebuild log](lean/verification.txt) · [Checks](checks.txt) · [Permanent version](https://github.com/GhoulRabbit/monitored-fermion-area-law/tree/v2.0) · [First version](https://github.com/GhoulRabbit/monitored-fermion-area-law/tree/v1.0)
 
-## When does strong monitoring imply an area law for free fermions?
+## Area laws for strongly monitored free fermions
+
+When does strong monitoring imply an area law for free fermions?
 
 [Fava, Piroli, Bernard and Nahum, Section V.A](https://arxiv.org/abs/2407.08045) ask for a rigorous result at strong monitoring. The estimates here apply on a lattice with one fermionic mode per site, with deterministic or white-noise hopping, pairing and local occupation readout. The trajectory is conditioned on the record and the realized Hamiltonian. The problem at **every** positive measurement rate, [Open Quantum Problems B21](https://openquantumproblems.com/p/B21), remains open here.
 
@@ -17,11 +19,11 @@ Let L be the number of modes, A a region and ∂A the edges crossing its boundar
 
 For **arbitrary initial density matrices** and each α > 0, on a chain or a finite subgraph of a fixed-dimensional cubic lattice, the expected Rényi entropy is bounded by C(|∂A| + L exp(−ct)). For even Gaussian inputs the transient uses |A| in place of L. It vanishes for an occupation-basis vector. At α ≥ 1/2 the stronger estimate log E exp(Sα) ≤ C(|∂A| + |A| exp(−ct)) holds for any input on all the bounded-degree graphs above. At smaller orders see the shell condition of Theorem 1.3. Whole-system mean entropy falls below any fixed positive tolerance within O(log L) time on all these graphs.
 
-## What changed
+## Revision history
 
 The [original paper of 19 December 2026](https://github.com/GhoulRabbit/monitored-fermion-area-law/blob/v1.0/paper.pdf) concerned the chain and Gaussian inputs for entropy. The new proof controls an entire row of correlations and counts components from edges of the cut. In two copies of a single record a conserved operator gives both a partial swap and a real exponential. Transport to the sparsest interface of each component controls the probability of large numbers of excitations in the singular basis. This last step treats arbitrarily small positive orders under the true law of the initial state.
 
-## Reproduce the results
+## Reproduction of the results
 
 Run the three tests from the repository root with standard Python 3.11 or later and assertions enabled.
 
@@ -35,7 +37,9 @@ They cover two-layer chain and triangle expansions, the signed ordering of fermi
 
 For Lean 4.19.0 see the [rebuild instructions](lean/README.md). The 42 proof modules verify implications under specified hypotheses. The stochastic construction, the physical identities supplying the inputs and the one-site comparison are in the paper. Compile the source twice with XeLaTeX, Times New Roman and TeX Gyre Termes Math.
 
-## 强监测下，自由费米子的纠缠熵满足面积律吗？
+## 强监测下自由费米子的纠缠熵面积律
+
+强监测下，自由费米子的纠缠熵满足面积律吗？
 
 在本文给出的充分条件下成立。开放链和固定维立方格的有限子图允许任意初态和任意正的 Rényi 阶数。对半阶及以上还得到熵的指数矩估计，适用于一般有界度图。整体纯化指平均熵降至给定正容差，所需时间至多随系统大小的对数增长。任意弱监测率的问题在这里仍然开放。
 
@@ -43,4 +47,4 @@ For Lean 4.19.0 see the [rebuild instructions](lean/README.md). The 42 proof mod
 
 Zirun Nie (2026). An area law for free fermions under strong local monitoring. Version 2.0, 22 December 2026. https://github.com/GhoulRabbit/monitored-fermion-area-law/tree/v2.0
 
-The author set the research objective. Astra, an OpenAI Codex assistant, developed the arguments and wrote the manuscript, Lean proofs and exact tests. The paper gives the full acknowledgment.
+I set the research objective. Astra, an AI assistant from OpenAI, developed the arguments and wrote the manuscript, Lean proofs and exact tests. The paper gives the full acknowledgment.
