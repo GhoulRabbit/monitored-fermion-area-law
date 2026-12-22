@@ -68,7 +68,7 @@ a swap on the observed region. Its real exponential can be moved to
 the sparsest interface of each component, giving control of small
 eigenvalues even for non-Gaussian inputs.
 
-\section{What a local measurement removes}
+\section{Local measurements and the fermionic area law}
 
 Consider a fermion shared between two neighboring sites. Reading the
 occupation at either site kills the matrix element between $|10\rangle$
@@ -85,7 +85,7 @@ following a particle forward in time misses such connections.
 Our expansion keeps the absolute value inside the record integral and
 permits paths to turn in time.
 
-\subsection{The chain}
+\subsection{Occupation monitoring on a chain}
 There is one complex fermion $c_j$ per site and $n_j=c_j^*c_j$.
 On an open chain of $L\ge1$ sites we allow on-site number potentials
 and even quadratic interactions on the bonds. The deterministic
@@ -189,7 +189,7 @@ The whole-system purification bound holds at all positive orders on
 every graph under these rate bounds.
 \end{theorem}
 
-\paragraph{Why two-point estimates need more work.}
+\paragraph{Difficulties in estimating two-point functions.}
 Summing individual entries of a covariance matrix pays up to $L$
 times for a single row. Instead we test the whole row against one
 linear combination of Majorana operators, with the direction chosen
@@ -1687,12 +1687,7 @@ opposite real exponentials. These are finite tests of the formulas.
 
 \needspace{8\baselineskip}
 \section*{Acknowledgment}
-The author set the research objective and requested stronger
-results, complete arguments and reproducible checks. Astra,
-an OpenAI Codex assistant, selected the strong-monitoring problem,
-reviewed related work, developed the component expansion, row
-estimates, two-copy argument and singular-mode bounds, and wrote
-the manuscript, Lean proofs and test programs.
+I set the research objective and requested stronger results, complete arguments and reproducible checks. Astra, an AI assistant from OpenAI, selected the strong-monitoring problem, reviewed related work, developed the component expansion, row estimates, two-copy argument and singular-mode bounds, and wrote the manuscript, Lean proofs and test programs.
 
 \begin{thebibliography}{99}
 \raggedright
