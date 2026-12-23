@@ -2,4 +2,5 @@ import Monitoring.AreaLaw
 import Monitoring.GraphArea
 import Monitoring.Arbitrary
 import Monitoring.TwoCopy
-import Monitoring.HistoryMoment
+import Monitoring.MomentEntropy
+import Monitoring.SelectionNormal

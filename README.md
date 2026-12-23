@@ -21,7 +21,9 @@ For **arbitrary initial density matrices** and each α > 0, on a chain or a fini
 
 ## Revision history
 
-**23 December 2026.** The Lean supplement proves the recorded-operator estimate with spectators, transport of the two-copy generator along a marked component and the entropy comparison for arbitrary input states. Given a finite labelled expansion and joint bounds on its grouped terms, [history_moment](lean/Monitoring/HistoryMoment.lean) bounds the exponential moment of the Rényi entropy for every order at least one half. The manuscript and both version tags are unchanged.
+**23 December 2026.** The [entropy proof](lean/Monitoring/MomentEntropy.lean) now derives measurability from the entries of the record operator. The exponential moment bound for orders at least one half retains the hypotheses on the finite labelled expansion and joint prices. The [measurable selection theorem](lean/Monitoring/SelectionNormal.lean) chooses both Majorana bases and all occupation ratios for limits of matrices in the prescribed normal form. Deriving the normal form for the approximating products remains part of the paper.
+
+The earlier supplement proves the recorded-operator estimate with spectators, transport of the two-copy generator along a marked component and the entropy comparison for arbitrary input states. Given a finite labelled expansion and joint bounds on its grouped terms, [history_moment](lean/Monitoring/HistoryMoment.lean) bounds the exponential moment of the Rényi entropy for every order at least one half. The manuscript and both version tags are unchanged.
 
 The [original paper of 19 December 2026](https://github.com/GhoulRabbit/monitored-fermion-area-law/blob/v1.0/paper.pdf) concerned the chain and Gaussian inputs for entropy. The new proof controls an entire row of correlations and counts components from edges of the cut. In two copies of a single record a conserved operator gives both a partial swap and a real exponential. Transport to the sparsest interface of each component controls the probability of large numbers of excitations in the singular basis. This last step treats arbitrarily small positive orders under the true law of the initial state.
 
@@ -37,7 +39,7 @@ python check_modes.py
 
 They cover two-layer chain and triangle expansions, the signed ordering of fermion modes, marked families and their transport, the rooted graph encoding, singular-mode flips and the two opposite exponential tests. The [expected output](checks.txt) and [SHA-256 manifest](SHA256SUMS) are included.
 
-The [Lean 4.19.0 library](lean/README.md) contains 89 proof modules. The [verification record](lean/verification.txt) lists the declarations and their dependencies on axioms. The proofs cover parts of the area-law argument. The stochastic construction, the joint bounds for the grouped histories and their enumeration remain hypotheses of the formal estimates.
+The [Lean 4.19.0 library](lean/README.md) contains 98 proof modules. The [verification record](lean/verification.txt) lists the declarations and their dependencies on axioms. The proofs cover parts of the area-law argument. The stochastic construction, the joint bounds for the grouped histories and their enumeration remain hypotheses of the formal estimates.
 
 Compile the source twice with XeLaTeX, Times New Roman and TeX Gyre Termes Math.
 

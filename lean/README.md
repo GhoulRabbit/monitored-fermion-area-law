@@ -1,6 +1,6 @@
 # Lean proofs for the strong-monitoring estimates
 
-These proofs accompany [version 2.0](../paper.pdf). They check implications from explicit mathematical data. The update of 23 December 2026 adds the recorded-matrix and two-copy arguments to the original 42 modules. The physical stochastic construction remains in the paper.
+These proofs accompany [version 2.0](../paper.pdf). They check implications from explicit mathematical data. The supplements of 23 December 2026 add estimates for recorded operators, the two-copy argument, entropy measurability and measurable selection of Majorana bases. The physical stochastic construction remains in the paper.
 
 ## Rebuild
 
@@ -14,7 +14,7 @@ lake env python verify.py --jobs 2 --report my-verification.txt
 
 Alternatively, supply the pinned dependency builds on `LEAN_PATH` and pass the matching Lean executable with `--lean`. The verifier copies the proof sources into a fresh directory and rebuilds them with warnings as errors. It does not use prebuilt project objects. The ordinary library build is `lake build Monitoring`.
 
-The [recorded run](verification.txt) lists hashes of 89 proof files and the aggregate import, with 419 named theorems or lemmas and 136 named definitions, abbreviations, structures or inductive types. The audit runs `#print axioms` on those 555 declarations and accepts only subsets of `propext`, `Classical.choice` and `Quot.sound`. Structure fields are hypotheses. Automatically generated declarations are outside the count.
+The [recorded run](verification.txt) lists hashes of 98 proof files and the aggregate import, with 450 named theorems or lemmas and 152 named definitions, abbreviations, structures or inductive types. The audit runs `#print axioms` on those 602 declarations and accepts only subsets of `propext`, `Classical.choice` and `Quot.sound`. Structure fields are hypotheses. Automatically generated declarations are outside the count.
 
 ## Reading the statements
 
@@ -81,8 +81,28 @@ In [FamilyExpansion.lean](Monitoring/FamilyExpansion.lean), `grouped_history` st
 
 [HistoryMoment.lean](Monitoring/HistoryMoment.lean) proves `history_moment`. Its input is a measurable parity-preserving matrix field K, a finite labelled expansion of the lifted tensor square, the final partitions, measurability of the regional entropy and an integrated trace norm price for each grouped vector. If the latter prices are bounded by products of nonnegative component weights, the exponential moment at every specified real order a ≥ 1/2 is at most the exponential of the sum of those weights. The measured state and the Born measure come from the original K and the original input. The proof uses the initial spectator, the grouped expansion and the quarter-turn identity.
 
+## Entropy of measurable matrix fields
+
+The theorem [history_moment_measurable](Monitoring/MomentEntropy.lean) gives the same integrability and moment estimate as `history_moment` with the entropy measurability hypothesis removed. It suffices that every entry of K is measurable. The assumptions on parity, the labelled expansion and the joint prices are unchanged.
+
+To see why this works, let M be the evolving coefficient matrix. The traces of the powers of M M† are polynomials in the entries of M and their conjugates. [MomentTrace.lean](Monitoring/MomentTrace.lean) identifies these traces with power sums of the eigenvalues. Normalizing by the record weight gives measurable power sums for the normalized spectrum. At weight zero the normalized coefficients are defined to be zero.
+
+[MomentContinuous.lean](Monitoring/MomentContinuous.lean) approximates any continuous function on [0,1] uniformly by polynomials and sums over the finite spectrum. Apply this result to x ↦ xᵃ for a > 0, a ≠ 1, or to x ↦ x log x at a = 1. This proves measurability without choosing an ordering of the eigenvalues. The proof covers repeated eigenvalues and all positive orders, including those below one half. The moment bound above still requires a ≥ 1/2.
+
+## Measurable selection of Majorana bases
+
+For k sites let D(r) be diagonal in the occupation basis. Its entry at a set A of occupied sites is the product of rⱼ over j in A, with 0 ≤ rⱼ ≤ 1. Consider the matrices
+
+    K = ‖K‖ U D(r) V†
+
+where ‖K‖ is the operator norm on the Euclidean space of occupation amplitudes. Conjugation by each of U and V acts on the Majorana operators by a real orthogonal matrix. Both orientations are allowed.
+
+[SelectionNormal.lean](Monitoring/SelectionNormal.lean) proves `Monitoring.Frame.measurable_majorana_form`. Assume the record field is entrywise measurable and almost every K is a limit of matrices of the displayed form. The theorem chooses U, V, their two orthogonal matrices and r simultaneously as measurable functions, with the equality holding on a common set of full measure. One Borel choice on matrix space works for all record fields. It also applies at K = 0 and when some ratios vanish.
+
+The proof of [compact_lift](Monitoring/SelectionCompact.lean) constructs a measurable section of a continuous image of a nonempty compact metric space. Successive centres approach a common fibre with summable displacements. [SelectionFrame.lean](Monitoring/SelectionFrame.lean) proves compactness of the allowed changes of basis. [SelectionOccupation.lean](Monitoring/SelectionOccupation.lean) proves continuity of the parametrization. [SelectionScale.lean](Monitoring/SelectionScale.lean) handles the normalization of nonzero matrices and passage to limits.
+
 ## Remaining hypotheses
 
-The finite histories, their geometric labels, and joint bounds on each grouped exterior sum are inputs to this final result. The local estimates verify separate ingredients of those bounds. Constructing the stochastic evolution, proving the mixed-difference and exterior resummation estimates for it, establishing the required enumeration for those histories and covering the low-order entropy argument require further work.
+A proof of the stochastic normal form still requires the decomposition for products of invertible quadratic exponentials and approximation of the record operators by such products. The measurable selection theorem starts at the resulting closure condition.
 
-The stochastic equation, fermionic ordering, Gaussian preservation, covariance interpretation, measurable singular basis, fixed-word operator comparison, exterior minor estimates, Schmidt comparison and one-site asymptotics are treated in the paper. The formal coverage of the main results is partial.
+The finite histories, their geometric labels and joint bounds on each grouped exterior sum remain inputs to the entropy moment estimate. The stochastic equation, fermionic ordering, Gaussian preservation, covariance interpretation, mixed differences, exterior resummation, history enumeration, fixed-word operator comparison, exterior minor estimates, Schmidt comparison for small orders and one-site asymptotics are treated in the paper. The formal coverage of the main results is partial.

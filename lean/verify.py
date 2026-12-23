@@ -139,6 +139,14 @@ def main():
                     "Monitoring.bit_through",
                     "Monitoring.input_swap",
                     "Monitoring.history_moment",
+                    "Monitoring.gram_trace_power",
+                    "Monitoring.measurable_spectral_renyi",
+                    "Monitoring.history_moment_measurable",
+                    "Monitoring.entrywise.entropy",
+                    "Monitoring.compact_lift",
+                    "Monitoring.Frame.normal_selection",
+                    "Monitoring.Frame.measurable_normal_form",
+                    "Monitoring.Frame.measurable_majorana_form",
                     ):
                 kind = "def" if required == "Monitoring.marks_of_histories" else "theorem"
                 if expected.get(required) != kind:
