@@ -21,6 +21,8 @@ For **arbitrary initial density matrices** and each α > 0, on a chain or a fini
 
 ## Revision history
 
+**24 December 2026.** [CovMain.lean](lean/Monitoring/CovMain.lean) bounds the expected entropy of every positive order across a consecutive occupation cut. It assumes completeness, almost-sure membership in the closure of the Majorana normal forms, an amplified one-leg bound and a row moment bound for the actual output. The [vacuum entropy formula](lean/Monitoring/CovShannon.lean) now follows from the paired spectrum of the restricted covariance, including at order one.
+
 **24 December 2026.** [FlipMain.lean](lean/Monitoring/FlipMain.lean) compares the expected Rényi entropy of an arbitrary input after monitoring with the vacuum entropy in the selected frame. For k modes and 0 < b ≤ 1/2, the excess is at most 6k ε^b, where ε = min(1, √(2k) T). The argument assumes trace preservation, a measurable normal form and an [amplified one-leg bound](lean/Monitoring/FlipTransfer.lean) with constant T. The same bound controls the expected maximum of the excitation count and the sum of the singular ratios by k ε.
 
 **24 December 2026.** [FormSolved.lean](lean/Monitoring/FormSolved.lean) proves the two-sided Majorana normal form for invertible matrices whose action and adjoint action preserve the Majorana span. It also gives a measurable decomposition for mean-square limits of quadratic products with one-site readouts, including occupation projections. [EnergySelect.lean](lean/Monitoring/EnergySelect.lean) reduces convergence to bounds on the local increments and their conditional means. Checking those bounds for the stochastic evolution remains part of the paper.
@@ -43,7 +45,7 @@ python check_modes.py
 
 They cover two-layer chain and triangle expansions, the signed ordering of fermion modes, marked families and their transport, the rooted graph encoding, singular-mode flips and the two opposite exponential tests. The [expected output](checks.txt) and [SHA-256 manifest](SHA256SUMS) are included.
 
-The [Lean 4.19.0 library](lean/README.md) contains 169 proof modules. The [verification record](lean/verification.txt) lists the declarations and their dependencies on axioms. The proofs cover parts of the area-law argument. The stochastic construction, the joint bounds for the grouped histories and their enumeration remain hypotheses of the formal estimates.
+The [Lean 4.19.0 library](lean/README.md) contains 192 proof modules. The [verification record](lean/verification.txt) lists the declarations and their dependencies on axioms. The proofs cover parts of the area-law argument. The stochastic construction, the joint bounds for the grouped histories and their enumeration remain hypotheses of the formal estimates.
 
 Compile the source twice with XeLaTeX, Times New Roman and TeX Gyre Termes Math.
 

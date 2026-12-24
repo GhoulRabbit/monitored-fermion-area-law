@@ -1,6 +1,6 @@
 # Lean proofs for the strong-monitoring estimates
 
-These proofs accompany [version 2.0](../paper.pdf). They check implications from explicit mathematical data. The supplements of 23 December 2026 add estimates for recorded operators, the two-copy argument, entropy measurability and measurable selection of Majorana bases. The supplements of 24 December prove a normal form for limits of quadratic products, give a time discretization test for convergence and compare low-order entropies under an amplified one-leg hypothesis. The stochastic construction remains in the paper.
+These proofs accompany [version 2.0](../paper.pdf). They check implications from explicit mathematical data. The supplements of 23 December 2026 add estimates for recorded operators, the two-copy argument, entropy measurability and measurable selection of Majorana bases. The supplements of 24 December prove a normal form for limits of quadratic products, give a time discretization test for convergence and bound the mean entropy of every positive order in terms of cross-cut row moments and an amplified one-leg estimate. The stochastic construction remains in the paper.
 
 ## Rebuild
 
@@ -14,7 +14,7 @@ lake env python verify.py --jobs 2 --report my-verification.txt
 
 Alternatively, supply the pinned dependency builds on `LEAN_PATH` and pass the matching Lean executable with `--lean`. The verifier copies the proof sources into a fresh directory and rebuilds them with warnings as errors. It does not use prebuilt project objects. The ordinary library build is `lake build Monitoring`.
 
-The [recorded run](verification.txt) lists hashes of 169 proof files and the aggregate import, with 804 named theorems or lemmas and 271 named definitions, abbreviations, structures or inductive types. The audit runs `#print axioms` on those 1075 declarations and accepts only subsets of `propext`, `Classical.choice` and `Quot.sound`. Structure fields are hypotheses. Automatically generated declarations are outside the count.
+The [recorded run](verification.txt) lists hashes of 192 proof files and the aggregate import, with 919 named theorems or lemmas and 311 named definitions, abbreviations, structures or inductive types. The audit runs `#print axioms` on those 1230 declarations and accepts only subsets of `propext`, `Classical.choice` and `Quot.sound`. Structure fields are hypotheses. Automatically generated declarations are outside the count.
 
 ## Reading the statements
 
@@ -139,10 +139,24 @@ Put ε = min(1, √(2k) T). Let N be the mean number of occupied output modes in
 * `Sector.first_moment` gives E[max(N,R)] ≤ k ε. The maximum is taken before integration. [FlipCost.lean](Monitoring/FlipCost.lean) controls both terms by the same sum of row norms. A witness constructed from ρ = XX† has trace norm √(2k) tr(ρ) by [FlipWitness.lean](Monitoring/FlipWitness.lean). Its partial trace reads a whole row at once by [FlipReadout.lean](Monitoring/FlipReadout.lean).
 * For 0 < b ≤ 1/2, `Sector.entropy_transfer` gives E[S_b(output)] ≤ E[S_b(vacuum)] + 6k ε^b. The comparison state is column ∅ of the output frame, reshaped at the same cut. Its entropy is averaged with the input's record law. [ClipPowers.lean](Monitoring/ClipPowers.lean) proves trace subadditivity for the relevant matrix powers. [ClipRatio.lean](Monitoring/ClipRatio.lean) bounds the cost of replacing a general output by that column. [SectorBlocks.lean](Monitoring/SectorBlocks.lean) makes the sum of weights at a fixed Majorana degree independent of the chosen frame. [SectorAverage.lean](Monitoring/SectorAverage.lean) then bounds its integral by the number of words of that degree. These estimates control the tails without a separate integrability assumption on either entropy.
 
-`Sector.uniform_frame` selects one measurable frame for all normalized inputs with a fixed reference index type and all orders in this range, assuming almost-sure membership in the closure of the normal forms. The comparison still requires a bound on the entropy of the selected vacuum to give a spatial area bound.
+`Sector.uniform_frame` selects one measurable frame for all normalized inputs with a fixed reference index type and all orders in this range, assuming almost-sure membership in the closure of the normal forms. The next step controls this vacuum entropy using the cross-cut correlations of the actual output.
+
+## Entropy from the restricted covariance
+
+The next estimate eliminates the comparison state from the hypotheses. Consider the cut after the first m sites in the occupation basis, with n sites to its right. Each record has an actual output Z = K(ω)X. For a left Majorana index i, let rᵢ be the Euclidean norm of the vector with entries Im tr(γᵢ γⱼ ZZ†) / tr(ZZ†) over the right Majorana indices j. On a zero-weight record use rᵢ = 0.
+
+For the vacuum of a Majorana frame, [CovBlock.lean](Monitoring/CovBlock.lean) realizes the full correlation matrix as a projection after the affine change C = (I + iΓ)/2. Its compression to the left has eigenvalues in pairs q and 1 − q, where 1/2 ≤ q ≤ 1. The argument includes the eigenspace at 1/2. In the local occupation basis determined by these pairs, [CovBalance.lean](Monitoring/CovBalance.lean) and [CovWeights.lean](Monitoring/CovWeights.lean) give a recurrence for the eigenvalues of the reduced density matrix. Adding occupation i multiplies an eigenvalue by (1 − qᵢ)/qᵢ. Normalization fixes the empty weight at ∏ᵢ qᵢ, even when some other weights vanish. Thus the entropy is a sum of binary entropies, one per pair. [CovProduct.lean](Monitoring/CovProduct.lean) handles orders other than one. [CovShannon.lean](Monitoring/CovShannon.lean) treats the von Neumann case directly and collects the identities in `Covariance.vacuum_all`.
+
+For an arbitrary input, [CovError.lean](Monitoring/CovError.lean) bounds the squared Frobenius distance between the two cross-cut correlation matrices by 8N on every positive-weight record. Here N counts excitations in the selected output frame. This connects the vacuum formula to the row norms of the actual output.
+
+Let α > 0 and b = min(α, 1/2). Suppose the record operators satisfy the completeness condition, belong almost surely to the closure of the Majorana normal forms and obey the amplified estimate with T > 0. If E[∑ᵢ rᵢ^(2b)] ≤ 2H, then [CovMain.lean](Monitoring/CovMain.lean) gives
+
+    E[S_α(output)] ≤ (D_b / 2^(2b)) H + (D_b + 6) k ε^b,
+
+where D_b = 2^b/(1 − b) for b < 1/2 and D_(1/2) = 2. This statement holds for every normalized amplitude matrix with a finite reference index. The proof derives the measurable frame and integrability of the entropies. Bounds on the row moment H and the one-leg constant T for the physical dynamics are separate inputs.
 
 ## Remaining hypotheses
 
 For the continuous monitoring equation one must still construct the fields and prove the local moment bounds for the actual random increments, including the approximation of time-dependent coefficients and the treatment of random clock records. The grid and product theorems above specify how these inputs imply the measurable normal form.
 
-The finite histories, their geometric labels and joint bounds on each grouped exterior sum remain inputs to the entropy moment estimate. The stochastic equation, fermionic ordering, Gaussian preservation, covariance interpretation, mixed differences, exterior resummation, history enumeration, fixed-word operator comparison, exterior minor estimates, the verification of the amplified estimate for the physical model and one-site asymptotics are treated in the paper. The formal coverage of the main results is partial.
+The finite histories, their geometric labels and joint bounds on each grouped exterior sum remain inputs to the entropy moment estimate. The stochastic equation, the change of fermionic ordering for a general region, Gaussian preservation for the physical equation, mixed differences, exterior resummation, history enumeration, fixed-word operator comparison, exterior minor estimates, the verification of the amplified estimate for the physical model and one-site asymptotics are treated in the paper. The formal coverage of the main results is partial.

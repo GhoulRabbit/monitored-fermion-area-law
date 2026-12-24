@@ -175,6 +175,23 @@ def main():
                     "Monitoring.Sector.first_moment",
                     "Monitoring.Sector.entropy_transfer",
                     "Monitoring.Sector.uniform_frame",
+                    "Monitoring.Covariance.cut_error",
+                    "Monitoring.Covariance.projection_square",
+                    "Monitoring.Covariance.reference_entropy",
+                    "Monitoring.Covariance.discrepancy_mean",
+                    "Monitoring.Covariance.input_bound",
+                    "Monitoring.Covariance.paired_axes",
+                    "Monitoring.Covariance.plane_entropy",
+                    "Monitoring.Covariance.insertion_project",
+                    "Monitoring.Covariance.parity_reduced",
+                    "Monitoring.Covariance.column_equation",
+                    "Monitoring.Covariance.balance",
+                    "Monitoring.Covariance.weights_of_axes",
+                    "Monitoring.Covariance.vacuum_identity",
+                    "Monitoring.Covariance.vacuum_one",
+                    "Monitoring.Covariance.vacuum_all",
+                    "Monitoring.Covariance.integrated_order",
+                    "Monitoring.Covariance.area_of_rows",
                     ):
                 kind = "def" if required == "Monitoring.marks_of_histories" else "theorem"
                 if expected.get(required) != kind:
