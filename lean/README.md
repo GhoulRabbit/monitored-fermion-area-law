@@ -1,6 +1,6 @@
 # Lean proofs for the strong-monitoring estimates
 
-These proofs accompany [version 2.0](../paper.pdf). They check implications from explicit mathematical data. The supplements of 23 December 2026 add estimates for recorded operators, the two-copy argument, entropy measurability and measurable selection of Majorana bases. The physical stochastic construction remains in the paper.
+These proofs accompany [version 2.0](../paper.pdf). They check implications from explicit mathematical data. The supplements of 23 December 2026 add estimates for recorded operators, the two-copy argument, entropy measurability and measurable selection of Majorana bases. The supplement of 24 December proves the normal form for limits of quadratic products and gives a time discretization test for convergence. The stochastic construction remains in the paper.
 
 ## Rebuild
 
@@ -14,7 +14,7 @@ lake env python verify.py --jobs 2 --report my-verification.txt
 
 Alternatively, supply the pinned dependency builds on `LEAN_PATH` and pass the matching Lean executable with `--lean`. The verifier copies the proof sources into a fresh directory and rebuilds them with warnings as errors. It does not use prebuilt project objects. The ordinary library build is `lake build Monitoring`.
 
-The [recorded run](verification.txt) lists hashes of 98 proof files and the aggregate import, with 450 named theorems or lemmas and 152 named definitions, abbreviations, structures or inductive types. The audit runs `#print axioms` on those 602 declarations and accepts only subsets of `propext`, `Classical.choice` and `Quot.sound`. Structure fields are hypotheses. Automatically generated declarations are outside the count.
+The [recorded run](verification.txt) lists hashes of 125 proof files and the aggregate import, with 586 named theorems or lemmas and 196 named definitions, abbreviations, structures or inductive types. The audit runs `#print axioms` on those 782 declarations and accepts only subsets of `propext`, `Classical.choice` and `Quot.sound`. Structure fields are hypotheses. Automatically generated declarations are outside the count.
 
 ## Reading the statements
 
@@ -101,8 +101,35 @@ where ‖K‖ is the operator norm on the Euclidean space of occupation amplitud
 
 The proof of [compact_lift](Monitoring/SelectionCompact.lean) constructs a measurable section of a continuous image of a nonempty compact metric space. Successive centres approach a common fibre with summable displacements. [SelectionFrame.lean](Monitoring/SelectionFrame.lean) proves compactness of the allowed changes of basis. [SelectionOccupation.lean](Monitoring/SelectionOccupation.lean) proves continuity of the parametrization. [SelectionScale.lean](Monitoring/SelectionScale.lean) handles the normalization of nonzero matrices and passage to limits.
 
+## Normal form of a quadratic product
+
+[FormSolved.lean](Monitoring/FormSolved.lean) proves `Frame.majorana_normal_form` for every finite number of modes. Let E denote the complex span of the Majorana operators. For an invertible matrix A, the assumption `regular A` says that both A and A† carry E into E by conjugation. The conclusion gives the two unitary changes of basis and the diagonal occupation factors displayed above.
+
+The proof studies the action of A on E. If R is the matrix of this action, the Majorana anticommutation relations give RᵀR = I. The induced action of A†A has matrix R†R. Complex conjugation pairs its eigenvalues λ and 1/λ. The proof in [FormSpectrum.lean](Monitoring/FormSpectrum.lean), [FormPlane.lean](Monitoring/FormPlane.lean) and [FormFan.lean](Monitoring/FormFan.lean) removes one real orthogonal two-plane at a time, including when the remaining eigenvalues are all one. In each plane it chooses λ ≤ 1 and sets r = √λ. The corresponding creation operator multiplies the eigenvalue of A†A by λ. This constructs the occupation basis, including repeated singular values. [FormReduction.lean](Monitoring/FormReduction.lean) assembles the argument.
+
+A word may contain either exponentials of finite complex linear combinations of Majorana pairs or a one-site diagonal operator whose entries depend on whether that site is empty or occupied. [SelectionSlice.lean](Monitoring/SelectionSlice.lean) and [SelectionNormalizer.lean](Monitoring/SelectionNormalizer.lean) check regularity for the invertible factors. For an occupation projection one of the diagonal entries vanishes. [SelectionProducts.lean](Monitoring/SelectionProducts.lean) replaces every zero entry by a common nonzero parameter and passes to the limit. Consequently `Frame.measurable_quadratic_normal_form` applies to any entrywise measurable matrix field approximated in mean square by almost everywhere finite words of this kind, provided the approximating fields are almost everywhere strongly measurable. No measurable choice of the word itself is required.
+
+## Time discretization
+
+[EnergySelect.lean](Monitoring/EnergySelect.lean) gives a sufficient test for the convergence used above. Write x for the current error in the Hilbert space of square-integrable matrices with the Hilbert–Schmidt norm. Let P be conditional expectation given the past at the current step. The error x is measurable with respect to this past. With step size h in (0,1], suppose that the next error has norm at most ‖x + v + w‖, where v is the increment due to propagation of x and w is the local error incurred on this step. [EnergyPast.lean](Monitoring/EnergyPast.lean) uses the following four bounds with a fixed c ≥ 0 and a step-dependent r ≥ 0.
+
+| Quantity | Upper bound |
+| --- | --- |
+| ‖v‖² | c h ‖x‖² |
+| ‖Pv‖² | c h² ‖x‖² |
+| ‖w‖² | c h² + r |
+| ‖Pw‖² | c h³ + h r |
+
+The component of v + w perpendicular to the past has zero inner product with x + P(v + w). This prevents a factor of order √h in the growth of the squared error. Steps with h = 0, such as projections at fixed jump times, may be inserted whenever they do not increase the error norm.
+
+Suppose the initial error vanishes, the total time is at most T, the mesh is at most δ, and the sum of the r terms is at most R. Applying [the grid estimate](Monitoring/EnergyGrid.lean) with coefficients 4c and 4R bounds the terminal squared error by
+
+    exp((1 + 8c) T) · 8 (c δ T + R).
+
+Thus the error tends to zero as δ and R tend to zero. [EnergyCompare.lean](Monitoring/EnergyCompare.lean) passes from the Hilbert–Schmidt norm to the maximum absolute entry used in the selection proof. It also treats comparison against an intermediate scheme whose convergence is supplied separately. In `Frame.local_grid_normal_form` the endpoint error is measured directly against the target field.
+
 ## Remaining hypotheses
 
-A proof of the stochastic normal form still requires the decomposition for products of invertible quadratic exponentials and approximation of the record operators by such products. The measurable selection theorem starts at the resulting closure condition.
+For the continuous monitoring equation one must still construct the fields and prove the local moment bounds for the actual random increments, including the approximation of time-dependent coefficients and the treatment of random clock records. The grid and product theorems above specify how these inputs imply the measurable normal form.
 
 The finite histories, their geometric labels and joint bounds on each grouped exterior sum remain inputs to the entropy moment estimate. The stochastic equation, fermionic ordering, Gaussian preservation, covariance interpretation, mixed differences, exterior resummation, history enumeration, fixed-word operator comparison, exterior minor estimates, Schmidt comparison for small orders and one-site asymptotics are treated in the paper. The formal coverage of the main results is partial.

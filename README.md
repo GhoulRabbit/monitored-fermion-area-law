@@ -21,7 +21,9 @@ For **arbitrary initial density matrices** and each α > 0, on a chain or a fini
 
 ## Revision history
 
-**23 December 2026.** The [entropy proof](lean/Monitoring/MomentEntropy.lean) now derives measurability from the entries of the record operator. The exponential moment bound for orders at least one half retains the hypotheses on the finite labelled expansion and joint prices. The [measurable selection theorem](lean/Monitoring/SelectionNormal.lean) chooses both Majorana bases and all occupation ratios for limits of matrices in the prescribed normal form. Deriving the normal form for the approximating products remains part of the paper.
+**24 December 2026.** [FormSolved.lean](lean/Monitoring/FormSolved.lean) proves the two-sided Majorana normal form for invertible matrices whose action and adjoint action preserve the Majorana span. It also gives a measurable decomposition for mean-square limits of quadratic products with one-site readouts, including occupation projections. [EnergySelect.lean](lean/Monitoring/EnergySelect.lean) reduces convergence to bounds on the local increments and their conditional means. Checking those bounds for the stochastic evolution remains part of the paper.
+
+**23 December 2026.** The [entropy proof](lean/Monitoring/MomentEntropy.lean) now derives measurability from the entries of the record operator. The exponential moment bound for orders at least one half retains the hypotheses on the finite labelled expansion and joint prices. The [measurable selection theorem](lean/Monitoring/SelectionNormal.lean) chooses both Majorana bases and all occupation ratios for limits of matrices in the prescribed normal form.
 
 The earlier supplement proves the recorded-operator estimate with spectators, transport of the two-copy generator along a marked component and the entropy comparison for arbitrary input states. Given a finite labelled expansion and joint bounds on its grouped terms, [history_moment](lean/Monitoring/HistoryMoment.lean) bounds the exponential moment of the Rényi entropy for every order at least one half. The manuscript and both version tags are unchanged.
 
@@ -39,7 +41,7 @@ python check_modes.py
 
 They cover two-layer chain and triangle expansions, the signed ordering of fermion modes, marked families and their transport, the rooted graph encoding, singular-mode flips and the two opposite exponential tests. The [expected output](checks.txt) and [SHA-256 manifest](SHA256SUMS) are included.
 
-The [Lean 4.19.0 library](lean/README.md) contains 98 proof modules. The [verification record](lean/verification.txt) lists the declarations and their dependencies on axioms. The proofs cover parts of the area-law argument. The stochastic construction, the joint bounds for the grouped histories and their enumeration remain hypotheses of the formal estimates.
+The [Lean 4.19.0 library](lean/README.md) contains 125 proof modules. The [verification record](lean/verification.txt) lists the declarations and their dependencies on axioms. The proofs cover parts of the area-law argument. The stochastic construction, the joint bounds for the grouped histories and their enumeration remain hypotheses of the formal estimates.
 
 Compile the source twice with XeLaTeX, Times New Roman and TeX Gyre Termes Math.
 

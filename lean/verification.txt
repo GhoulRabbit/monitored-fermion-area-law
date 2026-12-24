@@ -17,6 +17,10 @@ Monitoring/Cut.lean  SHA-256 3e63d52dd8ce4d5e589d9d501fe30510cc983417dc9138064fd
 Monitoring/Deterministic.lean  SHA-256 12e7d25e9fb73f95d808017fcca28fb6534dc3000b50d0ddc11b55b0f6eaf78c
 Monitoring/DifferencePhase.lean  SHA-256 5d92837a0a0b24de37c45f0ecf836c2434f4a7423d101d85bdda320e1097a41b
 Monitoring/Doubly.lean  SHA-256 3e38bcf49e3d94aae169467ca9cd62efc3b851d097a92a439d544e0b8d14e538
+Monitoring/EnergyCompare.lean  SHA-256 7dbc6d85bd5fe55c5317973451d37f1bfa3d382e00ef003517df5f5ff642d99c
+Monitoring/EnergyGrid.lean  SHA-256 f28e5a47309c847c89d891aca5876b9fd87f62ceb4f8eb14d5f5434374b529cf
+Monitoring/EnergyPast.lean  SHA-256 f71f0bd8faa81cbf21536af2f0d71ae9165c25aa216876ce2f277ded8cb4b2ba
+Monitoring/EnergySelect.lean  SHA-256 058d4e976be589a1cf1bcfede033b413d607c140c924ad86082bed75559dd63d
 Monitoring/Exchange.lean  SHA-256 a4237fbde611f4208a02b47294cb67dba35294c8786fb84bffc3778d6dd622a6
 Monitoring/Excitations.lean  SHA-256 7b140e48af8a1843a8d95346da4acf68302239eb3c33b6f5bd7a718ee3b45961
 Monitoring/ExpandMarks.lean  SHA-256 e8872113b48f36a0310290081d42de52e4f9cc8a2b19487b764c64f6bf9d193b
@@ -25,6 +29,23 @@ Monitoring/ExteriorMean.lean  SHA-256 78318c8605528f1dca3b9ab918dd741dd45df88088
 Monitoring/FamilyExpansion.lean  SHA-256 a47204316e438605b457a397d8233e496c4a0f825885bc6702b6a2bc23750a9f
 Monitoring/Flag.lean  SHA-256 7c4dfc81b5f78fd55d4a9511443e8b9bfa7fa9fa56b6dd358d95ec3a9e2391af
 Monitoring/Flips.lean  SHA-256 c604c759565500b143ee951e9410dd27711ef2593f53e11cfc963e700e7307ce
+Monitoring/FormAction.lean  SHA-256 abc9be7234ba57d51684b6945174931631b6cd359c0fdd686423ce5fd8edefd2
+Monitoring/FormCarry.lean  SHA-256 08b6b351f3cc4a424d35ecde3f648f307ea430bfe35c7e6e00ae41c39025166f
+Monitoring/FormCoefficients.lean  SHA-256 18102aadc9a825a13dc47809cb91fab177bad61d248e75b7c2fa8ebf43fcf442
+Monitoring/FormCreation.lean  SHA-256 80fb56ccd6213269ebabe35882603f5267b6f79c6bbc54db31f2e23b2c0dcb24
+Monitoring/FormCut.lean  SHA-256 cc37d36f0651a86045bc6f7fd09827bdee4b32f59ee002c13affc3e3bccad070
+Monitoring/FormFan.lean  SHA-256 8563d40bb56ec483bbb40b64fd0d16a36caa02de3505f37359bf18b37278016d
+Monitoring/FormGram.lean  SHA-256 fa8072f6712e78116b4b9c537f4bb54f9e8e6e024ad187241365f7be4f9c5203
+Monitoring/FormIsometry.lean  SHA-256 9353fd2b23221445913ee700f14d7dc540b920b9a708904be89ce4d17896ee24
+Monitoring/FormMetric.lean  SHA-256 61e70e78e2c03c4a840bd0b497b83d584c157ccf8fb5a6701d1d0f3588eacd0b
+Monitoring/FormOrthogonal.lean  SHA-256 555470a9bf0c318f638c83f5266072fe00efa392cef8170dce09d48021550637
+Monitoring/FormParity.lean  SHA-256 2e6377760a2b9b53226e66526af63cb13ede999c4bbe31f49ecd17c077a1016a
+Monitoring/FormPlane.lean  SHA-256 9168c643c834a4bff906a5cadb3bc7fc55c1f01e1b6e39fc440eae61845edafd
+Monitoring/FormProduct.lean  SHA-256 f6b7dab6084ec70d9d39818f3ffcc0cc5531f2bc3a0956bacad3f0b876d6b28a
+Monitoring/FormReduction.lean  SHA-256 d00d17383418b842a90ee6dddd04e1c795e8e04fdb18d6a6b3c47198a570b19c
+Monitoring/FormRight.lean  SHA-256 50a13d8c52e5ab24fd08877b5f41147959c7249c45872a822be466920fb1522f
+Monitoring/FormSolved.lean  SHA-256 f627876f0f9d4520da6d5c2f23c261e17656fd6e70a596b1d168003df83251f9
+Monitoring/FormSpectrum.lean  SHA-256 248a9fe157322dc87e9a58d75eab81d150628bf15c859ce891be69a6e63d4042
 Monitoring/FreshRecords.lean  SHA-256 032ddb9e1150a848c631d6523dff6cf0e557289de33d2b8cb37ad0d3ae23e01a
 Monitoring/Generating.lean  SHA-256 2acf9b25b14e39f51d159f887f2e89ab03b0012630882a2df2e962865888a729
 Monitoring/Gram.lean  SHA-256 1695f59201336510502a1b08b3edefda710bb9cf8c62c18da1073c0bbb2eb72a
@@ -82,9 +103,15 @@ Monitoring/SchmidtValue.lean  SHA-256 38a4269f21370a0590460bb6ef8f06b21f8ae9b316
 Monitoring/SectorTravel.lean  SHA-256 9fa8b14d708fd76bb1e883a8f6e38574da968a40a7da33f55e8fc1045bc0e22f
 Monitoring/SelectionCompact.lean  SHA-256 42840c67fc44618df0d2568b0d6242b2106bbd3356f369d9de8d417c42c86c3a
 Monitoring/SelectionFrame.lean  SHA-256 0b859feb472ad7eab5e2b0ff540cead85bf7bc067b9427fc85fd2cebb85b133e
+Monitoring/SelectionGates.lean  SHA-256 a156185dbb1aba000db8ea33e48decf0a0870f5b7b2bce8c9d786191e8f95453
+Monitoring/SelectionLimit.lean  SHA-256 3ef508ded0350205ba25aac7f9a5590f3045c736267de54655c5f6dd49d00dfc
 Monitoring/SelectionNormal.lean  SHA-256 fd5c57e30dd3d1fb06a72cb1243782db77fd8614e7d96412c0c8790a49777a79
+Monitoring/SelectionNormalizer.lean  SHA-256 d6b14f7d70e9176528be4595f36efdc6a33161f0d7f291cc52d51f07fcc06b11
 Monitoring/SelectionOccupation.lean  SHA-256 463c70850b4161e5f61dcd945a3574329c8e21cc521f46828dcbee48d399863c
+Monitoring/SelectionProducts.lean  SHA-256 b9db8e476adb7811ab620a959a69b7c656ede7befff90478affb11c9985434df
+Monitoring/SelectionQuadratic.lean  SHA-256 aa7c77a69654f4d3765b8a95ade70ed69423bb353105742f66df3597fd66348e
 Monitoring/SelectionScale.lean  SHA-256 53913a6231e71c1fe12606f032489ace12355d49bfa103ebef7df3bbc63c3d5b
+Monitoring/SelectionSlice.lean  SHA-256 63bce64819448cb387b8c02cb5e0be55dd4c5b1034375b62c137f392ec760a29
 Monitoring/SelectionUnit.lean  SHA-256 189ede2f704851b716456885edc574ef894fc3f01a282fc15f6156d886e77719
 Monitoring/Shell.lean  SHA-256 c2c3dca58aeda076de2696731ef1f0f5a863d247ee9dbcae7181be41f11fc26b
 Monitoring/SiteFlow.lean  SHA-256 fcb5514df0f4f16cfc594f48ad1f5db147edb576eca15cdbb425d3acdf909433
@@ -101,7 +128,7 @@ Monitoring/TwinDecay.lean  SHA-256 d403f14c73ac6bc5b99949a2d6f44d00581d5b760e4e6
 Monitoring/TwinEigen.lean  SHA-256 02403e0bdeb5911467fbdf0ff99a2a54afcadac7d48f627240e524f45bc97fb2
 Monitoring/TwoCopy.lean  SHA-256 015771b4891a79be504bb9310c5d6fc6fde8d0862bbaf8484ba673336e78684e
 Monitoring/VectorRecord.lean  SHA-256 04d4fe770015477b9f1ce4fe3babb9f0097225dca51da6701b65cd31002ec190
-Monitoring.lean  SHA-256 7751eeb5598d74b846b4264c55b18a63761a9b2c614af30111a22f4ee97d45c2
+Monitoring.lean  SHA-256 5193cde66f11c211afb62f7a41395bdb3f336b1dd453936dc9cee4fe746d892b
 
 structure Monitoring.Anchors [Classical.choice, Quot.sound, propext]
 def Monitoring.Anchors.bill [Classical.choice, Quot.sound, propext]
@@ -126,42 +153,203 @@ structure Monitoring.Expansion [Classical.choice, Quot.sound, propext]
 theorem Monitoring.Expansion.coherence [Classical.choice, Quot.sound, propext]
 theorem Monitoring.Expansion.power [Classical.choice, Quot.sound, propext]
 theorem Monitoring.Expansion.row [Classical.choice, Quot.sound, propext]
+abbrev Monitoring.Frame.Axes [Classical.choice, Quot.sound, propext]
 abbrev Monitoring.Frame.Box [Classical.choice, Quot.sound, propext]
+abbrev Monitoring.Frame.CVec [Classical.choice, Quot.sound, propext]
 abbrev Monitoring.Frame.Change [Classical.choice, Quot.sound, propext]
+abbrev Monitoring.Frame.Coeff [Classical.choice, Quot.sound, propext]
+abbrev Monitoring.Frame.Mat [Classical.choice, Quot.sound, propext]
+abbrev Monitoring.Frame.MatrixError [Classical.choice, Quot.sound, propext]
 abbrev Monitoring.Frame.Parameters [Classical.choice, Quot.sound, propext]
+abbrev Monitoring.Frame.PlaneSpace [Classical.choice, Quot.sound, propext]
+abbrev Monitoring.Frame.RecordRows [Classical.choice, Quot.sound, propext]
 abbrev Monitoring.Frame.Rows []
+structure Monitoring.Frame.SpectralPair [Classical.choice, Quot.sound, propext]
+inductive Monitoring.Frame.Step [Classical.choice, Quot.sound, propext]
+def Monitoring.Frame.Step.allowed [Classical.choice, Quot.sound, propext]
+def Monitoring.Frame.Step.run [Classical.choice, Quot.sound, propext]
+theorem Monitoring.Frame.Step.run_cont [Classical.choice, Quot.sound, propext]
+theorem Monitoring.Frame.active_eigen [Classical.choice, Quot.sound, propext]
 def Monitoring.Frame.admits [Classical.choice, Quot.sound, propext]
+theorem Monitoring.Frame.admits_from_creation [Classical.choice, Quot.sound, propext]
+theorem Monitoring.Frame.admits_from_eigen [Classical.choice, Quot.sound, propext]
+theorem Monitoring.Frame.admits_of_modes [Classical.choice, Quot.sound, propext]
+theorem Monitoring.Frame.admits_of_right_frame [Classical.choice, Quot.sound, propext]
+def Monitoring.Frame.allowedMatrix [Classical.choice, Quot.sound, propext]
+def Monitoring.Frame.alongAxis [Classical.choice, Quot.sound, propext]
+theorem Monitoring.Frame.axes_car [Classical.choice, Quot.sound, propext]
+theorem Monitoring.Frame.axes_mem [Classical.choice, Quot.sound, propext]
+theorem Monitoring.Frame.axes_star [Classical.choice, Quot.sound, propext]
+theorem Monitoring.Frame.car_lin [Classical.choice, Quot.sound, propext]
+theorem Monitoring.Frame.car_single [Classical.choice, Quot.sound, propext]
+theorem Monitoring.Frame.carried_sum [Classical.choice, Quot.sound, propext]
+theorem Monitoring.Frame.carried_switch [Classical.choice, Quot.sound, propext]
+def Monitoring.Frame.carries [Classical.choice, Quot.sound, propext]
+theorem Monitoring.Frame.carries_creation [Classical.choice, Quot.sound, propext]
+theorem Monitoring.Frame.carry_gram [Classical.choice, Quot.sound, propext]
+theorem Monitoring.Frame.carry_step [Classical.choice, Quot.sound, propext]
 def Monitoring.Frame.chainMajorana [Classical.choice, Quot.sound, propext]
+theorem Monitoring.Frame.chain_relations [Classical.choice, Quot.sound, propext]
+theorem Monitoring.Frame.chain_star [Classical.choice, Quot.sound, propext]
+theorem Monitoring.Frame.chosen_action [Classical.choice, Quot.sound, propext]
+theorem Monitoring.Frame.cliff_cross [Classical.choice, Quot.sound, propext]
+theorem Monitoring.Frame.cliff_square [Classical.choice, Quot.sound, propext]
 theorem Monitoring.Frame.closed_forms [Classical.choice, Quot.sound, propext]
+theorem Monitoring.Frame.combine_coeff [Classical.choice, Quot.sound, propext]
 theorem Monitoring.Frame.compact_frames [Classical.choice, Quot.sound, propext]
 theorem Monitoring.Frame.compact_unit [Classical.choice, Quot.sound, propext]
+theorem Monitoring.Frame.complement_stable [Classical.choice, Quot.sound, propext]
+theorem Monitoring.Frame.conjugate_car [Classical.choice, Quot.sound, propext]
+theorem Monitoring.Frame.conserved_adjoint [Classical.choice, Quot.sound, propext]
+theorem Monitoring.Frame.conserved_moves [Classical.choice, Quot.sound, propext]
+theorem Monitoring.Frame.conserved_slice [Classical.choice, Quot.sound, propext]
 theorem Monitoring.Frame.cont_first [Classical.choice, Quot.sound, propext]
 theorem Monitoring.Frame.cont_mix [Classical.choice, Quot.sound, propext]
 theorem Monitoring.Frame.continuous_entries [Classical.choice, Quot.sound, propext]
 theorem Monitoring.Frame.continuous_normal [Classical.choice, Quot.sound, propext]
 theorem Monitoring.Frame.continuous_occ [Classical.choice, Quot.sound, propext]
+theorem Monitoring.Frame.continuous_run [Classical.choice, Quot.sound, propext]
 theorem Monitoring.Frame.continuous_scale [Classical.choice, Quot.sound, propext]
+theorem Monitoring.Frame.contracting_mode [Classical.choice, Quot.sound, propext]
+theorem Monitoring.Frame.coords [Classical.choice, Quot.sound, propext]
+def Monitoring.Frame.createSite [Classical.choice, Quot.sound, propext]
+theorem Monitoring.Frame.createSite_mode [Classical.choice, Quot.sound, propext]
+theorem Monitoring.Frame.createSite_mul [Classical.choice, Quot.sound, propext]
+theorem Monitoring.Frame.create_recursion [Classical.choice, Quot.sound, propext]
+theorem Monitoring.Frame.create_zero [Classical.choice, Quot.sound, propext]
+def Monitoring.Frame.creation [Classical.choice, Quot.sound, propext]
+theorem Monitoring.Frame.creation_axis [Classical.choice, Quot.sound, propext]
+theorem Monitoring.Frame.creation_eq [Classical.choice, Quot.sound, propext]
+def Monitoring.Frame.cut [Classical.choice, Quot.sound, propext]
+theorem Monitoring.Frame.cut_rank [Classical.choice, Quot.sound, propext]
+theorem Monitoring.Frame.empty_gram [Classical.choice, Quot.sound, propext]
 def Monitoring.Frame.entries [Classical.choice, Quot.sound, propext]
+theorem Monitoring.Frame.error_norm [Classical.choice, Quot.sound, propext]
+theorem Monitoring.Frame.exists_carry [Classical.choice, Quot.sound, propext]
+theorem Monitoring.Frame.exists_carry_partial [Classical.choice, Quot.sound, propext]
+theorem Monitoring.Frame.flip_length [Classical.choice, Quot.sound, propext]
 theorem Monitoring.Frame.forms_lift [Classical.choice, Quot.sound, propext]
+theorem Monitoring.Frame.frame_generators [Classical.choice, Quot.sound, propext]
 def Monitoring.Frame.frames [Classical.choice, Quot.sound, propext]
 theorem Monitoring.Frame.frames_nonempty [Classical.choice, Quot.sound, propext]
+theorem Monitoring.Frame.frames_of_moves [Classical.choice, Quot.sound, propext]
+theorem Monitoring.Frame.from_isotropic [Classical.choice, Quot.sound, propext]
+theorem Monitoring.Frame.gram_occ [Classical.choice, Quot.sound, propext]
+theorem Monitoring.Frame.gram_of_creation [Classical.choice, Quot.sound, propext]
+theorem Monitoring.Frame.gram_orth [Classical.choice, Quot.sound, propext]
+theorem Monitoring.Frame.gram_pos [Classical.choice, Quot.sound, propext]
+theorem Monitoring.Frame.gram_scale [Classical.choice, Quot.sound, propext]
 def Monitoring.Frame.hilbert [Classical.choice, Quot.sound, propext]
+theorem Monitoring.Frame.implement_modes [Classical.choice, Quot.sound, propext]
+theorem Monitoring.Frame.in_closure_of_in_measure [Classical.choice, Quot.sound, propext]
+theorem Monitoring.Frame.isotropic_mode [Classical.choice, Quot.sound, propext]
+def Monitoring.Frame.lin [Classical.choice, Quot.sound, propext]
+theorem Monitoring.Frame.lin_injective [Classical.choice, Quot.sound, propext]
+theorem Monitoring.Frame.lin_mulVec [Classical.choice, Quot.sound, propext]
+theorem Monitoring.Frame.lin_star [Classical.choice, Quot.sound, propext]
+theorem Monitoring.Frame.local_grid_normal_form [Classical.choice, Quot.sound, propext]
+theorem Monitoring.Frame.majorana_entry [Classical.choice, Quot.sound, propext]
+theorem Monitoring.Frame.majorana_normal_form [Classical.choice, Quot.sound, propext]
+theorem Monitoring.Frame.majorana_of_ms [Classical.choice, Quot.sound, propext]
+theorem Monitoring.Frame.majorana_of_word_approx [Classical.choice, Quot.sound, propext]
+theorem Monitoring.Frame.matrix_error_limit [Classical.choice, Quot.sound, propext]
+theorem Monitoring.Frame.measurable_grid_normal_form [Classical.choice, Quot.sound, propext]
 theorem Monitoring.Frame.measurable_majorana_form [Classical.choice, Quot.sound, propext]
 theorem Monitoring.Frame.measurable_normal_form [Classical.choice, Quot.sound, propext]
+theorem Monitoring.Frame.measurable_quadratic_limit [Classical.choice, Quot.sound, propext]
+theorem Monitoring.Frame.measurable_quadratic_normal_form [Classical.choice, Quot.sound, propext]
+theorem Monitoring.Frame.mem_cut [Classical.choice, Quot.sound, propext]
 def Monitoring.Frame.mix [Classical.choice, Quot.sound, propext]
+theorem Monitoring.Frame.mode_mem [Classical.choice, Quot.sound, propext]
+def Monitoring.Frame.modes [Classical.choice, Quot.sound, propext]
+def Monitoring.Frame.moves [Classical.choice, Quot.sound, propext]
+theorem Monitoring.Frame.moves.mul [Classical.choice, Quot.sound, propext]
+theorem Monitoring.Frame.moves_of_generators [Classical.choice, Quot.sound, propext]
+theorem Monitoring.Frame.moves_scale [Classical.choice, Quot.sound, propext]
+theorem Monitoring.Frame.mul_createSite [Classical.choice, Quot.sound, propext]
 theorem Monitoring.Frame.norm_cont_at [Classical.choice, Quot.sound, propext]
 theorem Monitoring.Frame.norm_measurable [Classical.choice, Quot.sound, propext]
 theorem Monitoring.Frame.norm_mem [Classical.choice, Quot.sound, propext]
 def Monitoring.Frame.normal [Classical.choice, Quot.sound, propext]
+theorem Monitoring.Frame.normal_form_of_pairs [Classical.choice, Quot.sound, propext]
 theorem Monitoring.Frame.normal_selection [Classical.choice, Quot.sound, propext]
 theorem Monitoring.Frame.normalize_form [Classical.choice, Quot.sound, propext]
 def Monitoring.Frame.normalized [Classical.choice, Quot.sound, propext]
+def Monitoring.Frame.normalized_form_problem [Classical.choice, Quot.sound, propext]
 def Monitoring.Frame.occDiag [Classical.choice, Quot.sound, propext]
+def Monitoring.Frame.occupationParity [Classical.choice, Quot.sound, propext]
+theorem Monitoring.Frame.occupationParity_sq [Classical.choice, Quot.sound, propext]
+theorem Monitoring.Frame.offsite [Classical.choice, Quot.sound, propext]
+def Monitoring.Frame.orthAxes [Classical.choice, Quot.sound, propext]
+theorem Monitoring.Frame.orthogonal_planes [Classical.choice, Quot.sound, propext]
+def Monitoring.Frame.pairFunctional [Classical.choice, Quot.sound, propext]
+def Monitoring.Frame.pairVector [Classical.choice, Quot.sound, propext]
+def Monitoring.Frame.paired_spectrum [Classical.choice, Quot.sound, propext]
+theorem Monitoring.Frame.paired_spectrum_all [Classical.choice, Quot.sound, propext]
+theorem Monitoring.Frame.parity_cross [Classical.choice, Quot.sound, propext]
+theorem Monitoring.Frame.partial_regular [Classical.choice, Quot.sound, propext]
+def Monitoring.Frame.polar [Classical.choice, Quot.sound, propext]
+theorem Monitoring.Frame.positive_eigenvalue [Classical.choice, Quot.sound, propext]
+def Monitoring.Frame.quadraticGates [Classical.choice, Quot.sound, propext]
+theorem Monitoring.Frame.quadratic_regular [Classical.choice, Quot.sound, propext]
+theorem Monitoring.Frame.quadratic_word [Classical.choice, Quot.sound, propext]
+theorem Monitoring.Frame.readout_inv [Classical.choice, Quot.sound, propext]
+theorem Monitoring.Frame.readout_mix [Classical.choice, Quot.sound, propext]
+theorem Monitoring.Frame.readout_moves [Classical.choice, Quot.sound, propext]
+theorem Monitoring.Frame.real_coords [Classical.choice, Quot.sound, propext]
+theorem Monitoring.Frame.real_cut [Classical.choice, Quot.sound, propext]
+theorem Monitoring.Frame.real_line [Classical.choice, Quot.sound, propext]
+theorem Monitoring.Frame.real_unit [Classical.choice, Quot.sound, propext]
+def Monitoring.Frame.regular [Classical.choice, Quot.sound, propext]
+theorem Monitoring.Frame.regular.mul [Classical.choice, Quot.sound, propext]
+def Monitoring.Frame.regularForms [Classical.choice, Quot.sound, propext]
+theorem Monitoring.Frame.regularForms_of_normalizer [Classical.choice, Quot.sound, propext]
+theorem Monitoring.Frame.regular_conserved [Classical.choice, Quot.sound, propext]
+theorem Monitoring.Frame.regular_one [Classical.choice, Quot.sound, propext]
+theorem Monitoring.Frame.regular_product [Classical.choice, Quot.sound, propext]
+theorem Monitoring.Frame.regular_quadratic [Classical.choice, Quot.sound, propext]
+theorem Monitoring.Frame.regular_readout [Classical.choice, Quot.sound, propext]
+def Monitoring.Frame.regularize [Classical.choice, Quot.sound, propext]
+theorem Monitoring.Frame.regularize_cont [Classical.choice, Quot.sound, propext]
+theorem Monitoring.Frame.regularize_ne [Classical.choice, Quot.sound, propext]
+theorem Monitoring.Frame.regularize_zero [Classical.choice, Quot.sound, propext]
 def Monitoring.Frame.rowsOf [Classical.choice, Quot.sound, propext]
+def Monitoring.Frame.runWord [Classical.choice, Quot.sound, propext]
+theorem Monitoring.Frame.run_allowed [Classical.choice, Quot.sound, propext]
 def Monitoring.Frame.scale [Classical.choice, Quot.sound, propext]
+theorem Monitoring.Frame.scale_gram [Classical.choice, Quot.sound, propext]
 theorem Monitoring.Frame.scale_ne [Classical.choice, Quot.sound, propext]
+theorem Monitoring.Frame.scale_right [Classical.choice, Quot.sound, propext]
+theorem Monitoring.Frame.scale_weight [Classical.choice, Quot.sound, propext]
+theorem Monitoring.Frame.scaled_length [Classical.choice, Quot.sound, propext]
+theorem Monitoring.Frame.second_frame [Classical.choice, Quot.sound, propext]
+theorem Monitoring.Frame.sign_ne_zero [Classical.choice, Quot.sound, propext]
+def Monitoring.Frame.slice [Classical.choice, Quot.sound, propext]
+theorem Monitoring.Frame.slice_both [Classical.choice, Quot.sound, propext]
+theorem Monitoring.Frame.slice_left [Classical.choice, Quot.sound, propext]
+theorem Monitoring.Frame.slice_mem [Classical.choice, Quot.sound, propext]
+theorem Monitoring.Frame.smul_two_inj [Classical.choice, Quot.sound, propext]
+def Monitoring.Frame.spectralSpace [Classical.choice, Quot.sound, propext]
+theorem Monitoring.Frame.split_plane [Classical.choice, Quot.sound, propext]
+theorem Monitoring.Frame.star_pair [Classical.choice, Quot.sound, propext]
+theorem Monitoring.Frame.star_reciprocal [Classical.choice, Quot.sound, propext]
+theorem Monitoring.Frame.star_swap [Classical.choice, Quot.sound, propext]
+def Monitoring.Frame.targets [Classical.choice, Quot.sound, propext]
+def Monitoring.Frame.transports [Classical.choice, Quot.sound, propext]
+theorem Monitoring.Frame.transports.adjoint [Classical.choice, Quot.sound, propext]
+theorem Monitoring.Frame.transports.apply [Classical.choice, Quot.sound, propext]
+theorem Monitoring.Frame.transports.car [Classical.choice, Quot.sound, propext]
+theorem Monitoring.Frame.transports.eigen [Classical.choice, Quot.sound, propext]
+theorem Monitoring.Frame.transports.mul [Classical.choice, Quot.sound, propext]
+theorem Monitoring.Frame.transports.reverse [Classical.choice, Quot.sound, propext]
+def Monitoring.Frame.twoValues [Classical.choice, Quot.sound, propext]
 def Monitoring.Frame.unitSet [Classical.choice, Quot.sound, propext]
 theorem Monitoring.Frame.unit_entry [Classical.choice, Quot.sound, propext]
+theorem Monitoring.Frame.unit_pairing [Classical.choice, Quot.sound, propext]
+def Monitoring.Frame.weight [Classical.choice, Quot.sound, propext]
+theorem Monitoring.Frame.weight_inv [Classical.choice, Quot.sound, propext]
+theorem Monitoring.Frame.weight_regular [Classical.choice, Quot.sound, propext]
+theorem Monitoring.Frame.word_closure [Classical.choice, Quot.sound, propext]
 inductive Monitoring.MarkPath [Classical.choice, Quot.sound, propext]
 theorem Monitoring.MarkPath.boost_bound [Classical.choice, Quot.sound, propext]
 theorem Monitoring.MarkPath.cut [Classical.choice, Quot.sound, propext]
@@ -201,6 +389,25 @@ structure Monitoring.RowLaw [Classical.choice, Quot.sound, propext]
 abbrev Monitoring.Rows [Quot.sound, propext]
 def Monitoring.Terminal [Quot.sound, propext]
 structure Monitoring.Tests [Classical.choice, Quot.sound, propext]
+theorem Monitoring.TimeGrid.add_sq [Classical.choice, Quot.sound, propext]
+theorem Monitoring.TimeGrid.centered_sq [Classical.choice, Quot.sound, propext]
+theorem Monitoring.TimeGrid.compare_increment [Classical.choice, Quot.sound, propext]
+def Monitoring.TimeGrid.comparison [Classical.choice, Quot.sound, propext]
+theorem Monitoring.TimeGrid.comparison.bound [Classical.choice, Quot.sound, propext]
+theorem Monitoring.TimeGrid.drift_sq [Classical.choice, Quot.sound, propext]
+theorem Monitoring.TimeGrid.gronwall [Classical.choice, Quot.sound, propext]
+theorem Monitoring.TimeGrid.jumping [Classical.choice, Quot.sound, propext]
+def Monitoring.TimeGrid.localBounds [Classical.choice, Quot.sound, propext]
+theorem Monitoring.TimeGrid.localBounds.compare [Classical.choice, Quot.sound, propext]
+def Monitoring.TimeGrid.localGrid [Classical.choice, Quot.sound, propext]
+theorem Monitoring.TimeGrid.localGrid.reaches_grid [Classical.choice, Quot.sound, propext]
+def Monitoring.TimeGrid.localStep [Classical.choice, Quot.sound, propext]
+theorem Monitoring.TimeGrid.localStep.compare [Classical.choice, Quot.sound, propext]
+def Monitoring.TimeGrid.past [Classical.choice, Quot.sound, propext]
+theorem Monitoring.TimeGrid.past_cross [Classical.choice, Quot.sound, propext]
+def Monitoring.TimeGrid.reaches [Classical.choice, Quot.sound, propext]
+theorem Monitoring.TimeGrid.reaches.bound [Classical.choice, Quot.sound, propext]
+theorem Monitoring.TimeGrid.reaches.limit [Classical.choice, Quot.sound, propext]
 abbrev Monitoring.Twin [Classical.choice, Quot.sound, propext]
 lemma Monitoring.above_one [Classical.choice, Quot.sound, propext]
 def Monitoring.activeList [Quot.sound, propext]
@@ -706,6 +913,6 @@ theorem Monitoring.xor_both [Classical.choice, Quot.sound, propext]
 theorem Monitoring.xor_twice [Classical.choice, Quot.sound, propext]
 theorem Monitoring.zero_outcome [Classical.choice, Quot.sound, propext]
 
-98 proof modules and one aggregate import passed.
-450 theorems, 152 definitions, abbreviations, structures and inductive types.
+125 proof modules and one aggregate import passed.
+586 theorems, 196 definitions, abbreviations, structures and inductive types.
 Exit status 0.

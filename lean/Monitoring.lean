@@ -4,3 +4,4 @@ import Monitoring.Arbitrary
 import Monitoring.TwoCopy
 import Monitoring.MomentEntropy
 import Monitoring.SelectionNormal
+import Monitoring.EnergySelect

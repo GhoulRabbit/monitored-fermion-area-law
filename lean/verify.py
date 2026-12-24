@@ -147,6 +147,16 @@ def main():
                     "Monitoring.Frame.normal_selection",
                     "Monitoring.Frame.measurable_normal_form",
                     "Monitoring.Frame.measurable_majorana_form",
+                    "Monitoring.Frame.majorana_normal_form",
+                    "Monitoring.Frame.measurable_quadratic_normal_form",
+                    "Monitoring.Frame.measurable_quadratic_limit",
+                    "Monitoring.TimeGrid.compare_increment",
+                    "Monitoring.TimeGrid.localBounds.compare",
+                    "Monitoring.TimeGrid.reaches.bound",
+                    "Monitoring.TimeGrid.reaches.limit",
+                    "Monitoring.TimeGrid.localGrid.reaches_grid",
+                    "Monitoring.Frame.measurable_grid_normal_form",
+                    "Monitoring.Frame.local_grid_normal_form",
                     ):
                 kind = "def" if required == "Monitoring.marks_of_histories" else "theorem"
                 if expected.get(required) != kind:
