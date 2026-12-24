@@ -1,6 +1,6 @@
 # Lean proofs for the strong-monitoring estimates
 
-These proofs accompany [version 2.0](../paper.pdf). They check implications from explicit mathematical data. The supplements of 23 December 2026 add estimates for recorded operators, the two-copy argument, entropy measurability and measurable selection of Majorana bases. The supplements of 24 December prove a normal form for limits of quadratic products, give a time discretization test for convergence and bound the mean entropy of every positive order in terms of cross-cut row moments and an amplified one-leg estimate. The stochastic construction remains in the paper.
+These proofs accompany [version 2.0](../paper.pdf). They check implications from explicit mathematical data. The supplements of 23 December 2026 add estimates for recorded operators, the two-copy argument, entropy measurability and measurable selection of Majorana bases. The supplements of 24 December prove a normal form for limits of quadratic products, give a time discretization test for convergence and bound the mean entropy of every positive order in terms of cross-cut row moments and an amplified one-leg estimate. The estimates below also follow from bounds on finite histories at each time resolution. The construction of these histories for the stochastic equation remains in the paper.
 
 ## Rebuild
 
@@ -14,7 +14,7 @@ lake env python verify.py --jobs 2 --report my-verification.txt
 
 Alternatively, supply the pinned dependency builds on `LEAN_PATH` and pass the matching Lean executable with `--lean`. The verifier copies the proof sources into a fresh directory and rebuilds them with warnings as errors. It does not use prebuilt project objects. The ordinary library build is `lake build Monitoring`.
 
-The [recorded run](verification.txt) lists hashes of 192 proof files and the aggregate import, with 919 named theorems or lemmas and 311 named definitions, abbreviations, structures or inductive types. The audit runs `#print axioms` on those 1230 declarations and accepts only subsets of `propext`, `Classical.choice` and `Quot.sound`. Structure fields are hypotheses. Automatically generated declarations are outside the count.
+The [recorded run](verification.txt) lists hashes of 218 proof files and the aggregate import, with 1000 named theorems or lemmas and 327 named definitions, abbreviations, structures or inductive types. The audit runs `#print axioms` on those 1327 declarations and accepts only subsets of `propext`, `Classical.choice` and `Quot.sound`. Structure fields are hypotheses. Automatically generated declarations are outside the count.
 
 ## Reading the statements
 
@@ -155,8 +155,32 @@ Let α > 0 and b = min(α, 1/2). Suppose the record operators satisfy the comple
 
 where D_b = 2^b/(1 − b) for b < 1/2 and D_(1/2) = 2. This statement holds for every normalized amplitude matrix with a finite reference index. The proof derives the measurable frame and integrability of the entropies. Bounds on the row moment H and the one-leg constant T for the physical dynamics are separate inputs.
 
+## Cut entropy from local histories
+
+For each left Majorana index, consider a single finite expansion of its entire vector of unnormalized moments with the right Majoranas. The summands are complex matrices. A term has a terminal history, a bond count d and a visit count v. In [RawBook.lean](Monitoring/RawBook.lean) the integrated trace norm of each matrix is bounded by its history mass times z^d q^v R. Here z and q are discounts in [0,1]. The local budget and the terminal condition give a total history mass at most one.
+
+For a spatial expansion take R = 1. Every term either has d at least the distance of the source from the other side, or has q^v ≤ T. [RawBound.lean](Monitoring/RawBound.lean) uses one trace-norm test for the full vector. Thus [RawSpatial.lean](Monitoring/RawSpatial.lean) bounds the Born mean of a row norm at distance j by max(z^j, T). For the temporal expansion the identity must hold for each auxiliary matrix, R is its trace norm and every term must have q^v ≤ T. [RawTemporal.lean](Monitoring/RawTemporal.lean) then gives the amplified one-leg estimate. Positivity of each matrix and independence of the terms are unnecessary.
+
+Write δ(a) = min(1, 2a), A(a) = coefficient a and
+
+    H(m,x,y) = ∑_{j=1}^m max(x^j,y) ≤ x/(1−x) + m y    (0 ≤ x < 1, y ≥ 0).
+
+Under completeness and almost-sure membership in the closure of the Majorana normal forms, [PureAction.lean](Monitoring/PureAction.lean) and the accompanying lemmas establish the preservation of a frame vacuum up to a scalar, allowing the zero output. For such an input and a > 0, [PureArea.lean](Monitoring/PureArea.lean) gives
+
+    E[S_a] ≤ A(a) H(m, z^δ(a), T^δ(a)).
+
+This estimate requires the spatial expansions and T ≥ 0. For a normalized arbitrary amplitude on k = m + n > 0 sites add the temporal expansions and take T > 0. With b = min(a,1/2) and ε = min(1,√(2k) T), [RawArea.lean](Monitoring/RawArea.lean) gives
+
+    E[S_a] ≤ A(b) H(m, z^(2b), T^(2b)) + (D_b + 6) k ε^b.
+
+Both estimates apply to the first m sites in occupation order. The compact geometric upper bound on H needs z < 1. The finite sum remains valid at z = 1.
+
+## Transfer from an approximating sequence
+
+[LimitArea.lean](Monitoring/LimitArea.lean) passes the required moment estimates through convergence in measure, allowing the Born weights to change. The histories may change with the resolution. Uniform constants suffice, and no expansion of the limiting instrument is assumed. [LimitComplete.lean](Monitoring/LimitComplete.lean) derives completeness of a measurable limit from mean-square convergence of complete approximations. In [LimitMain.lean](Monitoring/LimitMain.lean), the grid estimates, admissible finite products, completeness and the corresponding history hypotheses at every resolution imply the two displayed bounds for the limit.
+
 ## Remaining hypotheses
 
 For the continuous monitoring equation one must still construct the fields and prove the local moment bounds for the actual random increments, including the approximation of time-dependent coefficients and the treatment of random clock records. The grid and product theorems above specify how these inputs imply the measurable normal form.
 
-The finite histories, their geometric labels and joint bounds on each grouped exterior sum remain inputs to the entropy moment estimate. The stochastic equation, the change of fermionic ordering for a general region, Gaussian preservation for the physical equation, mixed differences, exterior resummation, history enumeration, fixed-word operator comparison, exterior minor estimates, the verification of the amplified estimate for the physical model and one-site asymptotics are treated in the paper. The formal coverage of the main results is partial.
+The finite histories, their geometric labels and joint bounds on each grouped exterior sum remain inputs to the entropy moment estimate. The stochastic equation, the change of fermionic ordering for a general region, verification of the product and grid hypotheses for the physical equation, mixed differences, exterior resummation, history enumeration, fixed-word operator comparison, exterior minor estimates, the construction and bounds of the required component families for the physical model and one-site asymptotics are treated in the paper. The formal coverage of the main results is partial.
