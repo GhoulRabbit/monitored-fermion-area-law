@@ -1,6 +1,6 @@
 # Lean proofs for the strong-monitoring estimates
 
-These proofs accompany [version 2.0](../paper.pdf). They check implications from explicit mathematical data. The supplements of 23 December 2026 add estimates for recorded operators, the two-copy argument, entropy measurability and measurable selection of Majorana bases. The supplement of 24 December proves the normal form for limits of quadratic products and gives a time discretization test for convergence. The stochastic construction remains in the paper.
+These proofs accompany [version 2.0](../paper.pdf). They check implications from explicit mathematical data. The supplements of 23 December 2026 add estimates for recorded operators, the two-copy argument, entropy measurability and measurable selection of Majorana bases. The supplements of 24 December prove a normal form for limits of quadratic products, give a time discretization test for convergence and compare low-order entropies under an amplified one-leg hypothesis. The stochastic construction remains in the paper.
 
 ## Rebuild
 
@@ -14,7 +14,7 @@ lake env python verify.py --jobs 2 --report my-verification.txt
 
 Alternatively, supply the pinned dependency builds on `LEAN_PATH` and pass the matching Lean executable with `--lean`. The verifier copies the proof sources into a fresh directory and rebuilds them with warnings as errors. It does not use prebuilt project objects. The ordinary library build is `lake build Monitoring`.
 
-The [recorded run](verification.txt) lists hashes of 125 proof files and the aggregate import, with 586 named theorems or lemmas and 196 named definitions, abbreviations, structures or inductive types. The audit runs `#print axioms` on those 782 declarations and accepts only subsets of `propext`, `Classical.choice` and `Quot.sound`. Structure fields are hypotheses. Automatically generated declarations are outside the count.
+The [recorded run](verification.txt) lists hashes of 169 proof files and the aggregate import, with 804 named theorems or lemmas and 271 named definitions, abbreviations, structures or inductive types. The audit runs `#print axioms` on those 1075 declarations and accepts only subsets of `propext`, `Classical.choice` and `Quot.sound`. Structure fields are hypotheses. Automatically generated declarations are outside the count.
 
 ## Reading the statements
 
@@ -128,8 +128,21 @@ Suppose the initial error vanishes, the total time is at most T, the mesh is at 
 
 Thus the error tends to zero as δ and R tend to zero. [EnergyCompare.lean](Monitoring/EnergyCompare.lean) passes from the Hilbert–Schmidt norm to the maximum absolute entry used in the selection proof. It also treats comparison against an intermediate scheme whose convergence is supplied separately. In `Frame.local_grid_normal_form` the endpoint error is measured directly against the target field.
 
+## The low-order comparison for arbitrary inputs
+
+Fix a cut with m sites on the left and n on the right, and set k = m + n > 0. Represent an input by a rectangular complex matrix X with tr(XX†) = 1. Its second index allows a finite reference system. The output on record ω has unnormalized amplitudes K(ω)X. All expectations in the comparison below use the measure with density tr(KXX†K†) relative to the reference measure.
+
+[FlipLaw.lean](Monitoring/FlipLaw.lean) derives normalization of this law from the entrywise identity ∫K†K = I and integrability of those entries. [FlipMain.lean](Monitoring/FlipMain.lean) assumes a measurable Majorana normal form and an amplified one-leg estimate with constant T > 0. The latter, defined in [FlipTransfer.lean](Monitoring/FlipTransfer.lean), bounds the integral of a trace norm after a single Majorana insertion and partial trace over the physical sites. It allows every input matrix on the physical system tensored with a spectator of dimension 2k. Verifying this estimate for the physical evolution remains a separate step.
+
+Put ε = min(1, √(2k) T). Let N be the mean number of occupied output modes in the selected frame on one record, and let R be the sum of the k singular ratios in the normal form. Two estimates hold.
+
+* `Sector.first_moment` gives E[max(N,R)] ≤ k ε. The maximum is taken before integration. [FlipCost.lean](Monitoring/FlipCost.lean) controls both terms by the same sum of row norms. A witness constructed from ρ = XX† has trace norm √(2k) tr(ρ) by [FlipWitness.lean](Monitoring/FlipWitness.lean). Its partial trace reads a whole row at once by [FlipReadout.lean](Monitoring/FlipReadout.lean).
+* For 0 < b ≤ 1/2, `Sector.entropy_transfer` gives E[S_b(output)] ≤ E[S_b(vacuum)] + 6k ε^b. The comparison state is column ∅ of the output frame, reshaped at the same cut. Its entropy is averaged with the input's record law. [ClipPowers.lean](Monitoring/ClipPowers.lean) proves trace subadditivity for the relevant matrix powers. [ClipRatio.lean](Monitoring/ClipRatio.lean) bounds the cost of replacing a general output by that column. [SectorBlocks.lean](Monitoring/SectorBlocks.lean) makes the sum of weights at a fixed Majorana degree independent of the chosen frame. [SectorAverage.lean](Monitoring/SectorAverage.lean) then bounds its integral by the number of words of that degree. These estimates control the tails without a separate integrability assumption on either entropy.
+
+`Sector.uniform_frame` selects one measurable frame for all normalized inputs with a fixed reference index type and all orders in this range, assuming almost-sure membership in the closure of the normal forms. The comparison still requires a bound on the entropy of the selected vacuum to give a spatial area bound.
+
 ## Remaining hypotheses
 
 For the continuous monitoring equation one must still construct the fields and prove the local moment bounds for the actual random increments, including the approximation of time-dependent coefficients and the treatment of random clock records. The grid and product theorems above specify how these inputs imply the measurable normal form.
 
-The finite histories, their geometric labels and joint bounds on each grouped exterior sum remain inputs to the entropy moment estimate. The stochastic equation, fermionic ordering, Gaussian preservation, covariance interpretation, mixed differences, exterior resummation, history enumeration, fixed-word operator comparison, exterior minor estimates, Schmidt comparison for small orders and one-site asymptotics are treated in the paper. The formal coverage of the main results is partial.
+The finite histories, their geometric labels and joint bounds on each grouped exterior sum remain inputs to the entropy moment estimate. The stochastic equation, fermionic ordering, Gaussian preservation, covariance interpretation, mixed differences, exterior resummation, history enumeration, fixed-word operator comparison, exterior minor estimates, the verification of the amplified estimate for the physical model and one-site asymptotics are treated in the paper. The formal coverage of the main results is partial.
