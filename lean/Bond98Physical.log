@@ -1,0 +1,83 @@
+Monitoring.Bond.physical_area.{u, u_1} {Ω : Type} {I : Type u_1} {J : Type} [Fintype J] [Nonempty J] [DecidableEq I]
+  [Fintype I] [MeasurableSpace Ω] {m n : ℕ} [NeZero (m + n)] {x h ν a μ t : ℝ} {ξ : MeasureTheory.Measure Ω}
+  [MeasureTheory.IsProbabilityMeasure ξ] {W : ℝ → Ω → ℝ} {ends : I → Monitoring.Occ (m + n)}
+  {P : ℕ → J → Monitoring.Bond.Device ends} (G : J → Monitoring.Bond.Device ends)
+  (h2 : ∀ (e : I), Finset.card (ends e) ≤ 2) (hh : 0 ≤ h) (hn : 0 ≤ ν) (ha : 0 < a)
+  (hm : Monitoring.Frontier.Threshold ends x h ν a) (hμ : 0 ≤ μ) (ht : 0 ≤ t)
+  (hw : Monitoring.Bond.WienerInput ξ W (1 / (2 * a))) (hj : Monitoring.Bond.Joint W)
+  (hp : ∀ r < Monitoring.Bond.countSlabs a t, Monitoring.Bond.Bounds (P r) h ν (a - μ)) :
+  let ρ := Monitoring.Bond.timeLaw (m + n) J ξ μ a t;
+  ∃ K,
+    Monitoring.Sector.complete ρ K ∧
+      Monitoring.Approximation.strong ρ (Monitoring.Bond.exponentials G P W a t) K ∧
+        Monitoring.Approximation.strong ρ (Monitoring.Bond.eulerSteps G P W a t) K ∧
+          Monitoring.Approximation.strong ρ (Monitoring.Bond.itoSums G P W a t) K ∧
+            ∀ (R : Type u) [inst : Fintype R] (α : ℝ),
+              0 < α →
+                ∀ (Y : Matrix (Monitoring.Occ (m + n)) R ℂ),
+                  Monitoring.probabilityWeight Y = 1 →
+                    let β := min α (1 / 2);
+                    let τ := ↑(m + n) * Real.exp (-Monitoring.Approximation.scaleDecay β a * t);
+                    MeasureTheory.IsProbabilityMeasure (Monitoring.bornMeasure ρ fun ω => K ω * Y) ∧
+                      Monitoring.Bond.expected m n ρ K α Y ≤
+                          Monitoring.Bond.graphPrice m n ends β + Monitoring.Approximation.timeConstant β * τ ∧
+                        ∀ (f : Fin (m + n) → Fin (m + n)),
+                          Function.Injective f →
+                            (Monitoring.Frontier.Nearest ends fun i => ↑(f i)) →
+                              Monitoring.Bond.expected m n ρ K α Y ≤
+                                Monitoring.Bond.areaConstant β * Monitoring.Bond.perimeter m n ends +
+                                  Monitoring.Bond.memoryConstant β * τ
+Monitoring.Bond.density_area.{u_1} {Ω : Type} {I : Type u_1} {J : Type} [Fintype J] [Nonempty J] [DecidableEq I]
+  [Fintype I] [MeasurableSpace Ω] {m n : ℕ} [NeZero (m + n)] {x h ν a μ t : ℝ} {ξ : MeasureTheory.Measure Ω}
+  [MeasureTheory.IsProbabilityMeasure ξ] {W : ℝ → Ω → ℝ} {ends : I → Monitoring.Occ (m + n)}
+  {P : ℕ → J → Monitoring.Bond.Device ends} (G : J → Monitoring.Bond.Device ends)
+  (h2 : ∀ (e : I), Finset.card (ends e) ≤ 2) (hh : 0 ≤ h) (hn : 0 ≤ ν) (ha : 0 < a)
+  (hm : Monitoring.Frontier.Threshold ends x h ν a) (hμ : 0 ≤ μ) (ht : 0 ≤ t)
+  (hw : Monitoring.Bond.WienerInput ξ W (1 / (2 * a))) (hj : Monitoring.Bond.Joint W)
+  (hp : ∀ r < Monitoring.Bond.countSlabs a t, Monitoring.Bond.Bounds (P r) h ν (a - μ)) :
+  let η := Monitoring.Bond.timeLaw (m + n) J ξ μ a t;
+  ∃ K,
+    Monitoring.Sector.complete η K ∧
+      Monitoring.Approximation.strong η (Monitoring.Bond.exponentials G P W a t) K ∧
+        Monitoring.Approximation.strong η (Monitoring.Bond.itoSums G P W a t) K ∧
+          ∀ (ρ : Monitoring.Frame.Mat (m + n)) (hρ : Matrix.PosSemidef ρ),
+            Matrix.trace ρ = 1 →
+              MeasureTheory.IsProbabilityMeasure (Monitoring.Bond.stateLaw η K ρ) ∧
+                ∀ (α : ℝ),
+                  0 < α →
+                    let β := min α (1 / 2);
+                    let τ := ↑(m + n) * Real.exp (-Monitoring.Approximation.scaleDecay β a * t);
+                    let H :=
+                      ∫ (ω :
+                        Monitoring.Bond.Sample (m + n) J Ω ×
+                          (Fin (Monitoring.Bond.countSlabs a t) → Monitoring.Bond.Sample (m + n) J Ω)),
+                        Monitoring.Bond.densityEntropy m n α (K ω) hρ ∂Monitoring.Bond.stateLaw η K ρ;
+                    H ≤ Monitoring.Bond.graphPrice m n ends β + Monitoring.Approximation.timeConstant β * τ ∧
+                      ∀ (f : Fin (m + n) → Fin (m + n)),
+                        Function.Injective f →
+                          (Monitoring.Frontier.Nearest ends fun i => ↑(f i)) →
+                            H ≤
+                              Monitoring.Bond.areaConstant β * Monitoring.Bond.perimeter m n ends +
+                                Monitoring.Bond.memoryConstant β * τ
+Monitoring.Bond.physical_integrable {Ω : Type} [MeasurableSpace Ω] {m n : ℕ} {α : ℝ} {η : MeasureTheory.Measure Ω}
+  {K : Ω → Monitoring.Frame.Mat (m + n)} {ρ : Monitoring.Frame.Mat (m + n)} (hk : Monitoring.Sector.complete η K)
+  (hρ : Matrix.PosSemidef ρ) (htr : Matrix.trace ρ = 1) (ha : 0 < α) :
+  MeasureTheory.Integrable (fun ω => Monitoring.Bond.densityEntropy m n α (K ω) hρ) (Monitoring.Bond.stateLaw η K ρ) ∧
+    ∀ᵐ (ω : Ω) ∂Monitoring.Bond.stateLaw η K ρ, 0 < (Monitoring.Bond.afterRecord (K ω) ρ).trace.re
+Monitoring.Bond.conditional_normalization {Ω : Type} [MeasurableSpace Ω] {m n : ℕ} {η : MeasureTheory.Measure Ω}
+  {K : Ω → Monitoring.Frame.Mat (m + n)} {ρ : Monitoring.Frame.Mat (m + n)} (hk : Monitoring.Sector.complete η K)
+  (hρ : Matrix.PosSemidef ρ) :
+  ∀ᵐ (ω : Ω) ∂Monitoring.Bond.stateLaw η K ρ,
+    let Z := Monitoring.Bond.afterRecord (K ω) ρ;
+    let T := Monitoring.Bond.traceOut m n Z;
+    0 < Z.trace.re ∧ Matrix.PosSemidef T ∧ ∑ i, ⋯.eigenvalues i / Z.trace.re = 1
+'Monitoring.Bond.same_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Monitoring.Bond.at_infinity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Monitoring.Bond.price_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Monitoring.Bond.price_half' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Monitoring.Bond.ito_convergence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Monitoring.Bond.physical_area' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Monitoring.Bond.traceOut_gram' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Monitoring.Bond.density_area' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Monitoring.Bond.physical_integrable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Monitoring.Bond.conditional_normalization' depends on axioms: [propext, Classical.choice, Quot.sound]

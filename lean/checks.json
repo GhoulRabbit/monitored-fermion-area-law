@@ -1,0 +1,876 @@
+{
+  "prefix": 534,
+  "prefix_archive": "lean98-records.zip",
+  "prefix_digest": "a549d7a2ee2323b5be96354b096ed3c5838f15be39754bd0c5cfdc6233c33aeb",
+  "scope": "Individual strict checks of the saved modules. The 20 modules at and downstream of BondMultiEulerLayers were rebuilt after replacing a second proof of AlmostPaired.refresh with a direct import of RefineAlmostWord. The two downstream audit logs are unchanged. The toolchain is Lean 4.19.0 with mathlib v4.19.0.",
+  "added": [
+    {
+      "module": "RefineIntegralBase",
+      "source_sha256": "8660387fb5f9fe52820318c9c34432aaad523f3e2f7b81afa3599cb76985e04d",
+      "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "output_bytes": 0,
+      "has_newer_compiled_object": true,
+      "has_newer_diagnostic_log": true
+    },
+    {
+      "module": "RefineIntegralMeas",
+      "source_sha256": "4145e62fe6d7067048bcc52f37b96773237ba092a98ba6b365d792311eb382e5",
+      "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "output_bytes": 0,
+      "has_newer_compiled_object": true,
+      "has_newer_diagnostic_log": true
+    },
+    {
+      "module": "RefineIntegral",
+      "source_sha256": "5428688e35ee7908512cd8a3ed782b1ec6f8c1cbd608a385b480ead816c2be7f",
+      "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "output_bytes": 0,
+      "has_newer_compiled_object": true,
+      "has_newer_diagnostic_log": true
+    },
+    {
+      "module": "RefineScalar",
+      "source_sha256": "149e0578d7570fd3560af72afbe6f3a63cfc627eb50c05f58a980f6ee781cd33",
+      "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "output_bytes": 0,
+      "has_newer_compiled_object": true,
+      "has_newer_diagnostic_log": true
+    },
+    {
+      "module": "RefineVariable",
+      "source_sha256": "91967f6920e3be267f05569c784d0ac633e31e35184ee7eb789ebecde07d6e9b",
+      "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "output_bytes": 0,
+      "has_newer_compiled_object": true,
+      "has_newer_diagnostic_log": true
+    },
+    {
+      "module": "RefineOperator",
+      "source_sha256": "09f8b0560446c8b37998603a27dcb7100ba26fe1195c2757630632e6f93b719f",
+      "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "output_bytes": 0,
+      "has_newer_compiled_object": true,
+      "has_newer_diagnostic_log": true
+    },
+    {
+      "module": "RefineJoint",
+      "source_sha256": "d745bcffcd3acba6f5c770c8f64cfb1260170d3fff768935b34e405ffbda5db2",
+      "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "output_bytes": 0,
+      "has_newer_compiled_object": true,
+      "has_newer_diagnostic_log": true
+    },
+    {
+      "module": "RefineAlmost",
+      "source_sha256": "a19351c61930c120883596e545f30390838539192c19f7e5063ad515c1953fb6",
+      "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "output_bytes": 0,
+      "has_newer_compiled_object": true,
+      "has_newer_diagnostic_log": true
+    },
+    {
+      "module": "RefineEuler",
+      "source_sha256": "c177d171c832f9b885666bde773a26e867fe2fc1946b429717a3944ad8822afb",
+      "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "output_bytes": 0,
+      "has_newer_compiled_object": true,
+      "has_newer_diagnostic_log": true
+    },
+    {
+      "module": "RefineMoment",
+      "source_sha256": "e316dd40448edc882fde1813a7f3cd676c45ab0bed792c5ae28f9b0a96e9e4d5",
+      "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "output_bytes": 0,
+      "has_newer_compiled_object": true,
+      "has_newer_diagnostic_log": true
+    },
+    {
+      "module": "RefineMomentStep",
+      "source_sha256": "f4231c6517547a3ae5b088d5ff101d4e7320dd29865e69f0be63460212d21175",
+      "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "output_bytes": 0,
+      "has_newer_compiled_object": true,
+      "has_newer_diagnostic_log": true
+    },
+    {
+      "module": "RefineAffine",
+      "source_sha256": "0a25aec3d071e39987de9f7fa394f5512f8f1f8ca1c7b3149d63c3308562be49",
+      "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "output_bytes": 0,
+      "has_newer_compiled_object": true,
+      "has_newer_diagnostic_log": true
+    },
+    {
+      "module": "RefineResidual",
+      "source_sha256": "c97beb51979a96cf823773c3ae1ae9fabe4437caeb146cc6a98399f90e636864",
+      "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "output_bytes": 0,
+      "has_newer_compiled_object": true,
+      "has_newer_diagnostic_log": true
+    },
+    {
+      "module": "RefineRotateEuler",
+      "source_sha256": "713301c6fa0698e58039a9014333c149421b1277c5045e84cf10f97ae5e13ebc",
+      "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "output_bytes": 0,
+      "has_newer_compiled_object": true,
+      "has_newer_diagnostic_log": true
+    },
+    {
+      "module": "RefineAlmostBase",
+      "source_sha256": "390e56fc707dba2af7c4150919b3f79c4dd426b469a9b602f20dd70bcbc1d1c7",
+      "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "output_bytes": 0,
+      "has_newer_compiled_object": true,
+      "has_newer_diagnostic_log": true
+    },
+    {
+      "module": "RefineAlmostProd",
+      "source_sha256": "bfd4d44018e04b3db73a67ce0111de76c3fdaec8d37b1cfcd7d7a82d809ac287",
+      "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "output_bytes": 0,
+      "has_newer_compiled_object": true,
+      "has_newer_diagnostic_log": true
+    },
+    {
+      "module": "RefineAlmostWord",
+      "source_sha256": "63198b78361558ae960b2feca41747199758e230829c5ffede582635ee0f193c",
+      "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "output_bytes": 0,
+      "has_newer_compiled_object": true,
+      "has_newer_diagnostic_log": true
+    },
+    {
+      "module": "RefineEulerPulse",
+      "source_sha256": "14581052704179a37a83ad986fc57cd3ecf0bb117d2227037d7ef0dcda02d8d8",
+      "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "output_bytes": 0,
+      "has_newer_compiled_object": true,
+      "has_newer_diagnostic_log": true
+    },
+    {
+      "module": "RefineEulerCell",
+      "source_sha256": "5581b5dffc5721bbfa0cd86563f4e1703b5f19c2d5583a1271af0c0d466abd85",
+      "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "output_bytes": 0,
+      "has_newer_compiled_object": true,
+      "has_newer_diagnostic_log": true
+    },
+    {
+      "module": "RefineEulerSplit",
+      "source_sha256": "29fb4d582ab79bc5e25d3742ac8ad82b34f4f3f445e534b2c811f09ac104d58f",
+      "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "output_bytes": 0,
+      "has_newer_compiled_object": true,
+      "has_newer_diagnostic_log": true
+    },
+    {
+      "module": "RefineEulerPrefix",
+      "source_sha256": "e97fe29764ab667ba5a5e3e40f536941bbf5b33a74c24dca8a74d2e288a0420d",
+      "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "output_bytes": 0,
+      "has_newer_compiled_object": true,
+      "has_newer_diagnostic_log": true
+    },
+    {
+      "module": "RefineEulerEnd",
+      "source_sha256": "bed9183e7a5dd0332268431aaee06e63dff0004e30d95d43bf98f910299d76ac",
+      "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "output_bytes": 0,
+      "has_newer_compiled_object": true,
+      "has_newer_diagnostic_log": true
+    },
+    {
+      "module": "RefineSim",
+      "source_sha256": "da69d8a2e14ef925c4ab0bbc3bc5efc24e2776d657238d34d10150b2461d6301",
+      "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "output_bytes": 0,
+      "has_newer_compiled_object": true,
+      "has_newer_diagnostic_log": true
+    },
+    {
+      "module": "BondMultiCurve",
+      "source_sha256": "8954e9eaa972eab6a2983ec7e7ba5c8fd948e1c968fad821e4f8ed9a5327d7e5",
+      "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "output_bytes": 0,
+      "has_newer_compiled_object": true,
+      "has_newer_diagnostic_log": true
+    },
+    {
+      "module": "BondMultiDevice",
+      "source_sha256": "d16e7c3816726a1ede614fab29c6bbe0e29d40661b2d7637fc3f43411b548d35",
+      "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "output_bytes": 0,
+      "has_newer_compiled_object": true,
+      "has_newer_diagnostic_log": true
+    },
+    {
+      "module": "BondMultiCurveMeas",
+      "source_sha256": "c83d6db260e044b3be569b242fc8bb72c095be881286430684c1bc81ede24473",
+      "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "output_bytes": 0,
+      "has_newer_compiled_object": true,
+      "has_newer_diagnostic_log": true
+    },
+    {
+      "module": "BondMultiRead",
+      "source_sha256": "ace12162c3cec727ec9abf6a83e7d373574bd8a03a87308f32ef70eb3a970823",
+      "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "output_bytes": 0,
+      "has_newer_compiled_object": true,
+      "has_newer_diagnostic_log": true
+    },
+    {
+      "module": "BondMultiEulerMatrix",
+      "source_sha256": "54a461b646c9c0fa9d27e2efcf35d2beae41feb1f9d3517a2baf532c40ea949f",
+      "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "output_bytes": 0,
+      "has_newer_compiled_object": true,
+      "has_newer_diagnostic_log": true
+    },
+    {
+      "module": "RefineProbe",
+      "source_sha256": "afccd4f117ea9f5d2bbcc0f6e71f925ba3688bd0eaefb20255ae2cb44d91e523",
+      "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "output_bytes": 0,
+      "has_newer_compiled_object": true,
+      "has_newer_diagnostic_log": true
+    },
+    {
+      "module": "RefineSimBase",
+      "source_sha256": "9176db8cafbb6bcb023bb831d0184d93613456b5737384c19cf864206e5c0d9a",
+      "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "output_bytes": 0,
+      "has_newer_compiled_object": true,
+      "has_newer_diagnostic_log": true
+    },
+    {
+      "module": "RefineSimMix",
+      "source_sha256": "816159ffa61200d7a683203239b3a516e6cd4641861b3ce2f8d488fe56fed71b",
+      "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "output_bytes": 0,
+      "has_newer_compiled_object": true,
+      "has_newer_diagnostic_log": true
+    },
+    {
+      "module": "RefineSimPulse",
+      "source_sha256": "34f86caff31c6a869e412c7efb5baa5b78addd7cc6938b3f7bd326a63e45a36a",
+      "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "output_bytes": 0,
+      "has_newer_compiled_object": true,
+      "has_newer_diagnostic_log": true
+    },
+    {
+      "module": "RefineSimSelf",
+      "source_sha256": "eec332a567ec598eef95fa9187988ac0919098734cde6906fd3029a5d0d7579f",
+      "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "output_bytes": 0,
+      "has_newer_compiled_object": true,
+      "has_newer_diagnostic_log": true
+    },
+    {
+      "module": "RefineSimEnd",
+      "source_sha256": "027f54a9c1a0dcccface042ae2dc335725ca3451abfb01ff0ddcec6a7bd97867",
+      "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "output_bytes": 0,
+      "has_newer_compiled_object": true,
+      "has_newer_diagnostic_log": true
+    },
+    {
+      "module": "BondMultiEulerAverage",
+      "source_sha256": "521a64e55f830119d71358d9f8a3ee2c1f7be3aa4f1b04ac97ccc780d4e1450e",
+      "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "output_bytes": 0,
+      "has_newer_compiled_object": true,
+      "has_newer_diagnostic_log": true
+    },
+    {
+      "module": "BondMultiEulerStrong",
+      "source_sha256": "dc556eec885fa845192e01cf4b698baf182b616843efb366a973d085446428ad",
+      "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "output_bytes": 0,
+      "has_newer_compiled_object": true,
+      "has_newer_diagnostic_log": true
+    },
+    {
+      "module": "RefineIto",
+      "source_sha256": "43872a4b3038ef66b85303143cc5e7c31b4786d0f4fb957c2f2b3950b993a5b1",
+      "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "output_bytes": 0,
+      "has_newer_compiled_object": true,
+      "has_newer_diagnostic_log": true
+    },
+    {
+      "module": "RefineAudit",
+      "source_sha256": "26ab3c78cc1740cb8ec9a1300d9954ae1a8d946c81135545190a2edb461c81eb",
+      "output_sha256": "99430cb799305a02877d39484e5a9e47004e743be036b7c4470d4fe766f4711a",
+      "output_bytes": 1049,
+      "has_newer_compiled_object": true,
+      "has_newer_diagnostic_log": true
+    },
+    {
+      "module": "BondMultiModel",
+      "source_sha256": "cf0cad30784beebcc8d8212df29040624ae1f6fe3482ed8b518a1ac267fd6126",
+      "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "output_bytes": 0,
+      "has_newer_compiled_object": true,
+      "has_newer_diagnostic_log": true
+    },
+    {
+      "module": "BondMultiRates",
+      "source_sha256": "10096b714c1b2f51dc9954b0830766b9218144d0bdd5a2a77e5ad567f42b489b",
+      "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "output_bytes": 0,
+      "has_newer_compiled_object": true,
+      "has_newer_diagnostic_log": true
+    },
+    {
+      "module": "BondMultiContinuum",
+      "source_sha256": "663d6bf61eaecc3d3efbeb033ecbb6ace654f5e20fa81ecd2d102170b26f918f",
+      "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "output_bytes": 0,
+      "has_newer_compiled_object": true,
+      "has_newer_diagnostic_log": true
+    },
+    {
+      "module": "BondMultiInitial",
+      "source_sha256": "77bed2b6402809b7933cc3d7814a8b2e586e77fb7e5a2835da4c5a712bf12967",
+      "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "output_bytes": 0,
+      "has_newer_compiled_object": true,
+      "has_newer_diagnostic_log": true
+    },
+    {
+      "module": "BondMultiPrepend",
+      "source_sha256": "31cd1a15d537572532dc43e33b071248131970c9236c06c1371b6179b6f455ea",
+      "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "output_bytes": 0,
+      "has_newer_compiled_object": true,
+      "has_newer_diagnostic_log": true
+    },
+    {
+      "module": "BondMultiEulerLayers",
+      "source_sha256": "d04c264bc3b2caa5029adb92e7b56c2cd6696436f2bb5041d81ffbd6adf3e837",
+      "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "output_bytes": 0,
+      "has_newer_compiled_object": true,
+      "has_newer_diagnostic_log": true,
+      "run": {
+        "module": "BondMultiEulerLayers",
+        "argv": [
+          "-j",
+          "1",
+          "-DwarningAsError=true",
+          "-o",
+          "BondMultiEulerLayers.olean",
+          "BondMultiEulerLayers.lean"
+        ],
+        "status": 0,
+        "seconds": 28.171,
+        "checked": "2026-12-26T10:11:41.790343+00:00",
+        "sha256": "d04c264bc3b2caa5029adb92e7b56c2cd6696436f2bb5041d81ffbd6adf3e837",
+        "object": "8677ea5b778b7f77078a64c78399dd9ce2baeba4dd59ba6c0478071c486d1dda",
+        "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "module": "BondMultiEulerMeas",
+      "source_sha256": "4632b20c71bdb631934f921234c90273828739606798ff6292c65923cfdba0a8",
+      "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "output_bytes": 0,
+      "has_newer_compiled_object": true,
+      "has_newer_diagnostic_log": true
+    },
+    {
+      "module": "BondMultiEulerProduct",
+      "source_sha256": "6481b44da87c7187f22d50f9290d1e26ed20c0e60f59dbf4fb69595887d99509",
+      "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "output_bytes": 0,
+      "has_newer_compiled_object": true,
+      "has_newer_diagnostic_log": true,
+      "run": {
+        "module": "BondMultiEulerProduct",
+        "argv": [
+          "-j",
+          "1",
+          "-DwarningAsError=true",
+          "-o",
+          "BondMultiEulerProduct.olean",
+          "BondMultiEulerProduct.lean"
+        ],
+        "status": 0,
+        "seconds": 24.969,
+        "checked": "2026-12-26T10:12:06.772712+00:00",
+        "sha256": "6481b44da87c7187f22d50f9290d1e26ed20c0e60f59dbf4fb69595887d99509",
+        "object": "bd3d8748aa626ceb757d55d08f027c0e6ab4778bc06a2cfeb91732b9bcfcfd96",
+        "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "module": "BondMultiConcatenate",
+      "source_sha256": "dc753f26d955894e212a50f23661743b670719ac42019569c393816ad8ead0dc",
+      "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "output_bytes": 0,
+      "has_newer_compiled_object": true,
+      "has_newer_diagnostic_log": true,
+      "run": {
+        "module": "BondMultiConcatenate",
+        "argv": [
+          "-j",
+          "1",
+          "-DwarningAsError=true",
+          "-o",
+          "BondMultiConcatenate.olean",
+          "BondMultiConcatenate.lean"
+        ],
+        "status": 0,
+        "seconds": 27.25,
+        "checked": "2026-12-26T10:12:34.030506+00:00",
+        "sha256": "dc753f26d955894e212a50f23661743b670719ac42019569c393816ad8ead0dc",
+        "object": "4599d0804e7df3fac47daefca856b588e979d000900c68c8921252622c70122d",
+        "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "module": "BondMultiEulerPhysical",
+      "source_sha256": "5774dfeb6e8e067d7332136beca8ad102976d6de7fc13f285702b21f8abcf92d",
+      "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "output_bytes": 0,
+      "has_newer_compiled_object": true,
+      "has_newer_diagnostic_log": true,
+      "run": {
+        "module": "BondMultiEulerPhysical",
+        "argv": [
+          "-j",
+          "1",
+          "-DwarningAsError=true",
+          "-o",
+          "BondMultiEulerPhysical.olean",
+          "BondMultiEulerPhysical.lean"
+        ],
+        "status": 0,
+        "seconds": 25.312,
+        "checked": "2026-12-26T10:12:59.386353+00:00",
+        "sha256": "5774dfeb6e8e067d7332136beca8ad102976d6de7fc13f285702b21f8abcf92d",
+        "object": "fd72d8277a977587a5d5a57ad6025d0ce923e3d7b4792e92198ac9ada0764df7",
+        "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "module": "BondMultiTimeCost",
+      "source_sha256": "ce192fcf7ea541ed99572246fc4a0c810aac03f7e93d43b8ffe1457c86508585",
+      "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "output_bytes": 0,
+      "has_newer_compiled_object": true,
+      "has_newer_diagnostic_log": true,
+      "run": {
+        "module": "BondMultiTimeCost",
+        "argv": [
+          "-j",
+          "1",
+          "-DwarningAsError=true",
+          "-o",
+          "BondMultiTimeCost.olean",
+          "BondMultiTimeCost.lean"
+        ],
+        "status": 0,
+        "seconds": 31.25,
+        "checked": "2026-12-26T10:13:30.650486+00:00",
+        "sha256": "ce192fcf7ea541ed99572246fc4a0c810aac03f7e93d43b8ffe1457c86508585",
+        "object": "3d772c938f4358df842ffe6bb0dd4effe1c9a4639aab0090c318323fea8b7108",
+        "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "module": "BondMultiSpan",
+      "source_sha256": "a530c786de83c203588eecd72342fca8eea90fe313920edc38860a308cdbff8e",
+      "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "output_bytes": 0,
+      "has_newer_compiled_object": true,
+      "has_newer_diagnostic_log": true,
+      "run": {
+        "module": "BondMultiSpan",
+        "argv": [
+          "-j",
+          "1",
+          "-DwarningAsError=true",
+          "-o",
+          "BondMultiSpan.olean",
+          "BondMultiSpan.lean"
+        ],
+        "status": 0,
+        "seconds": 26.204,
+        "checked": "2026-12-26T10:13:56.856399+00:00",
+        "sha256": "a530c786de83c203588eecd72342fca8eea90fe313920edc38860a308cdbff8e",
+        "object": "54bcf56b6920d568ebbfcf6547e6065faa4dfdea874666c2d7559408593cc6a2",
+        "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "module": "BondMultiTimed",
+      "source_sha256": "18923d9cda32b013b572ad5e66cce8680dd8ca8851f5b5337abfd0f87031865a",
+      "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "output_bytes": 0,
+      "has_newer_compiled_object": true,
+      "has_newer_diagnostic_log": true,
+      "run": {
+        "module": "BondMultiTimed",
+        "argv": [
+          "-j",
+          "1",
+          "-DwarningAsError=true",
+          "-o",
+          "BondMultiTimed.olean",
+          "BondMultiTimed.lean"
+        ],
+        "status": 0,
+        "seconds": 29.125,
+        "checked": "2026-12-26T10:14:25.986044+00:00",
+        "sha256": "18923d9cda32b013b572ad5e66cce8680dd8ca8851f5b5337abfd0f87031865a",
+        "object": "952b3bab17d99e5aa4bc0039fa9cb05ce6a57bdc688a124fd918dab5e0cb2dee",
+        "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "module": "BondMultiAtTime",
+      "source_sha256": "d7c8d836db64415b1b00d30b4c3c9e39bc1ac6de0af26db771949cdbc36a236d",
+      "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "output_bytes": 0,
+      "has_newer_compiled_object": true,
+      "has_newer_diagnostic_log": true,
+      "run": {
+        "module": "BondMultiAtTime",
+        "argv": [
+          "-j",
+          "1",
+          "-DwarningAsError=true",
+          "-o",
+          "BondMultiAtTime.olean",
+          "BondMultiAtTime.lean"
+        ],
+        "status": 0,
+        "seconds": 26.031,
+        "checked": "2026-12-26T10:14:52.039069+00:00",
+        "sha256": "d7c8d836db64415b1b00d30b4c3c9e39bc1ac6de0af26db771949cdbc36a236d",
+        "object": "19408c171d3b3edb149c57d2754453a53e601a8ae57d14f40d3ec6a77db0df2d",
+        "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "module": "BondMultiChain",
+      "source_sha256": "a72f2e1273e833f40124bdb5ba6073c96c890c6502aed7293dba5166318b9e0c",
+      "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "output_bytes": 0,
+      "has_newer_compiled_object": true,
+      "has_newer_diagnostic_log": true
+    },
+    {
+      "module": "BondMultiDecay",
+      "source_sha256": "0e2b778ce6dc31283ea0b9919ceda783c01c1943ead32ad244a9c6ffb5ce773b",
+      "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "output_bytes": 0,
+      "has_newer_compiled_object": true,
+      "has_newer_diagnostic_log": true,
+      "run": {
+        "module": "BondMultiDecay",
+        "argv": [
+          "-j",
+          "1",
+          "-DwarningAsError=true",
+          "-o",
+          "BondMultiDecay.olean",
+          "BondMultiDecay.lean"
+        ],
+        "status": 0,
+        "seconds": 30.031,
+        "checked": "2026-12-26T10:15:22.103573+00:00",
+        "sha256": "0e2b778ce6dc31283ea0b9919ceda783c01c1943ead32ad244a9c6ffb5ce773b",
+        "object": "15dd9cc80fd79898412d92ff4501699f32e6a8e77d7249fe7c1417b12a0c4d17",
+        "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "module": "BondMultiArea",
+      "source_sha256": "9a0b97b7cfed49910593d8d7ffd4480adaec6a3caab3c8e7aa6642c14895488c",
+      "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "output_bytes": 0,
+      "has_newer_compiled_object": true,
+      "has_newer_diagnostic_log": true,
+      "run": {
+        "module": "BondMultiArea",
+        "argv": [
+          "-j",
+          "1",
+          "-DwarningAsError=true",
+          "-o",
+          "BondMultiArea.olean",
+          "BondMultiArea.lean"
+        ],
+        "status": 0,
+        "seconds": 28.171,
+        "checked": "2026-12-26T10:15:50.281859+00:00",
+        "sha256": "9a0b97b7cfed49910593d8d7ffd4480adaec6a3caab3c8e7aa6642c14895488c",
+        "object": "19fe6d96a9e0f6ae73c7b844a22dd2255c0d47ce371cc629ecea4911378ccc0b",
+        "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "module": "Bond98Continuum",
+      "source_sha256": "f0d9855b830b29a7817a975fd8171ccdbf7badf4039825d75329b2fee815d334",
+      "output_sha256": "ab2db997b46d6e394480476c07cbfc20d65dc1e2ee36b88ed82c97b1f83187aa",
+      "output_bytes": 1969,
+      "has_newer_compiled_object": true,
+      "has_newer_diagnostic_log": true,
+      "run": {
+        "module": "Bond98Continuum",
+        "argv": [
+          "-j",
+          "1",
+          "-DwarningAsError=true",
+          "-o",
+          "Bond98Continuum.olean",
+          "Bond98Continuum.lean"
+        ],
+        "status": 0,
+        "seconds": 96.329,
+        "checked": "2026-12-26T10:17:26.612732+00:00",
+        "sha256": "f0d9855b830b29a7817a975fd8171ccdbf7badf4039825d75329b2fee815d334",
+        "object": "79c37539c792553eeef140f2e7cd4b1fbcc124ba0eee90fd45d2a27705b12956",
+        "output_sha256": "ab2db997b46d6e394480476c07cbfc20d65dc1e2ee36b88ed82c97b1f83187aa"
+      }
+    },
+    {
+      "module": "BondMultiSimMeas",
+      "source_sha256": "65ddc8b0c990e9be955a00c988b883bb582ee6737906c745e12f83a2b757d529",
+      "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "output_bytes": 0,
+      "has_newer_compiled_object": true,
+      "has_newer_diagnostic_log": true
+    },
+    {
+      "module": "BondMultiSimPhysical",
+      "source_sha256": "c70e11894040a67f66aa0081a421eca822a0edd441f53170719ee8d6113e8dd0",
+      "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "output_bytes": 0,
+      "has_newer_compiled_object": true,
+      "has_newer_diagnostic_log": true,
+      "run": {
+        "module": "BondMultiSimPhysical",
+        "argv": [
+          "-j",
+          "1",
+          "-DwarningAsError=true",
+          "-o",
+          "BondMultiSimPhysical.olean",
+          "BondMultiSimPhysical.lean"
+        ],
+        "status": 0,
+        "seconds": 24.703,
+        "checked": "2026-12-26T10:17:51.341535+00:00",
+        "sha256": "c70e11894040a67f66aa0081a421eca822a0edd441f53170719ee8d6113e8dd0",
+        "object": "13423669ee45795985f61cf499a06c897c89da570d209d7d645e139f666ec3ea",
+        "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "module": "BondMultiIto",
+      "source_sha256": "65a8fef1ce58fd4e111329121793a6b27287bb0c63ed20b4364795ac3e9a71c4",
+      "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "output_bytes": 0,
+      "has_newer_compiled_object": true,
+      "has_newer_diagnostic_log": true,
+      "run": {
+        "module": "BondMultiIto",
+        "argv": [
+          "-j",
+          "1",
+          "-DwarningAsError=true",
+          "-o",
+          "BondMultiIto.olean",
+          "BondMultiIto.lean"
+        ],
+        "status": 0,
+        "seconds": 24.015,
+        "checked": "2026-12-26T10:18:15.380030+00:00",
+        "sha256": "65a8fef1ce58fd4e111329121793a6b27287bb0c63ed20b4364795ac3e9a71c4",
+        "object": "a4bdebea0c9edf5f1fc2f09c34bcd43aec03f31d00a1b67615174af6d3535ec4",
+        "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "module": "BondMultiUniversal",
+      "source_sha256": "14ff236053c574bfba12c9f1da0193dbc6fed237e34f9f2b3bf1fc49dcfb93b0",
+      "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "output_bytes": 0,
+      "has_newer_compiled_object": true,
+      "has_newer_diagnostic_log": true,
+      "run": {
+        "module": "BondMultiUniversal",
+        "argv": [
+          "-j",
+          "1",
+          "-DwarningAsError=true",
+          "-o",
+          "BondMultiUniversal.olean",
+          "BondMultiUniversal.lean"
+        ],
+        "status": 0,
+        "seconds": 25.11,
+        "checked": "2026-12-26T10:18:40.490051+00:00",
+        "sha256": "14ff236053c574bfba12c9f1da0193dbc6fed237e34f9f2b3bf1fc49dcfb93b0",
+        "object": "19a4cb4329947ddba08ca58fd4658bca2965abba73cbdfc1d0e7bae1d399ec38",
+        "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "module": "BondMultiShell",
+      "source_sha256": "044b9bb293e93e01c6841d6f00f2e7283c8f390ae7186704c476d0abd9c0c706",
+      "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "output_bytes": 0,
+      "has_newer_compiled_object": true,
+      "has_newer_diagnostic_log": true,
+      "run": {
+        "module": "BondMultiShell",
+        "argv": [
+          "-j",
+          "1",
+          "-DwarningAsError=true",
+          "-o",
+          "BondMultiShell.olean",
+          "BondMultiShell.lean"
+        ],
+        "status": 0,
+        "seconds": 26.375,
+        "checked": "2026-12-26T10:19:06.867393+00:00",
+        "sha256": "044b9bb293e93e01c6841d6f00f2e7283c8f390ae7186704c476d0abd9c0c706",
+        "object": "3ddebeb2e91bbba8a7de99cd99597380024d6e487375b60e4ba65b08f1cabe11",
+        "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "module": "BondMultiPhysical",
+      "source_sha256": "a4eb4f4c7b343c0252df33bca68a39cd6574c83a58087fed7e73290b69ecbc73",
+      "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "output_bytes": 0,
+      "has_newer_compiled_object": true,
+      "has_newer_diagnostic_log": true,
+      "run": {
+        "module": "BondMultiPhysical",
+        "argv": [
+          "-j",
+          "1",
+          "-DwarningAsError=true",
+          "-o",
+          "BondMultiPhysical.olean",
+          "BondMultiPhysical.lean"
+        ],
+        "status": 0,
+        "seconds": 24.781,
+        "checked": "2026-12-26T10:19:31.661822+00:00",
+        "sha256": "a4eb4f4c7b343c0252df33bca68a39cd6574c83a58087fed7e73290b69ecbc73",
+        "object": "95421be37bda4a483b3a972979b88852147bb47b2c1766f25fec143ae115b590",
+        "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "module": "BondMultiDensity",
+      "source_sha256": "c06172f27bf6022098029f930f349a5c8a3f38b4c1cbf6d58ca199dc819cdbf7",
+      "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "output_bytes": 0,
+      "has_newer_compiled_object": true,
+      "has_newer_diagnostic_log": true,
+      "run": {
+        "module": "BondMultiDensity",
+        "argv": [
+          "-j",
+          "1",
+          "-DwarningAsError=true",
+          "-o",
+          "BondMultiDensity.olean",
+          "BondMultiDensity.lean"
+        ],
+        "status": 0,
+        "seconds": 28.344,
+        "checked": "2026-12-26T10:20:00.006662+00:00",
+        "sha256": "c06172f27bf6022098029f930f349a5c8a3f38b4c1cbf6d58ca199dc819cdbf7",
+        "object": "222d8aede7d82136545f9efd91d3dba4dd50cc5e1167c60d631d795ccbd0b0df",
+        "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "module": "BondMultiStates",
+      "source_sha256": "61a56342bc06af95d6248926f4e1db549d1ded7b006a2cd9425ee78f67ea030e",
+      "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "output_bytes": 0,
+      "has_newer_compiled_object": true,
+      "has_newer_diagnostic_log": true,
+      "run": {
+        "module": "BondMultiStates",
+        "argv": [
+          "-j",
+          "1",
+          "-DwarningAsError=true",
+          "-o",
+          "BondMultiStates.olean",
+          "BondMultiStates.lean"
+        ],
+        "status": 0,
+        "seconds": 26.469,
+        "checked": "2026-12-26T10:20:26.508351+00:00",
+        "sha256": "61a56342bc06af95d6248926f4e1db549d1ded7b006a2cd9425ee78f67ea030e",
+        "object": "798554b9ea542d1432916adeb1b180306dfdbe767f4aadc70c0abe6190d25e4c",
+        "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "module": "BondMultiStateCosts",
+      "source_sha256": "3d6f18ff3904beb82ac663f980e36d4112f8ea21f52bee983596af37c0097657",
+      "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "output_bytes": 0,
+      "has_newer_compiled_object": true,
+      "has_newer_diagnostic_log": true,
+      "run": {
+        "module": "BondMultiStateCosts",
+        "argv": [
+          "-j",
+          "1",
+          "-DwarningAsError=true",
+          "-o",
+          "BondMultiStateCosts.olean",
+          "BondMultiStateCosts.lean"
+        ],
+        "status": 0,
+        "seconds": 28.062,
+        "checked": "2026-12-26T10:20:54.574770+00:00",
+        "sha256": "3d6f18ff3904beb82ac663f980e36d4112f8ea21f52bee983596af37c0097657",
+        "object": "6eec0667f90be1f889a4ce53db7d39b4ac04af1aceb381e36dc60536acb7132f",
+        "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "module": "Bond98Physical",
+      "source_sha256": "0ba504e3e2174f3f829e0aaf46d57dc2c5e00009b86268c5d570f3bc2c5aef8a",
+      "output_sha256": "e567fe16279e04dbc6c5a87c29cddaebd1079dce31713cc8ec96f0db58ac0f1b",
+      "output_bytes": 6569,
+      "has_newer_compiled_object": true,
+      "has_newer_diagnostic_log": true,
+      "run": {
+        "module": "Bond98Physical",
+        "argv": [
+          "-j",
+          "1",
+          "-DwarningAsError=true",
+          "-o",
+          "Bond98Physical.olean",
+          "Bond98Physical.lean"
+        ],
+        "status": 0,
+        "seconds": 52.86,
+        "checked": "2026-12-26T10:21:47.437330+00:00",
+        "sha256": "0ba504e3e2174f3f829e0aaf46d57dc2c5e00009b86268c5d570f3bc2c5aef8a",
+        "object": "06d8631baa8d845b1d4f718ff9a4318f09ba5ae36310fa2f4a0f190c7c0bdd69",
+        "output_sha256": "e567fe16279e04dbc6c5a87c29cddaebd1079dce31713cc8ec96f0db58ac0f1b"
+      }
+    }
+  ]
+}

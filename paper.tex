@@ -49,24 +49,28 @@
 {\fontsize{19bp}{23bp}\selectfont\bfseries An area law for free fermions under\\strong local monitoring\par}
 \vspace{6pt}{\large Zirun Nie\par}
 {\small Qiuzhen College, Tsinghua University\par}
-\vspace{3pt}Version 2.0, 22 December 2026
+\vspace{3pt}Version 3.0, 26 December 2026
 \end{center}
 
 \noindent\textbf{Abstract.}
-We prove a trajectory area law for free fermions under sufficiently
-strong occupation monitoring. On a chain the estimate holds for every
-initial density matrix and every positive R\'enyi order after a time
-logarithmic in the system size. At orders at least one half we bound
-the exponential moment of the entropy, with a transient proportional
-to the size of the observed region. We allow
-diffusive and Poisson measurements, pairing, and white-noise hopping.
-On bounded-degree graphs we obtain a boundary estimate at orders at
-least one half, and on fixed-dimensional lattices at all positive
-orders. We follow connected components of odd local parities
-through two copies of the same record. A conserved operator implements
-a swap on the observed region. Its real exponential can be moved to
-the sparsest interface of each component, giving control of small
-eigenvalues even for non-Gaussian inputs.
+We prove a strong-monitoring area law of the kind requested by
+Fava, Piroli, Bernard and Nahum for one flavor of free fermions.
+On a chain, a positive occupation readout rate $a$ suffices if
+$a\ge28h+600\nu$, where $h$ bounds deterministic hopping and
+$\nu$ bounds the Brownian variance on each bond.
+For every $a>8h$ we also give a positive admissible noise budget.
+The estimate holds for arbitrary initial density matrices at all
+positive R\'enyi orders after a logarithmic transient.
+At orders at least one half we control the exponential moment
+of the entropy. We allow pairing and both diffusive and Poisson
+measurements. We obtain area bounds on bounded-degree graphs at
+orders at least one half and on fixed-dimensional lattices at
+all positive orders. We follow odd local parities in two copies
+of the same record. Separating the deterministic insertions from
+the noise and averaging a signed Cauchy formula lowers the required
+rate. A Lean formalization verifies the arbitrary-input mean
+bound under a stronger rate condition for the matrix limit of
+explicit stochastic sums.
 
 \section{Local measurements and the fermionic area law}
 
@@ -109,6 +113,9 @@ fermion algebra, or equivalently the partial trace after placing the
 modes of $A$ first in fermionic order. Entropies are in nats.
 We write $S_\alpha(\sigma)=\log\Tr\sigma^\alpha/(1-\alpha)$
 for $0<\alpha\ne1$ and $S_1(\sigma)=-\Tr\sigma\log\sigma$.
+
+We state the bounds first with the rates proved in the second
+version. Theorem~\ref{bridge98} relaxes the required rates.
 
 \begin{theorem}[Trajectory area law]\label{area}
 Suppose $a>0$ and either
@@ -189,6 +196,29 @@ The whole-system purification bound holds at all positive orders on
 every graph under these rate bounds.
 \end{theorem}
 
+\subsection{Improved rates and small noise}
+
+\begin{theorem}\label{bridge98}
+The conclusions of Theorems~\ref{area}--\ref{graphs} hold, with
+the parameters of Section~\ref{separate}, under any one of the following
+sufficient conditions, always with $a>0$.
+\begin{align}
+ &a\ge 28h+600\nu &&\text{on an open chain},\label{newchain}\\
+ &a\ge 18\Delta h+232\Delta^2\nu &&\text{on a graph},\label{newgraph}\\
+ &a>4\Delta h,\qquad
+       (a-4\Delta h)^3\ge336\Delta^2\nu a^2
+           &&\text{on a graph}.\label{bridge}
+\end{align}
+One may take $\Delta=2$ for a chain in the last two conditions.
+The restriction \eqref{shellsum} for low orders on a general graph
+uses the spatial parameter $u$ chosen in Section~\ref{separate}.
+In \eqref{coh} the temporal prefactor $21/20$ is unchanged.
+\end{theorem}
+
+For example, suppose $4\Delta h<a$ has already been fixed. Then
+every noise budget up to $(a-4\Delta h)^3/(336\Delta^2a^2)$ still
+gives the area law in the same geometries and orders.
+
 \paragraph{Difficulties in estimating two-point functions.}
 Summing individual entries of a covariance matrix pays up to $L$
 times for a single row. Instead we test the whole row against one
@@ -229,10 +259,10 @@ continuous-time dynamics.
 
 The Gaussian entropy formula is classical \cite{Peschel,areaReview}.
 The first version of this work bounded individual correlations on a
-chain and gave an $L^2$ transient for Gaussian inputs. The row
-estimate, boundary count and two-copy arguments are developed
-below. We give the precise scope of the accompanying Lean proofs
-in Section~\ref{checks}.
+chain and gave an $L^2$ transient for Gaussian inputs. The second version introduced the row estimate, the
+boundary count and the two-copy argument. Sections~\ref{signedprice}
+and~\ref{separate} of the present version improve the noise bounds in
+two steps. Section~\ref{checks} gives the scope of the extended Lean proofs.
 
 \section{Records and trace norms}\label{law}
 
@@ -1637,30 +1667,557 @@ fixed left half-line tends to zero. This gives
 $\E g_\alpha(Y)\sim e^{b^2\kappa t/2}/(1-\alpha)$, proving the
 last line.
 
+\section{A sharper threshold for Brownian hopping}\label{signedprice}
+
+The sufficient rate in \eqref{white} can be lowered to
+\begin{equation}\label{improvedgraph}
+             a\ge 32\Delta h+512\Delta^2\nu .
+\end{equation}
+On the chain the second condition in \eqref{chainrates} can be
+lowered to
+\begin{equation}\label{improvedchain}
+             a\ge \frac{105}{2}h+\frac{11025}{8}\nu .
+\end{equation}
+In either case assume $a>0$. All conclusions in
+Theorems~\ref{area}--\ref{graphs} remain valid in their respective
+settings, with the same restriction \eqref{shellsum} on a general
+graph at orders below one half. We may use
+\[
+       \tau=\frac1{2a},\qquad u=q^{-1}=\frac{21}{20},\qquad
+       v=2a\log(21/20).
+\]
+We keep the deterministic criteria \eqref{static} and $\nu=0$,
+$a>8h$ unchanged.
+
+There are two savings. Even on a single edge the total parity
+constraint leaves four choices once an entering leg is specified.
+Knowing the parity of the power of that edge reduces the count to
+two. On graphs we also sum the weights of connected edge sets
+during the exploration, keeping the edges that close cycles.
+
+\subsection{A switch on the part that changes local parity}
+
+At an endpoint $i$ write a noise coefficient on $e=\{i,j\}$ as
+\[
+  B=D+A,\qquad D=\tfrac12(B+Z_i B Z_i),\qquad
+  A=\tfrac12(B-Z_i B Z_i).
+\]
+The decomposition agrees at the two endpoints since $B$ commutes
+with $Z_iZ_j$. Quadraticity makes $D$ a linear combination of the
+identity and the two number operators. Use $D+z_e A$ in the
+noise and its square in the drift. Treat each deterministic bond
+the same way, absorbing its diagonal part into the on-site
+Hamiltonian. Its odd part has norm at most $h$. All noise
+coordinates are retained even when $z_e=0$.
+
+For an edge set $F$ use switch value 1 on $F$ and 0 elsewhere.
+The full set still gives the actual instrument. The alternating
+sum \eqref{mobius} and its inversion are unchanged as algebraic
+identities. For a fixed difference on $F$, condition on the
+noises of edges outside $F$. Their diagonal Hamiltonians commute.
+In the Stratonovich equation their product of phase rotations
+is a scalar times a product of on-site number rotations. Passing
+to the frame given by this product removes those Hamiltonians.
+The independent remaining Brownian motions have zero cross
+variation with the phase rotations. In the rotated frame each
+remaining coefficient is conjugated by the rotation at the
+current time. Conditional on the removed paths, these are bounded
+measurable coefficients with the same norm and local parity
+properties. All occupation measurements commute with the
+rotation. The final rotation factors over blocks and preserves
+the record norm.
+
+This conditioning also applies to the exterior summation.
+For a prescribed family, first sum all free horizontal choices
+on the unvisited vertices by inclusion--exclusion. The result has
+all exterior bonds switched on. Condition only on the noises
+of the bonds forced absent, including unchosen chords and unused
+bonds between visited and unvisited vertices. The same phase
+rotation works for every evaluation of the remaining switches.
+It gives the independent block factors and the exterior
+instrument in the rotated frame. The estimates below hold
+uniformly in the removed paths. We can integrate over them last.
+In particular their shared phases introduce no independence
+assumption between the two original endpoints.
+
+\subsection{A conditional moment estimate}
+
+Fix a coefficient with $\|B\|_\infty\le b$ and put $L=D+z A$,
+$t=\Im z$. Since $D-A=Z_i B Z_i$, the parallelogram law gives
+\[
+        \|Df\|^2+\|Af\|^2\le b^2\|f\|^2 .
+\]
+Use the inner product linear in its second argument. The drift of
+the squared norm from this coordinate is
+\begin{align*}
+ \|Lf\|^2-\Re\langle f,L^2f\rangle
+   &=2t^2\|Af\|^2-2t\,\Im\langle Df,Af\rangle\\
+   &\le (2t^2+\tfrac12)\|Af\|^2+2t^2\|Df\|^2\\
+   &\le 2(R^2+\tfrac14)b^2\|f\|^2,\qquad |z|\le R .
+\end{align*}
+The first inequality follows from $\|Af+2itDf\|^2\ge0$.
+This calculation allows both parts of the coefficient to use
+the same Brownian increment. For a block of $k>0$ edges write
+\[
+       c_R=(2Rh+2(R^2+\tfrac14)\nu)\tau .
+\]
+The conditional moment bound in \eqref{gron} becomes
+$e^{kc_R}\|f\|^2$. The same bound on the record norm holds for
+both the single-copy and two-copy analytic maps, at every
+spectator dimension.
+
+One can keep the complex parameters entirely on a finite mesh.
+For the mixed coefficient use, over a step of length $\delta$,
+\[
+ e^{-\delta^2R^4 b^4/2}
+       \left(I-\tfrac12\delta L^2-i L\,\Delta W\right).
+\]
+Its mean squared norm on $f$, before the scalar factor, is
+$\|f\|^2$ plus $\delta$ times the drift displayed above plus
+$\delta^2\|L^2 f\|^2/4$. For $R\ge1$ we have
+$\|L\|_\infty^2\le 2R^2 b^2$. Thus the scalar factor gives
+a squared-norm bound of
+$\exp(2\delta(R^2+1/4)b^2)\|f\|^2$ by $1+x\le e^x$.
+Use exact deterministic phases and on-site instruments between
+these factors. Composition on independent increments adds the
+exponents. The sum of the omitted scalar exponents is bounded
+by a constant times the mesh size on any fixed finite interval.
+
+For clarity, convergence on the real switches follows by the
+same mean-square Euler comparison as in Section~\ref{gauss}.
+On a step with bounded constant coefficients the ordered product
+differs from the Euler update by a term with conditional mean
+$O(\delta^2)$ and conditional second moment $O(\delta^2)$ on
+unit vectors. Indeed the terms of order $\delta$ beyond the
+Euler update are products of independent centered increments
+or centered squares from the on-site exponentials. Higher terms
+obey the stated bounds by the Gaussian moments. Comparing with
+the exact step gives the same local estimates by the It\^o
+isometry and one iteration of the integral equation. In the
+squared-error recursion the cross term against the old error
+has the same order after $2xy\le\delta x^2+\delta^{-1}y^2$,
+since the conditional mean of the local error is $O(\delta^2)$
+and the centered update has second moment $O(\delta)$. Iteration
+gives an $O(\max\delta)$ mean-square error. Approximate bounded
+time-dependent coefficients in $L^2$ by their interval averages,
+which preserve the rate bounds by convexity. Gronwall and the
+It\^o isometry pass to the given coefficients. One may first
+fix the finite clock times, divide at each ring and sum the
+outcome labels. The projectors preserve squared norm in this
+sum. All required evaluations for the split below lie in the
+finite set $\{-1,0,1\}^k$. A common almost sure subsequence there
+and Fatou's lemma pass the integrated norm estimates to the
+limit. Finally average over the clocks.
+
+\subsection{The signed Cauchy coefficients}
+
+For one coordinate of either analytic map $F$, split its
+difference into
+\[
+   E F=\frac{F(1)+F(-1)}2-F(0),\qquad
+   O F=\frac{F(1)-F(-1)}2 .
+\]
+Their sum is $F(1)-F(0)$. On the circle $z=Re^{i\theta}$,
+using angular measure $\dd\theta/(2\pi)$, the Cauchy kernels
+of $E$ and $O$ are respectively
+\[
+       \frac{1}{z^2-1},\qquad \frac{z}{z^2-1}.
+\]
+Their absolute values are at most $1/(R^2-1)$ and
+$R/(R^2-1)$. For a block on $k$ edges let $S$ be the set on
+which we choose $O$. Iteration gives an individual price
+\[
+    w_S=e^{kc_R}\frac{R^{|S|}}{(R^2-1)^k},\qquad
+    \sum_S w_S=\left(\frac{e^{c_R}}{R-1}\right)^k .
+\]
+The two estimates can also be obtained by testing against a
+norming trace functional separately at each record and integrating
+the scalar Cauchy formula. In either form the bound is uniform
+over finite spectators.
+
+Conjugation by $Z_i$ switches the sign of precisely the
+incident parameters. In the two-copy action use $Z_i\otimes Z_i$.
+The block with sign set $S$ therefore takes input parity
+$\epsilon_i\in\{-1,1\}$ to output parity
+$\epsilon_i(-1)^{\deg_S(i)}$. Indeed, switching a sign leaves
+$E$ invariant and negates $O$. The prescribed sign set fixes
+all output labels from all input labels, and conversely.
+For a block on $r$ sites and a prescribed odd leg on either
+side, at most $2^{r-1}\le2^k$ labelings remain. With no leg
+specified the bound is $2^r\le2^{k+1}$. We keep $S$ in the
+component data. On every unvisited block both choices sum
+back to the unsplit difference. Each selected term is a
+linear combination of genuine real-switch maps, so the
+transport identity \eqref{conserve} continues to hold for
+each of them separately.
+
+\subsection{Weighted connected sets}
+
+Let $U$ be a set of vertices in a finite graph of maximum
+degree at most $\Delta$. Denote by $\mathcal F(U)$ the family
+of edge sets every nonempty connected component of which
+meets $U$. For $y\ge0$ and $A_0\ge1$ we claim
+\begin{equation}\label{weightedfrontier}
+    (1+y A_0)^\Delta\le A_0
+    \quad\Longrightarrow\quad
+    \sum_{F\in\mathcal F(U)}y^{|F|}\le A_0^{|U|}.
+\end{equation}
+The claim holds for any subfamily. Induct on
+$|U|+\max_F|F|$, treating an empty family separately. If $U$
+is empty, only the empty edge set is possible. Otherwise
+choose $x\in U$ and group the sets by the exact subset $B$
+of selected edges incident to $x$. Delete those edges, remove
+$x$ from $U$, and add the opposite endpoints of $B$ to form
+$U'$. Every remaining component meets $U'$. For fixed $B$
+the remaining set determines the original one. We have
+$|U'|\le|U|-1+|B|$, and the induction parameter drops by at
+least one, including when $B$ is empty. Thus the sum is at most
+\[
+       A_0^{|U|-1}\sum_{B\subseteq E(x)}(yA_0)^{|B|}
+       =A_0^{|U|-1}(1+y A_0)^{\deg(x)}\le A_0^{|U|}.
+\]
+This argument includes all edges of a cycle. Taking $U$
+to be a single vertex and removing the empty set gives the
+rooted bound $A_0-1$.
+
+Put $y=2u e^{c_R}/(R-1)$. For each fixed nonempty horizontal
+edge set our price sum, including its labels and choices of
+$S$, is at most $q^{-1} y^k$ at a prescribed entry.
+By \eqref{weightedfrontier} the sum of the next prices is
+at most
+\[
+       q^{-1}\left(e^{-a\tau}+A_0-1\right).
+\]
+At a specified crossing the first block must contain the
+bond, so we may bound its positions by rooting at one fixed
+endpoint. The price is at most $2q^{-1}(A_0-1)$.
+On a chain there are at most $k+1$ positions through a vertex
+and at most $k$ through a bond. Thus $A_0=(1-y)^{-2}$ works
+for $0\le y<1$, and the first price at a crossing is at
+most $2q^{-1}y/(1-y)^2$.
+
+For use in the estimates of Sections~\ref{boundary} and
+\ref{swap}, one may take a common crossing constant
+$2(A_0-1)/(1-q)$ by summing $q^\ell$ over layers $\ell\ge1$.
+It bounds both the two-leg charge and the marked-family charge.
+All other steps of Lemma~\ref{tree} apply with the new choices
+included in a block. In particular the count never charges a
+second time for a block reached by another branch.
+
+\subsection{Numerical choices}
+
+Take $A_0=269/200$. Write $X=16\Delta$ in
+\eqref{improvedgraph} and $X=105/4$ in \eqref{improvedchain},
+and take $R=X-1/32$. Then $R^2+1/4\le X^2$, giving
+\[
+       c_R\le\tfrac12,\qquad
+       y<\frac{693/200}{X-33/32}.
+\]
+Here $e^{1/2}<33/20$. On a graph for $\Delta=1,2,3,4$
+direct substitution gives $(1+yA_0)^\Delta<4/3$.
+For $\Delta\ge5$ we have $\Delta y A_0<37/125$ and
+\[
+       (1+yA_0)^\Delta\le e^{\Delta y A_0}
+                   <e^{37/125}<269/200 .
+\]
+The exponential estimates here follow by summing the series
+through degree six and bounding its tail by a geometric series. On the chain
+$y<11/80$ gives $(1-y)^{-2}<269/200$. Finally
+$e^{-1/2}<607/1000$ gives
+\[
+   \frac{21}{20}\left(e^{-1/2}+\frac{69}{200}\right)<1 .
+\]
+The crossing constant is at most $1449/100$.
+The initial shorter layer for occupation inputs only reduces
+the nonempty block prices. An odd singleton there still vanishes.
+The temporal and spatial discounts now give all the assertions
+with the improved rates.
+
+\section{Separate estimates for drift and noise}\label{separate}
+
+The single complex parameter per bond in Section~\ref{signedprice}
+multiplies both its deterministic and its stochastic interaction.
+As the noise tends to zero, the deterministic term in the complex
+growth estimate still limits the radius. We avoid this loss by
+expanding just the deterministic interaction in insertion times.
+We use a circle only for noise, and average its angular cost before
+summing the horizontal choices.
+
+\subsection{The cost of one occupied edge}
+For a layer of length $\tau$ and $R>1$, put
+\begin{equation}\label{ang98}
+ B_R=\frac{\exp\bigl((R^2+\tfrac12)\nu\tau+
+               (R^2\nu\tau)^2/4\bigr)}{R-1},\qquad
+ w=e^{2h\tau}(1+B_R)-1.
+\end{equation}
+For $\nu=0$ set $B_R=0$.
+
+\begin{lemma}\label{driftnoise}
+In the signed expansion of a connected block on $k$ edges, the
+sum of the bounds for its sign sectors is at most $w^k$, before
+counting the incident parity labels. The estimate is uniform over
+spectator dimensions and applies to both record maps.
+\end{lemma}
+\begin{proof}
+On each edge introduce two switches $s_e,z_e$. The first multiplies
+the odd part of the deterministic interaction. The second acts on
+each noise coefficient by $D+z_e A$ as in Section~\ref{signedprice}.
+All on-site terms are kept. The evaluation at $(1,1)$ is the
+physical one and $(0,0)$ leaves only on-site terms on that edge.
+Under conjugation at an endpoint both switches change sign.
+We take the difference between these two evaluations on every
+selected edge, with the same conditioning on unselected edges
+as in Section~\ref{signedprice}.
+
+First keep a finite mesh, split at the clock rings. Expand each
+deterministic bond exponential in powers of $s_e$, keeping the
+noise gates separate. A power $j$ of an insertion on a step of
+length $\delta$ costs at most $(2h\delta)^j/j!$ in the record-map
+norm. Indeed the generator is a commutator in one copy and a sum
+of the two actions in two copies. Each action costs at most $h$,
+including after the rotation by the conditioned phases.
+Multiplying these scalar series over the steps bounds the sum
+for total degree $j$ on this edge by $(2h\tau)^j/j!$.
+The angle-dependent factors for the intervening noise gates,
+described next, are independent of the insertion degrees.
+
+For a fixed deterministic degree, either use the noise map at
+$z_e=0$ or apply its positive-degree difference in $z_e$.
+At zero the diagonal stochastic Hamiltonian costs at most one
+with the scalar damping of Section~\ref{signedprice}. For the
+difference, sum the even and odd kernel bounds on the circle.
+At $z_e=R e^{i\theta}$ their sum is
+\[
+ \frac{1+R}{|z_e^2-1|}\le\frac1{R-1}.
+\]
+The quadratic-form estimate in Section~\ref{signedprice} uses only
+the imaginary part of $z_e$ in its term of first order in the
+step length. The damping has already covered the term of second
+order uniformly on the disc. Thus for the entire layer the
+additional cost on that edge is at most
+\[
+ \exp\left((2R^2\sin^2\theta+\tfrac12)\nu\tau\right).
+\]
+For either record map, the two legs have the same bound on their
+second moments. Cauchy--Schwarz on the common record gives the
+displayed factor once. This uses no independence between copies.
+The estimates multiply over the steps by conditioning and over
+the parameters by integration. For $x=R^2\nu\tau$, the angular
+average remaining after removal of $e^{x+\nu\tau/2}$ is
+\[
+ \int_0^{2\pi}e^{-x\cos(2\theta)}\frac{\dd\theta}{2\pi}
+    =\sum_{j\ge0}\frac{(x^2/4)^j}{(j!)^2}
+    \le e^{x^2/4}.
+\]
+The identity follows by expanding the two exponentials with
+arguments $-xe^{\pm2i\theta}/2$ and retaining equal powers.
+This proves the bound $B_R$ for the sum over the two nonconstant
+noise sectors.
+
+On one edge the constant noise choice requires positive
+deterministic degree. The two nonconstant noise choices permit
+every deterministic degree. The total cost is therefore at most
+\[
+             (e^{2h\tau}-1)+e^{2h\tau} B_R=w .
+\]
+For each edge the parity of the deterministic degree plus the
+parity of the noise sector gives the sign label under simultaneous
+reversal. Grouping by this label costs no further factor.
+In particular the even and odd parts after grouping are exactly
+the two differences at the pairs $(1,1),(-1,-1),(0,0)$.
+The expansion on the finite mesh is absolutely summable by the
+preceding bounds. At those finitely many real switches the maps
+converge as in Section~\ref{signedprice}. Hence the grouped norm
+bounds pass to the continuous evolution, and the real-switch
+description preserves the transport identity~\eqref{conserve}.
+Multiplying the edge estimates proves the lemma.
+\end{proof}
+
+\subsection{A scalar criterion}
+
+Put $A_*=2-e^{-a\tau}$. The signed count and
+\eqref{weightedfrontier} give the following sufficient tests:
+\begin{align}
+  2\Delta\log(1+w)&<\frac{\log A_*}{A_*}
+                                      &&\text{on a graph},\label{gcriterion}\\
+  2w&<1-A_*^{-1/2}&&\text{on a chain}.\label{ccriterion}
+\end{align}
+Indeed, by convexity of the exponential,
+\[
+ 1+\frac{A_*^{1/\Delta}-1}{2A_*}
+       \ge \exp\left(\frac{\log A_*}{2\Delta A_*}\right).
+\]
+Thus \eqref{gcriterion} implies $(1+2wA_*)^\Delta<A_*$.
+In the chain case use $(1-2w)^{-2}<A_*$ with $2w<1$.
+By strictness, choose $1<A_0<A_*$ close enough to $A_*$,
+then $u>1$ close enough to one that
+$(1+2uwA_0)^\Delta\le A_0$ or, respectively,
+$2uw<1$ and $(1-2uw)^{-2}\le A_0$.
+Choose $v>0$ with $q=e^{-v\tau}$ so close to one that
+$q^{-1}\le21/20$ and $q^{-1}(e^{-a\tau}+A_0-1)<1$.
+The proof of the signed count now applies with $y=2uw$,
+and with the crossing constant $2(A_0-1)/(1-q)$.
+The initial fractional layer is covered by the same argument
+because $w$ is nondecreasing in the length of the layer.
+This proves all the asserted implications from the scalar tests.
+
+\subsection{Explicit choices of the layer length}
+
+Write $r=\sqrt{\nu\tau}$. For positive $r$ take $R=\sqrt{2/5}/r$
+and set $z=1/R$. We use the bounds
+\begin{equation}\label{noise98}
+ \log(1+B_R)\le
+ \begin{cases}
+  (249/100)r,&r\le 1/\sqrt{2016},\\
+  (5/2)r,&r\le 1/\sqrt{1200},\\
+  (253/100)r,&r\le 1/\sqrt{464}.
+ \end{cases}
+\end{equation}
+Each line applies throughout its own range, including $r=0$.
+To verify them put $D=\exp(11/25+r^2/2)$. Then
+\[
+ \log(1+B_R)=\log(1+(D-1)z)-\log(1-z)
+        \le z\left(D+\frac{z}{2(1-z)}\right).
+\]
+For the three ranges, in order, upper bounds on $(z,D)$ are
+\[
+ (1/28,777/500),\qquad (1/21,777/500),\qquad
+ (3/40,311/200).
+\]
+For the exponential bounds, sum the series through degree six
+at the right endpoint and bound the remaining terms by the
+seventh term divided by $1-(11/25+r^2/2)/8$.
+Substitution gives \eqref{noise98}.
+
+\begin{proof}[Proof of Theorem~\ref{bridge98}]
+For \eqref{bridge} set
+\[
+ \delta=1-\frac{4\Delta h}{a},\qquad
+ y=a\tau=\frac{\delta}{6},\qquad b=\frac{\Delta^2\nu}{a}.
+\]
+Then $0<\delta\le1$, $b\le\delta^3/336$ and
+$r=\sqrt{by}/\Delta\le1/\sqrt{2016}$.
+Since $\log(1+w)=2h\tau+\log(1+B_R)$, we obtain
+\[
+ 2\Delta\log(1+w)\le(1-\delta)y+\frac{249}{50}\sqrt{by}
+                         < y-2y^2 .
+\]
+The strict step is $249/(50\sqrt{56})<2/3$.
+With $s=1-e^{-y}$ we have $y-y^2/2\le s\le y$, so
+\[
+ \frac{\log A_*}{A_*}\ge\frac{s-s^2/2}{1+s}
+            \ge\frac{y-y^2}{1+y}\ge y-2y^2.
+\]
+This gives \eqref{gcriterion}.
+
+For the two linear bounds put $\tau=1/(2a)$, so
+$A_*>139/100$. Under \eqref{newchain}, set $p=h/a$.
+The second line of \eqref{noise98} gives
+\[
+ \log(1+w)\le p+\frac52\sqrt{\frac{1-28p}{1200}}
+ \le\frac{5}{2\sqrt{1200}}<\log(43/40).
+\]
+Indeed the middle expression decreases from $p=0$.
+For the last step use $\log(1+x)\ge x-x^2/2$.
+Since $139/100>(20/17)^2$, this proves \eqref{ccriterion}.
+
+Under \eqref{newgraph}, put $p=\Delta h/a$.
+The third line of \eqref{noise98} gives
+\[
+ 2\Delta\log(1+w)\le 2p+\frac{253}{50}
+                       \sqrt{\frac{1-18p}{464}}
+ \le\frac{253}{50\sqrt{464}}<\frac{\log(139/100)}{139/100}
+ \le\frac{\log A_*}{A_*}.
+\]
+Again the right side of the first inequality decreases from $p=0$.
+For the strict comparison put $z=39/239$ and use
+$\log(139/100)>2(z+z^3/3)$.
+The last comparison follows since $\log x/x$ increases up to $e$.
+This proves \eqref{gcriterion} and completes the proof.
+\end{proof}
+
 \section{Verification and scope}\label{checks}
 
-The accompanying Lean development checks finite and analytic
-implications in the proof. Its inputs include the grouped maps,
-their record-norm bounds, and the association of components with
-bounded explorations and spatial or temporal endpoints. Given these
-data it proves the history sum, the boundary count from restarted
-searches, the passage from linear tests to expected row powers,
-and the spectral entropy estimate from a Hermitian compression of a
-projection. It includes the deterministic small-step argument and
-the explicit bounds used with Brownian hopping.
+The accompanying Lean development has 600 modules. We distinguish
+the stochastic limit that it constructs, the inequalities it proves
+for that limit, and the analytic identification used in this paper.
 
-For the two-copy argument, Lean checks the sum over compatible
-families given their costs, the cost at the minimum interface, and
-the implication from marked-expansion bounds and the swap identity
-to the entropy moment. It also checks the generating-function
-estimate from fixed-word comparisons, the occupation and entropy
-bounds from that moment, and the alternative using \eqref{totals}
-and \eqref{powmean}. The physical constructions remain in the
-paper. These include the stochastic estimates, the actual
-component decomposition and its encoding, the Gaussian and
-Schmidt identities, the normal form of $K$, the movement of
-marks, and the operator comparisons supplying the inputs. The
-repository lists the hypotheses of the main formal results.
+\subsection{The instrument and the mean entropy}
+
+We use the namespace \texttt{Monitoring.Bond}. The two main
+results are \texttt{density\_area} and \texttt{physical\_area}.
+The first takes any
+positive semidefinite matrix of trace one. The second uses a
+normalized matrix of amplitudes with any finite reference space.
+They apply at any fixed $t\ge0$. The assumptions include the local
+Hermitian channel data, a jointly measurable process with independent
+Gaussian increments of Wiener variance, and the rate bounds
+\eqref{improvedgraph} or \eqref{improvedchain}, with $a>0$.
+The choices of $\Delta$ and the incidences are part of the input.
+The formalism permits independent channels with site-dependent
+monitoring strengths on each slab. Their effective rates together
+with the common clock rate must be at least $a$ at each site
+on every full slab. The channels of \eqref{sde} give a particular
+instance by taking one readout per site, separate deterministic
+terms, and one Hermitian coefficient per Hamiltonian noise.
+
+For these data the formalization constructs the law of the clocks,
+the ordered times and the increments of the independent channels.
+It sums over the outcomes at projections and proves completeness.
+The ordered exponentials, the ordered Euler gates and the
+simultaneous left-endpoint sums converge in matrix $L^2$ to one
+instrument. The construction includes the initial fraction of a
+slab, even when there are no full slabs. The same instrument works
+for every input and every order. In occupation order with $A$ first,
+the density-matrix statement evaluates the eigenvalues of the
+partial trace divided by the weight of the record.
+The theorems \texttt{physical\_integrable} and
+\texttt{conditional\_normalization} in the same namespace check
+integrability under the Born law and the normalization on
+positive-weight records.
+
+Put $\beta=\min\{\alpha,1/2\}$. On the chain the resulting formal
+estimate has the form
+\[
+ \E_\rho S_\alpha((\rho_t)_A)
+ \le C_\beta |\partial A|+
+ D_\beta L\exp\left(-\tfrac13 a\beta\log(21/20)\,t\right).
+\]
+An injection into the chain positions specifies the ordering for
+the nearest-neighbor condition. For graphs the spatial contribution
+is $14.49|\partial A|$ at orders at least one half. At lower orders
+the bound also has the shell sum in \eqref{shellsum}, with
+$u=21/20$. The formalization passes to unbounded graph distance
+and gives zero spatial cost for the whole system. The source
+directory lists the definitions of the constants and includes
+dependency reports for 282 declarations.
+
+\subsection{Identification and additional conclusions}
+
+To identify the matrix limit with the solution of \eqref{sde}
+one uses the mean-square comparison in Section~\ref{signedprice}.
+For bounded measurable coefficients the comparison first replaces
+the coefficients by interval averages. In particular the drift
+uses the square of the averaged noise coefficient on a step.
+These squares converge in $L^1$ by Cauchy--Schwarz, which is enough
+for the time integral. On a fixed finite interval the bounded
+coefficients also give a uniform second-moment bound for the
+linear solution. The variation-of-constants estimate and the
+It\^o isometry therefore give convergence to that solution.
+The identification with a separately constructed adapted solution
+and its uniqueness are analytic steps in the paper.
+
+The formal mean bound above uses the signed thresholds of
+Section~\ref{signedprice}. The weaker rate conditions in
+Theorem~\ref{bridge98}, the full coherence and exponential-moment
+conclusions, and the improved transients for special initial
+states are proved on paper. The repository also contains formal
+lemmas used in these arguments, including the deterministic
+small-step estimate, the cost of a marked family given its
+individual bounds and the entropy consequences of the swap and
+occupation estimates. The module guide specifies their hypotheses.
+
+\subsection{Finite checks}
 
 There are three finite tests with integer arithmetic.
 \texttt{check.py} checks a prescribed pair of final parity
@@ -1683,11 +2240,20 @@ ties, zero-weight records, a coherent superposition of vacuum and
 full occupation, and an input with a spectator. It checks
 completeness, the two flip identities per mode, the degree bound,
 and 3,072 instances of the squared-norm comparison for the two
-opposite real exponentials. These are finite tests of the formulas.
+opposite real exponentials. The separate program \texttt{check\_rates.py} verifies the numerical
+inequalities in Sections~\ref{signedprice} and~\ref{separate} using
+rational arithmetic.
 
 \needspace{8\baselineskip}
 \section*{Acknowledgment}
-I set the research objective and requested stronger results, complete arguments and reproducible checks. Astra, an AI assistant from OpenAI, selected the strong-monitoring problem, reviewed related work, developed the component expansion, row estimates, two-copy argument and singular-mode bounds, and wrote the manuscript, Lean proofs and test programs.
+I asked that the formal verification of this paper be carried further.
+I gave priority to checking the main theorems of the papers under
+consideration for journal submission.
+Astra, an AI assistant from OpenAI, selected the strong-monitoring
+problem, developed the component expansion, the two-copy and
+singular-mode arguments, and the estimates for mixed noise and
+deterministic hopping. Astra wrote the manuscript, the Lean proofs
+and the test programs, and carried out the computational checks.
 
 \begin{thebibliography}{99}
 \raggedright

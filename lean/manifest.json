@@ -1,0 +1,5229 @@
+{
+  "lean": "4.19.0",
+  "mathlib": "4.19.0",
+  "strict": [
+    "-j",
+    "1",
+    "-DwarningAsError=true"
+  ],
+  "audit": [
+    "Bond98Bridges",
+    "Bond98Check",
+    "Bond98Gates",
+    "Bond98Grid",
+    "Bond98Instrument",
+    "Bond98Refinement",
+    "RowAudit",
+    "Bond98Multi",
+    "RefineAudit",
+    "Bond98Continuum",
+    "Bond98Physical"
+  ],
+  "modules": [
+    {
+      "module": "BondCircle",
+      "sha256": "8dac5ea068790e8c519417355f02376c1c06c028b88f62b531227129a35e1e30",
+      "imports": [
+        "Mathlib.Analysis.Complex.CauchyIntegral"
+      ],
+      "check": "prior source"
+    },
+    {
+      "module": "Polar",
+      "sha256": "ec1189e816273ebdf84a097d4166f4ad7adf2bb0e5fff683bee4c867c3fe1626",
+      "imports": [
+        "Mathlib.LinearAlgebra.Matrix.PosDef",
+        "Mathlib.Data.Complex.BigOperators",
+        "Mathlib.Tactic.Ring"
+      ],
+      "check": "prior source"
+    },
+    {
+      "module": "SchmidtValue",
+      "sha256": "1757743055018b8ef3b7ed282fe848b05d7367bfe0b2a6392c139b4e6dd2a474",
+      "imports": [
+        "Polar",
+        "Mathlib.Data.Matrix.Kronecker"
+      ],
+      "check": "prior source"
+    },
+    {
+      "module": "SchmidtTriangle",
+      "sha256": "537d74a94a26b3fc3129dbf883a52c2463db03772a54d203eb6c9dcbe52bdd53",
+      "imports": [
+        "SchmidtValue",
+        "Mathlib.Tactic.Linarith"
+      ],
+      "check": "prior source"
+    },
+    {
+      "module": "RecordContraction",
+      "sha256": "61b514de8c97176a6e80bc1d35cf2f5ccc82505fc5b23913e7bf0554cdd9411a",
+      "imports": [
+        "SchmidtTriangle"
+      ],
+      "check": "prior source"
+    },
+    {
+      "module": "Row",
+      "sha256": "1cb5b0a6bf8449d7da586da1b307ca9647e4573bb7f8478dfd863dd808b25d37",
+      "imports": [
+        "Mathlib.Analysis.SpecialFunctions.Pow.Real",
+        "Mathlib.Tactic.Linarith",
+        "Mathlib.Tactic.Ring"
+      ],
+      "check": "prior source"
+    },
+    {
+      "module": "Records",
+      "sha256": "a6912c419a5e92a5d1490761711c1c07f1463edf2afbee3ddbdb01cc8b559cb6",
+      "imports": [
+        "Row",
+        "Mathlib.Analysis.Convex.Integral",
+        "Mathlib.Analysis.Convex.SpecificFunctions.Pow",
+        "Mathlib.Analysis.SpecialFunctions.Pow.Continuity"
+      ],
+      "check": "prior source"
+    },
+    {
+      "module": "SchmidtMeasurable",
+      "sha256": "586efb064ecd57a3f4b2b4356b18eb10155fc6ea675a3ccb91b8fdcbffd8c150",
+      "imports": [
+        "SchmidtTriangle",
+        "Records",
+        "Mathlib.Topology.Instances.Matrix"
+      ],
+      "check": "prior source"
+    },
+    {
+      "module": "InstrumentBound",
+      "sha256": "50bc5615ea418cb339586eb90244060ea9418475410b32b9b52c72d19cd18348",
+      "imports": [
+        "RecordContraction",
+        "SchmidtMeasurable"
+      ],
+      "check": "prior source"
+    },
+    {
+      "module": "VectorRecord",
+      "sha256": "39e61b3fc1e3ee755b5bddb5df47c5a33ac5024b6b5ea756e6bd106db1d4270c",
+      "imports": [
+        "InstrumentBound"
+      ],
+      "check": "prior source"
+    },
+    {
+      "module": "TensorExp",
+      "sha256": "fbcbb5d2551c9dc2d2d64f100d2fd96c7ae3f33cbe8837dd6e46022c8b9a04cc",
+      "imports": [
+        "Mathlib.Analysis.Normed.Algebra.MatrixExponential",
+        "Mathlib.Data.Matrix.Kronecker",
+        "Mathlib.Analysis.Complex.Basic"
+      ],
+      "check": "prior source"
+    },
+    {
+      "module": "TwinAction",
+      "sha256": "1bccfab68b63d57027f647ba52e1f7a5c682fe12e25ddad113a50d83db45fc3e",
+      "imports": [
+        "TensorExp",
+        "Mathlib.Tactic.Ring"
+      ],
+      "check": "prior source"
+    },
+    {
+      "module": "InstrumentTwin",
+      "sha256": "b6ed5cf55e03df18e8167c5bb238ec3a60e25f3699dc64a7083ab79a7b8eb458",
+      "imports": [
+        "VectorRecord",
+        "TwinAction"
+      ],
+      "check": "prior source"
+    },
+    {
+      "module": "Exchange",
+      "sha256": "ec19ea1d3b5e66b56de371f58d154600a0369aa7d0fc52e0efb4ecc6a8c401f1",
+      "imports": [
+        "SchmidtValue"
+      ],
+      "check": "prior source"
+    },
+    {
+      "module": "DifferencePhase",
+      "sha256": "4d36a7b679a648781fd1b85ecb9b8617642fa1826d4db286854a0b04caf27311",
+      "imports": [
+        "Exchange",
+        "Mathlib.Data.Finset.SymmDiff",
+        "Mathlib.Data.Finset.Max"
+      ],
+      "check": "prior source"
+    },
+    {
+      "module": "RecordValue",
+      "sha256": "329479ce61650bc55bf87669450a1cfceb4a96e559cfb9d49373ef081b6495d6",
+      "imports": [
+        "Exchange",
+        "Mathlib.Analysis.SpecialFunctions.Log.Basic",
+        "Mathlib.Tactic.Linarith",
+        "Mathlib.Tactic.Positivity"
+      ],
+      "check": "prior source"
+    },
+    {
+      "module": "SwapGates",
+      "sha256": "7ce12a83d9ea5564402e0f7881bbcd0b413e59bf053d2dacbee6ca0293a990c8",
+      "imports": [
+        "DifferencePhase",
+        "RecordValue"
+      ],
+      "check": "prior source"
+    },
+    {
+      "module": "LabelCost",
+      "sha256": "24f25ddbe11641b86b3b59916de345f691ce9fcd3692771740a70800bf15c2e2",
+      "imports": [
+        "SchmidtTriangle",
+        "SwapGates",
+        "Mathlib.Algebra.Star.BigOperators"
+      ],
+      "check": "prior source"
+    },
+    {
+      "module": "SchmidtHom",
+      "sha256": "a65c5385e52e8c5960b5034aa41322cd430f0e78330ce6f66b1cc37e3ed9be8a",
+      "imports": [
+        "LabelCost"
+      ],
+      "check": "prior source"
+    },
+    {
+      "module": "PairedRates",
+      "sha256": "5541e62adf3b49b00bdd124877ab84e4da3bbc0fcf739546989027842b8494bf",
+      "imports": [
+        "InstrumentTwin",
+        "SchmidtHom"
+      ],
+      "check": "prior source"
+    },
+    {
+      "module": "RecordSpectator",
+      "sha256": "5f06b0c2c3080dc5640885d2405316c9046ab757f532c489b86e990ff4c00f56",
+      "imports": [
+        "VectorRecord"
+      ],
+      "check": "prior source"
+    },
+    {
+      "module": "FreshRecords",
+      "sha256": "4ef0eac1ea9d7787bdfd285bdbde7482e5c793f31ec2768a7be1917d2d1d7323",
+      "imports": [
+        "PairedRates",
+        "RecordSpectator",
+        "Mathlib.MeasureTheory.Integral.Prod"
+      ],
+      "check": "prior source"
+    },
+    {
+      "module": "RootConcavity",
+      "sha256": "39be3e099ac43bca6fdd6eee6a7c209dcf695a8ed0fc6c5e01a30745aa5b477d",
+      "imports": [
+        "RecordValue"
+      ],
+      "check": "prior source"
+    },
+    {
+      "module": "Flag",
+      "sha256": "f91f6ad97e808a2f5bc5672cb030c3a6d73db418fb51e23e23ce5cad098ccb4a",
+      "imports": [
+        "SwapGates",
+        "RootConcavity"
+      ],
+      "check": "prior source"
+    },
+    {
+      "module": "RecordParity",
+      "sha256": "ed8b55803f738663267b23e7f3c71904ed7c12348fc26b2a57fb1ec509e56b51",
+      "imports": [
+        "FreshRecords",
+        "Flag"
+      ],
+      "check": "prior source"
+    },
+    {
+      "module": "JWFlip",
+      "sha256": "6c3d99ca47e14ba6a7dd5115a3d098e6950b85b0477bf62fdeba055fede43ed9",
+      "imports": [
+        "SchmidtHom"
+      ],
+      "check": "prior source"
+    },
+    {
+      "module": "MajoranaConservation",
+      "sha256": "4171c78d3ee94fd71b161f65f183ed956f34848e5d293504c27e7cdcac30e4b5",
+      "imports": [
+        "TensorExp",
+        "Mathlib.Tactic.Abel"
+      ],
+      "check": "prior source"
+    },
+    {
+      "module": "MajoranaEntries",
+      "sha256": "3ef0bf85937e3747817059dc7cbfd5caa046a6e79ad7f974e8a80a539677dca6",
+      "imports": [
+        "JWFlip",
+        "MajoranaConservation"
+      ],
+      "check": "prior source"
+    },
+    {
+      "module": "QuadraticTransfer",
+      "sha256": "b930009dfcc1112d3c3ca910e0b5b38bc395ed84dfed550670d148871fdaed12",
+      "imports": [
+        "MajoranaConservation"
+      ],
+      "check": "prior source"
+    },
+    {
+      "module": "SiteHamiltonian",
+      "sha256": "98a0c3b301c69160ce0b466fd10db8ad505aebcd1dba15d3af3fa2649983e476",
+      "imports": [
+        "MajoranaEntries",
+        "QuadraticTransfer",
+        "TwinAction"
+      ],
+      "check": "prior source"
+    },
+    {
+      "module": "Travel",
+      "sha256": "0be31bd86b83479256a5f57d34e0c25db3667f9cedc4349e6f71513885cbfe76",
+      "imports": [
+        "TensorExp"
+      ],
+      "check": "prior source"
+    },
+    {
+      "module": "TwinEigen",
+      "sha256": "ada7c3ded31ffd9f8b3fcffcef1eba1f6be02d30b0b4679714e0e49a22c72aa0",
+      "imports": [
+        "Travel",
+        "TwinAction",
+        "Mathlib.Analysis.SpecialFunctions.Exponential"
+      ],
+      "check": "prior source"
+    },
+    {
+      "module": "BoostCost",
+      "sha256": "d729cfae5073db1f0f7d0834fd608233b64cf299c7d799af78f144153e247a3a",
+      "imports": [
+        "JWFlip",
+        "Mathlib.Data.Complex.Trigonometric"
+      ],
+      "check": "prior source"
+    },
+    {
+      "module": "SiteFlow",
+      "sha256": "ce1beceff326dff50ea2ae98ce19780d5e2af91003749a6b6fbf04e08b9ae798",
+      "imports": [
+        "SiteHamiltonian",
+        "Mathlib.Tactic.LinearCombination",
+        "TwinEigen",
+        "BoostCost",
+        "Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic"
+      ],
+      "check": "prior source"
+    },
+    {
+      "module": "RegionFlow",
+      "sha256": "64b47bb32ada96eb7e748892d81a06e0bc4d99a19db398d667f5edfdbcf87131",
+      "imports": [
+        "SiteFlow"
+      ],
+      "check": "prior source"
+    },
+    {
+      "module": "SectorTravel",
+      "sha256": "69ce661b26bd58322df2211fdcbcb1f22c8e5c6c63b77099bb31a5ceddc5db87",
+      "imports": [
+        "RegionFlow"
+      ],
+      "check": "prior source"
+    },
+    {
+      "module": "LocalOutcome",
+      "sha256": "d1f5a1f9af0c36ad654451a45d7b76081a5243f9f20b9ba0354002ddca5b1004",
+      "imports": [
+        "SectorTravel"
+      ],
+      "check": "prior source"
+    },
+    {
+      "module": "IsolatedSite",
+      "sha256": "1c0d698ffed3cdfa4bcfa53c4754bbcd28f7f873c2c5794e1d6bf7c5fe067b20",
+      "imports": [
+        "RecordParity",
+        "LocalOutcome"
+      ],
+      "check": "prior source"
+    },
+    {
+      "module": "OddDecay",
+      "sha256": "70fc8dd5c9e9a30177d242a8099fb3ae3f1b06f26246074e2389538e510186d6",
+      "imports": [
+        "IsolatedSite"
+      ],
+      "check": "prior source"
+    },
+    {
+      "module": "TwinDecay",
+      "sha256": "36974a9dc9f1f80cfb6e024b61f2a6ac4f38594a26b55dc99d0c43dfe16bde38",
+      "imports": [
+        "OddDecay"
+      ],
+      "check": "prior source"
+    },
+    {
+      "module": "BondWitness",
+      "sha256": "83612e1238316a7eb740aed2a8a52cc408c5e0216e58330f77c39dab3f6a5080",
+      "imports": [
+        "BondCircle",
+        "TwinDecay"
+      ],
+      "check": "prior source"
+    },
+    {
+      "module": "BondDifference",
+      "sha256": "d9291df1d5f1595ab3650c00394e0c2112f2a7ec2265b44ca0285c2a94301b31",
+      "imports": [
+        "BondWitness"
+      ],
+      "check": "prior source"
+    },
+    {
+      "module": "BondParityCircle",
+      "sha256": "584ff7a8e3895c6d4a0048f238471beb78353964682883987981030e34e502e8",
+      "imports": [
+        "BondCircle"
+      ],
+      "check": "strict"
+    },
+    {
+      "module": "BondParityTest",
+      "sha256": "d418ba1977b2714fa7ad3a099b23d6683e7054daae0ef0101f4a62d1856605e1",
+      "imports": [
+        "BondParityCircle",
+        "BondWitness"
+      ],
+      "check": "strict"
+    },
+    {
+      "module": "BondParityPrice",
+      "sha256": "42a17c91cb09ef94fd10518cbe774ff986b45198ee71dd669d6c08a75813e236",
+      "imports": [
+        "BondDifference",
+        "BondParityTest"
+      ],
+      "check": "strict"
+    },
+    {
+      "module": "Cut",
+      "sha256": "de27c044a456fb4169d0d3de5f0a04ca63bb32a60a29fb907286af728b880566",
+      "imports": [
+        "Row",
+        "Mathlib.Data.Nat.Dist",
+        "Mathlib.Algebra.Order.BigOperators.Group.Finset"
+      ],
+      "check": "prior source"
+    },
+    {
+      "module": "Prices",
+      "sha256": "ee9ccdffbd49dd9c41c38fbb4f8939a568a8fd9c7c1e37a93d0b82b527fab373",
+      "imports": [
+        "Cut",
+        "Mathlib.Data.Complex.ExponentialBounds",
+        "Mathlib.Analysis.SpecialFunctions.Exp",
+        "Mathlib.Tactic.FieldSimp",
+        "Mathlib.Tactic.Positivity"
+      ],
+      "check": "prior source"
+    },
+    {
+      "module": "BondMixed",
+      "sha256": "fcd82ee3cc20c800b5fb1e8c2c2238e1e6476ea922a9cede8f734051f848e422",
+      "imports": [
+        "BondDifference",
+        "Prices"
+      ],
+      "check": "prior source"
+    },
+    {
+      "module": "BondParityMixed",
+      "sha256": "48c96d66fcae2d026077354ebbedb3dd1cd70ca9b2b8a5f5b52e09522f327b6e",
+      "imports": [
+        "BondParityPrice",
+        "BondMixed"
+      ],
+      "check": "strict"
+    },
+    {
+      "module": "BondParityRule",
+      "sha256": "b8421732b563e07d24e5fcb3ecf529fd1a252455e52af492622b745ef4f72767",
+      "imports": [
+        "BondParityMixed"
+      ],
+      "check": "strict"
+    },
+    {
+      "module": "BondParityGrade",
+      "sha256": "2d8633931570f69b48769414bd696405148a1376bd460fd04419b438b82fedcd",
+      "imports": [
+        "BondParityRule",
+        "RecordParity"
+      ],
+      "check": "strict"
+    },
+    {
+      "module": "BondAnalytic",
+      "sha256": "a3dd2b8757b273a0b16ec60b844f10c482b8f9316f03db4fa1212a382fe866e5",
+      "imports": [
+        "BondMixed",
+        "FreshRecords"
+      ],
+      "check": "strict"
+    },
+    {
+      "module": "BondGaussian",
+      "sha256": "fb06b3c23784f6c5e38a33fe2cf6a6dae6b87a01b5e7c81de479accd8509912f",
+      "imports": [
+        "Mathlib.Analysis.SpecialFunctions.Gaussian.GaussianIntegral",
+        "Mathlib.MeasureTheory.Integral.Bochner.Basic",
+        "Mathlib.MeasureTheory.Measure.WithDensity"
+      ],
+      "check": "strict"
+    },
+    {
+      "module": "BondTilt",
+      "sha256": "9b421960bd5d8bfe6eb995127f2308621a848aba7507f544ad4856346d431340",
+      "imports": [
+        "VectorRecord"
+      ],
+      "check": "strict"
+    },
+    {
+      "module": "BondCap",
+      "sha256": "c237643b165799294845ec820d38702c8637872e7e895cb9d5d515e8f27d7d7d",
+      "imports": [
+        "BondTilt"
+      ],
+      "check": "strict"
+    },
+    {
+      "module": "BondRotate",
+      "sha256": "15d76d8a9e4b912410f21efec6fb4413ce0cb8c29596263fcf1b443b377793b9",
+      "imports": [
+        "BondCap",
+        "FreshRecords",
+        "Mathlib.Analysis.Normed.Algebra.MatrixExponential",
+        "Mathlib.Analysis.SpecialFunctions.Exponential"
+      ],
+      "check": "strict"
+    },
+    {
+      "module": "BondMoment",
+      "sha256": "ff72e3124736786693d8de976320f7961eaf3f5584ab1838c5882a3ceea545bb",
+      "imports": [
+        "BondGaussian",
+        "BondRotate"
+      ],
+      "check": "strict"
+    },
+    {
+      "module": "BondFactors",
+      "sha256": "64c3440b193bc1cc645c5705ba587d7cf07019d52ad81282c84db229fe9e6bfb",
+      "imports": [
+        "BondAnalytic",
+        "BondMoment",
+        "Mathlib.Analysis.SpecialFunctions.ExpDeriv"
+      ],
+      "check": "strict"
+    },
+    {
+      "module": "BondExponent",
+      "sha256": "337bf9767d606a67ec1e4446112e7d348b6048710a67b53a89c1e7fb693d8008",
+      "imports": [
+        "BondFactors"
+      ],
+      "check": "strict"
+    },
+    {
+      "module": "TwistMask",
+      "sha256": "817ea404b892ca23d068af4facad484818988ce3aa81eff99fff5162c61131d5",
+      "imports": [
+        "BoostCost"
+      ],
+      "check": "prior source"
+    },
+    {
+      "module": "TwistOrbit",
+      "sha256": "70d11b50228fece24844b31113bdf2dcc05fd3e7a3cd4ed983af08933997f83f",
+      "imports": [
+        "TwistMask",
+        "Mathlib.Tactic.LinearCombination"
+      ],
+      "check": "prior source"
+    },
+    {
+      "module": "TwistSum",
+      "sha256": "a2af0b7f2963222830577344084d0926c7d94c39dd189b42e93fb5c602f0cb40",
+      "imports": [
+        "TwistOrbit"
+      ],
+      "check": "prior source"
+    },
+    {
+      "module": "SelectionCompact",
+      "sha256": "42840c67fc44618df0d2568b0d6242b2106bbd3356f369d9de8d417c42c86c3a",
+      "imports": [
+        "Mathlib.MeasureTheory.Constructions.BorelSpace.Metric",
+        "Mathlib.MeasureTheory.Constructions.BorelSpace.Metrizable",
+        "Mathlib.MeasureTheory.Constructions.BorelSpace.Real",
+        "Mathlib.Analysis.SpecificLimits.Basic",
+        "Mathlib.Tactic.Linarith"
+      ],
+      "check": "prior source"
+    },
+    {
+      "module": "MarkPath",
+      "sha256": "60ce544dbd9e5601bca70ab53a8a69233c8a0da3c83d83d2de878e3470ca9189",
+      "imports": [
+        "LocalOutcome"
+      ],
+      "check": "prior source"
+    },
+    {
+      "module": "MarkTravel",
+      "sha256": "4ccea34a8a96d84bd7ec827357267023a34fff2addd046b9ad937bc6b9597710",
+      "imports": [
+        "MarkPath"
+      ],
+      "check": "prior source"
+    },
+    {
+      "module": "ExpandMarks",
+      "sha256": "55be4da4667bb05cb3ffe174dbf547596e78e5e4d217808213758a406a7145f6",
+      "imports": [
+        "MarkTravel",
+        "Mathlib.Algebra.BigOperators.Group.Finset.Powerset"
+      ],
+      "check": "prior source"
+    },
+    {
+      "module": "FamilyExpansion",
+      "sha256": "37cb8b63fbb85e476bdcb7b448181f3af2eb57f97da38cb77e4f7a60de10d94e",
+      "imports": [
+        "ExpandMarks"
+      ],
+      "check": "prior source"
+    },
+    {
+      "module": "History",
+      "sha256": "32d3390d2639611ab5c43e2206f4028352f90355cc0b01e31577dbd1646455f1",
+      "imports": [
+        "Row"
+      ],
+      "check": "prior source"
+    },
+    {
+      "module": "Deterministic",
+      "sha256": "9ae12e1b9d3bb836e941dec8a0c5d72e0dab341ea4efb3fb34660360b8a56cfe",
+      "imports": [
+        "Prices",
+        "Mathlib.Analysis.SpecialFunctions.ExpDeriv",
+        "Mathlib.Analysis.Calculus.Deriv.Slope",
+        "Mathlib.Analysis.Calculus.Deriv.Inv",
+        "Mathlib.Analysis.Calculus.Deriv.Pow"
+      ],
+      "check": "prior source"
+    },
+    {
+      "module": "ComponentCost",
+      "sha256": "01f24bf7a8f7124d38fc03e396ef1d73d95dfd715618a209332058e5b177741f",
+      "imports": [
+        "Row"
+      ],
+      "check": "prior source"
+    },
+    {
+      "module": "Layers",
+      "sha256": "0883b0a75a71dff058de1a15f44b9b9fc6f3fa10fba2d8bfc609b54adcaee345",
+      "imports": [
+        "Deterministic",
+        "ComponentCost",
+        "Mathlib.Algebra.Order.Floor.Ring"
+      ],
+      "check": "prior source"
+    },
+    {
+      "module": "Rooted",
+      "sha256": "1c4b5ab95859f3df9b43fcc4aaea905c90e8403178aa26be2cc131180b38bca9",
+      "imports": [
+        "History",
+        "Layers"
+      ],
+      "check": "prior source"
+    },
+    {
+      "module": "Marks",
+      "sha256": "c09cf45e9d11fadfaa35efdcc6ee3f85e1111a2e1fd60414de07fb90a3546f51",
+      "imports": [
+        "Rooted",
+        "Records",
+        "Mathlib.Algebra.BigOperators.Ring.Finset"
+      ],
+      "check": "prior source"
+    },
+    {
+      "module": "GroupedRecords",
+      "sha256": "7a59acbe61d8bfd902ddeccefc83ca848ff6edbd8ffd9d757b1e5bed8bcfbf1e",
+      "imports": [
+        "FamilyExpansion",
+        "TwinDecay",
+        "Marks"
+      ],
+      "check": "prior source"
+    },
+    {
+      "module": "RenyiScalar",
+      "sha256": "82778b08c4a0105677022daf41056b2716502b71f8dfb4466bb43c4693b11a05",
+      "imports": [
+        "Mathlib.Analysis.Convex.SpecificFunctions.Basic",
+        "Mathlib.Tactic.Linarith",
+        "Mathlib.Tactic.Ring"
+      ],
+      "check": "prior source"
+    },
+    {
+      "module": "RenyiBound",
+      "sha256": "95263f65587a6860c6798794cb3136bd2116f5b76f084baf3a390bec83f6d36a",
+      "imports": [
+        "RenyiScalar"
+      ],
+      "check": "prior source"
+    },
+    {
+      "module": "GraphCount",
+      "sha256": "33fb9dff62f0e3dea1f711d181281971325ea35faa4d28d9f0b6b5b5f88d96a9",
+      "imports": [
+        "Rooted"
+      ],
+      "check": "prior source"
+    },
+    {
+      "module": "Shell",
+      "sha256": "be269952f9e20dae8f2a3e9f8c90f0332ccb24e9830f157be5fc49fa010eb3b1",
+      "imports": [
+        "GraphCount",
+        "Mathlib.Analysis.MeanInequalitiesPow",
+        "Mathlib.Analysis.MeanInequalities"
+      ],
+      "check": "prior source"
+    },
+    {
+      "module": "Tilt",
+      "sha256": "941431e2af486c2916ea9b0f34e669fd595de8d958eedbf71e73003db0d15cf5",
+      "imports": [
+        "Shell",
+        "Mathlib.Data.Fintype.Powerset",
+        "Mathlib.Algebra.BigOperators.Ring.Finset"
+      ],
+      "check": "prior source"
+    },
+    {
+      "module": "LogLoss",
+      "sha256": "fc78c0e610002238b0cbfb3664ab73cee98ec114bb0e6d525fa5f54be74655e7",
+      "imports": [
+        "Tilt"
+      ],
+      "check": "prior source"
+    },
+    {
+      "module": "PowerSum",
+      "sha256": "5b6cd640fee12dcfd2f90808a6692c2d16ff118da5d7f9b732eee885408b66c2",
+      "imports": [
+        "Shell",
+        "Records"
+      ],
+      "check": "prior source"
+    },
+    {
+      "module": "LogMean",
+      "sha256": "3b031bab8314136405a52dccaf0cca082f1257975321d2d50a338c3c3e3ced57",
+      "imports": [
+        "LogLoss",
+        "PowerSum"
+      ],
+      "check": "prior source"
+    },
+    {
+      "module": "Swap",
+      "sha256": "f8124116e3e928240a80516b8465c25a2c5f1216c218a684b2396e9eac6c274c",
+      "imports": [
+        "Marks",
+        "LogMean"
+      ],
+      "check": "prior source"
+    },
+    {
+      "module": "RecordMoment",
+      "sha256": "1a7cdd7dd3072014985ec8f49587a4a4ed2f4213c642acad4232f9c665ea81ef",
+      "imports": [
+        "Flag",
+        "RenyiBound",
+        "Swap",
+        "Mathlib.MeasureTheory.Integral.Bochner.ContinuousLinearMap"
+      ],
+      "check": "prior source"
+    },
+    {
+      "module": "InitialBit",
+      "sha256": "a9ae5591077c576147b716d1aaf7e9b23653f96264c9124b3c91ca9581251fa2",
+      "imports": [
+        "GroupedRecords",
+        "RecordMoment"
+      ],
+      "check": "prior source"
+    },
+    {
+      "module": "HistoryMoment",
+      "sha256": "a1c9f1f108ef28705a47eb3332de3d570fba1fa8e26ca2def16665c316849676",
+      "imports": [
+        "InitialBit"
+      ],
+      "check": "prior source"
+    },
+    {
+      "module": "SelectionUnit",
+      "sha256": "c382218493f2d87128e61afc6f4b97f83f5fef9a306b47cce29ff4b7f6e61ed6",
+      "imports": [
+        "SelectionCompact",
+        "HistoryMoment",
+        "Mathlib.Analysis.Normed.Module.FiniteDimension"
+      ],
+      "check": "prior source"
+    },
+    {
+      "module": "SelectionFrame",
+      "sha256": "79dc2caad883af3429e4268d5cfa7d3e2b50200e62f8ab03f24ddd57808df0e2",
+      "imports": [
+        "SelectionUnit"
+      ],
+      "check": "prior source"
+    },
+    {
+      "module": "SelectionOccupation",
+      "sha256": "9818ef0591a322b0979d777dde6fb7f69fac79725cbbece9e3d25f31ca364366",
+      "imports": [
+        "SelectionFrame",
+        "MajoranaEntries"
+      ],
+      "check": "prior source"
+    },
+    {
+      "module": "SelectionScale",
+      "sha256": "9888afda1219055bdeb9904554438fd857091778214962bc660e0b2ea558b3d7",
+      "imports": [
+        "SelectionOccupation"
+      ],
+      "check": "prior source"
+    },
+    {
+      "module": "SelectionNormal",
+      "sha256": "13d51dc3890d53874a894d4dbb6b1f62d46762f75a4f9b432c229a3e98405d9c",
+      "imports": [
+        "SelectionScale"
+      ],
+      "check": "prior source"
+    },
+    {
+      "module": "SelectionLimit",
+      "sha256": "f29458cc97d2c0b77966db9aa232cfab44a61530ddb9cd7655eb0bef5c1b5a2f",
+      "imports": [
+        "SelectionNormal",
+        "Mathlib.MeasureTheory.Function.ConvergenceInMeasure"
+      ],
+      "check": "prior source"
+    },
+    {
+      "module": "SelectionProducts",
+      "sha256": "f469485c14fb90f74fb1e94d3539eea7fbc846ede52d5bd483a758d6a6d0ac8f",
+      "imports": [
+        "SelectionLimit"
+      ],
+      "check": "prior source"
+    },
+    {
+      "module": "SelectionGates",
+      "sha256": "622432127a726ef466e2c69665f433c12bc1e50b079efb132d466ac4347bb4ec",
+      "imports": [
+        "SelectionProducts"
+      ],
+      "check": "prior source"
+    },
+    {
+      "module": "ClipCut",
+      "sha256": "3ac5811ba604ff6a23214300492501c4d0a6d0bda624fd71d7200ff50c5f9efe",
+      "imports": [
+        "SelectionGates",
+        "Mathlib.Data.Finset.Sum",
+        "Mathlib.Logic.Equiv.Fin.Basic"
+      ],
+      "check": "prior source"
+    },
+    {
+      "module": "SelectionNormalizer",
+      "sha256": "e5de3a834298acd8a783360fc5fbc441fd5503ef6f2bcaa8706cf1af6ef2d488",
+      "imports": [
+        "SelectionGates"
+      ],
+      "check": "prior source"
+    },
+    {
+      "module": "SelectionSlice",
+      "sha256": "efedce2170c731d0f741a9d3b09d851d97e4865c5cd353897fc00a097318cac9",
+      "imports": [
+        "SelectionNormalizer",
+        "QuadraticTransfer"
+      ],
+      "check": "prior source"
+    },
+    {
+      "module": "SelectionQuadratic",
+      "sha256": "8325a11e10ede5aa79cbe81302076a251ee654d998031420cc1686b1cfc6d0be",
+      "imports": [
+        "SelectionSlice"
+      ],
+      "check": "prior source"
+    },
+    {
+      "module": "FormCoefficients",
+      "sha256": "78987e878363037c58f7f67a94d69d4e09be919b39bd1dba150a6d9aea5e6b82",
+      "imports": [
+        "SelectionQuadratic"
+      ],
+      "check": "prior source"
+    },
+    {
+      "module": "FormOrthogonal",
+      "sha256": "fdae3b18af889587ea7b43b89597bd58cffd85d4e9447e7d42acd5ff4c1c98be",
+      "imports": [
+        "FormCoefficients"
+      ],
+      "check": "prior source"
+    },
+    {
+      "module": "FormProduct",
+      "sha256": "07e4b7808f60b9338a5b090db4d3573ecd86810aedfbf21eedc3e83c048d16a3",
+      "imports": [
+        "FormOrthogonal"
+      ],
+      "check": "prior source"
+    },
+    {
+      "module": "FormRight",
+      "sha256": "cc78019d4f013d3c338b4015d8d9d80d349af6ef089ec43203344c53e8834f02",
+      "imports": [
+        "FormProduct"
+      ],
+      "check": "prior source"
+    },
+    {
+      "module": "FormCreation",
+      "sha256": "c03f8b3697a0701116fea83f8a1f8314b6da514748fb5ba203947a271cca1f46",
+      "imports": [
+        "FormRight"
+      ],
+      "check": "prior source"
+    },
+    {
+      "module": "FormMetric",
+      "sha256": "0a97a4e80e9c0b1500427b43e29d268a6e77521d0c7adadb48fa24f48de68fa0",
+      "imports": [
+        "FormCreation"
+      ],
+      "check": "prior source"
+    },
+    {
+      "module": "FormGram",
+      "sha256": "f22b18404531d3c9292f0f4277ebc40ae5d0a5c36a9bd4008dd1b7888f0bab3b",
+      "imports": [
+        "FormMetric"
+      ],
+      "check": "prior source"
+    },
+    {
+      "module": "FormParity",
+      "sha256": "f5d7eb8441963b4030130350ef0e74fd74d1e4e5f1584f3ad8a1222e650f5130",
+      "imports": [
+        "FormGram"
+      ],
+      "check": "prior source"
+    },
+    {
+      "module": "ClipProject",
+      "sha256": "8063f3be5dc1eadf0568873179e159cddd861f3297ae3584585e565166d37a8f",
+      "imports": [
+        "SchmidtTriangle"
+      ],
+      "check": "prior source"
+    },
+    {
+      "module": "ClipBand",
+      "sha256": "fcaa1f258903777ebafc9946e8047857dd12e5e83a1ca5fd71b7a6322e9f652c",
+      "imports": [
+        "ClipProject"
+      ],
+      "check": "prior source"
+    },
+    {
+      "module": "ClipCost",
+      "sha256": "e07950ab19e1e3c7302459f6c75f0894ad4d4ee4cc025f32403b97a0285db364",
+      "imports": [
+        "ClipBand"
+      ],
+      "check": "prior source"
+    },
+    {
+      "module": "ClipIntegral",
+      "sha256": "569b7ad8623b2eddfa4d5dfca1463e0604f444bb5a9892c3f97c2faf40a5db10",
+      "imports": [
+        "Mathlib.Analysis.SpecialFunctions.ImproperIntegrals",
+        "Mathlib.Tactic.FieldSimp",
+        "Mathlib.Tactic.Linarith"
+      ],
+      "check": "prior source"
+    },
+    {
+      "module": "ClipPowers",
+      "sha256": "b045683e942542cd7be0db0398e891b3a511f4bf329677533e7252ead91b2855",
+      "imports": [
+        "ClipCost",
+        "SchmidtHom",
+        "ClipIntegral"
+      ],
+      "check": "prior source"
+    },
+    {
+      "module": "ClipGram",
+      "sha256": "8bbe49612489477e2363f0f7abb817d0427e02298616f792338162c5c4c5b59a",
+      "imports": [
+        "ClipPowers"
+      ],
+      "check": "prior source"
+    },
+    {
+      "module": "ClipFactors",
+      "sha256": "2baad3eddc67ff77100aeda010db3f47705dfd19d4101740f00e05046740d6ce",
+      "imports": [
+        "ClipGram"
+      ],
+      "check": "prior source"
+    },
+    {
+      "module": "ClipSplit",
+      "sha256": "091432fe0145d51899e98d49455d56e6db5dc095de1015fe9a6083bde52bff98",
+      "imports": [
+        "ClipFactors",
+        "Mathlib.Analysis.Convex.SpecificFunctions.Pow"
+      ],
+      "check": "prior source"
+    },
+    {
+      "module": "ClipBlock",
+      "sha256": "0a5e115b3aa58783eb7a8ebfdb5b7a4d06494ce15c80126d3eb6bff0d8636447",
+      "imports": [
+        "ClipCut",
+        "FormParity",
+        "ClipSplit"
+      ],
+      "check": "prior source"
+    },
+    {
+      "module": "ClipUnit",
+      "sha256": "c3dcee1732f5ea3e63951e9f995f70c7f69a07085767185b49caef14757e8a21",
+      "imports": [
+        "ClipBlock"
+      ],
+      "check": "prior source"
+    },
+    {
+      "module": "ClipColumns",
+      "sha256": "20c1847656b825e8168133dd04ba9a4c6065cc6b5464ca0c249b0a3133b53a75",
+      "imports": [
+        "ClipUnit"
+      ],
+      "check": "prior source"
+    },
+    {
+      "module": "ClipPurify",
+      "sha256": "fc6a548a25ea221dc05f140d5ff7e610bc1dfbda488212093e1174e9c46cf549",
+      "imports": [
+        "ClipSplit",
+        "Tilt"
+      ],
+      "check": "prior source"
+    },
+    {
+      "module": "ClipEntropy",
+      "sha256": "29add9b08dd4b39ad5a0bf6a64285528889e4a730b4fe726665bc33570e691c5",
+      "imports": [
+        "ClipPurify",
+        "RenyiBound"
+      ],
+      "check": "prior source"
+    },
+    {
+      "module": "ClipOutput",
+      "sha256": "8c9460e965345bc2391e8c6554c7995c10d5b293f70b83b7b7c3fe0f66e35a54",
+      "imports": [
+        "ClipColumns",
+        "ClipEntropy"
+      ],
+      "check": "prior source"
+    },
+    {
+      "module": "ClipNorm",
+      "sha256": "286006844d942d77b1220446bd067a47255ed238a7817cc6b980f4d142bbc3b0",
+      "imports": [
+        "ClipOutput"
+      ],
+      "check": "prior source"
+    },
+    {
+      "module": "TwistNorm",
+      "sha256": "689eeebce9969e0b8b5178c7f171c0555b7fd78131666b6d22356dd88a05e447",
+      "imports": [
+        "TwistSum",
+        "ClipNorm"
+      ],
+      "check": "prior source"
+    },
+    {
+      "module": "TwistRank",
+      "sha256": "eb42e57406475d1b19fa436bf16c6724f5573555d6fe062a92bb652e731eafec",
+      "imports": [
+        "TwistNorm"
+      ],
+      "check": "prior source"
+    },
+    {
+      "module": "TwistCompare",
+      "sha256": "5e1e4019e67d569aef2b628c5e429668506e47ec8ee103d61edc55bdc258a486",
+      "imports": [
+        "TwistRank"
+      ],
+      "check": "prior source"
+    },
+    {
+      "module": "ClipRatio",
+      "sha256": "b6def373b0e722f4e5fb30a5b931b4ded9aac7a5cf6ec269db3c5dd1416a687c",
+      "imports": [
+        "ClipNorm"
+      ],
+      "check": "prior source"
+    },
+    {
+      "module": "TwistVacate",
+      "sha256": "07f57afa680d662dff7cc2ebbcac20c0222cf06582958bb27c2efbbcce34f04a",
+      "imports": [
+        "TwistCompare",
+        "FormCreation",
+        "ClipRatio"
+      ],
+      "check": "prior source"
+    },
+    {
+      "module": "TwistMass",
+      "sha256": "1cbf02eff86e0ee82479b9992160481fe8e662bfbd59f6295ffd731b8f3f185c",
+      "imports": [
+        "TwistVacate"
+      ],
+      "check": "prior source"
+    },
+    {
+      "module": "TwistRecord",
+      "sha256": "6d78e15e9223c9177b2891c8d042b59a5eb56065e4a4d9202e58367c08eaa211",
+      "imports": [
+        "TwistMass"
+      ],
+      "check": "prior source"
+    },
+    {
+      "module": "SectorSign",
+      "sha256": "8db7ea130ae7fd4d08fd51001d374ef81f4772ec2a125af3e479660576082333",
+      "imports": [
+        "ClipColumns"
+      ],
+      "check": "prior source"
+    },
+    {
+      "module": "SectorWord",
+      "sha256": "df0a07df62c9e11209a47b71682b5cf4f9ba323c1b95853a04cabc6a24a36989",
+      "imports": [
+        "SectorSign"
+      ],
+      "check": "prior source"
+    },
+    {
+      "module": "SectorPair",
+      "sha256": "3aa74f851b2ba600a1dc811950b544d350dafec676cf153a58ba0cd2006d0a92",
+      "imports": [
+        "SectorWord"
+      ],
+      "check": "prior source"
+    },
+    {
+      "module": "SectorBasis",
+      "sha256": "79fbde23444e7b37f7b4ebea090db5fb717e0593ee2da01e2781c14f9f2a000b",
+      "imports": [
+        "SectorPair",
+        "Mathlib.LinearAlgebra.Dimension.Constructions",
+        "Mathlib.LinearAlgebra.FiniteDimensional.Lemmas"
+      ],
+      "check": "prior source"
+    },
+    {
+      "module": "SectorTwirl",
+      "sha256": "9b344ddde1068c4b1800f21c0cf76d157013f663d80eb7833c59cac3f433f92c",
+      "imports": [
+        "SectorBasis"
+      ],
+      "check": "prior source"
+    },
+    {
+      "module": "TwistFrame",
+      "sha256": "cc2202f1dc9de5505ec291c21ab2e3f0396e98769ffa6b5b23597b5c7daa3f00",
+      "imports": [
+        "TwistRecord",
+        "SectorTwirl",
+        "RegionFlow"
+      ],
+      "check": "prior source"
+    },
+    {
+      "module": "TwistPhysical",
+      "sha256": "3a5f28d0bc25179ee455d3b840b9c957d65d10c766fedaa9eb107a6808433fbd",
+      "imports": [
+        "TwistFrame"
+      ],
+      "check": "prior source"
+    },
+    {
+      "module": "SectorMix",
+      "sha256": "17d5e70d9400145140243313aa7c7f2fe6d64d7e56c88ebbda0cb0977079fc37",
+      "imports": [
+        "SectorTwirl"
+      ],
+      "check": "prior source"
+    },
+    {
+      "module": "TwistDegree",
+      "sha256": "4551b532c0e383ee0324a65af81409b42d226c3b8fbca0a12ee618fd3fe69847",
+      "imports": [
+        "TwistPhysical",
+        "SectorMix"
+      ],
+      "check": "prior source"
+    },
+    {
+      "module": "TwistWords",
+      "sha256": "a5e065239c5bd7337a1da79de48caa773abad7df6274cabb35cf48f290f6c92a",
+      "imports": [
+        "TwistDegree"
+      ],
+      "check": "prior source"
+    },
+    {
+      "module": "TwistFixed",
+      "sha256": "4b27ae0427e7ad0a6b98f74edfba7fc7e9f27321ebb5b53ffd04f911967742f3",
+      "imports": [
+        "TwistWords",
+        "RegionFlow",
+        "SchmidtHom"
+      ],
+      "check": "prior source"
+    },
+    {
+      "module": "TwistWeighted",
+      "sha256": "f4c40f2ff37d07ac035f32df7e05d5e4b68148089e7ce3d1f473871e1e496047",
+      "imports": [
+        "TwistFixed"
+      ],
+      "check": "prior source"
+    },
+    {
+      "module": "TwistPolynomial",
+      "sha256": "206e9a32c8e618656b3e38d7e92e40831918dc5ef8558acc65d66c3276daca91",
+      "imports": [
+        "TwistWeighted"
+      ],
+      "check": "prior source"
+    },
+    {
+      "module": "ExteriorMean",
+      "sha256": "e8af8a2791d7f6aa2a6886bfc80d720fb9bb792f167bd32db69072455cfc4d4a",
+      "imports": [
+        "Tilt",
+        "Records"
+      ],
+      "check": "prior source"
+    },
+    {
+      "module": "TailBound",
+      "sha256": "41064bcbcf2521e22762b8e17a22a73c366bd37f3df532dbbbbccf0655434746",
+      "imports": [
+        "ExteriorMean",
+        "LogMean"
+      ],
+      "check": "prior source"
+    },
+    {
+      "module": "ClipLower",
+      "sha256": "764e7fe8fef7a8fcc9c86f2448ece32ee6c07291066c2217637757b6eb90ef89",
+      "imports": [
+        "ClipRatio",
+        "TailBound"
+      ],
+      "check": "prior source"
+    },
+    {
+      "module": "ClipMoments",
+      "sha256": "962cbd779b7f7c800f7453d3d449b6e24de791f4b6b09e6a9f73a7212a9ba503",
+      "imports": [
+        "ClipLower"
+      ],
+      "check": "prior source"
+    },
+    {
+      "module": "ClipRecords",
+      "sha256": "b857a9d359d6f09f762b42add762e011de8a4ffc3d1a611de5320e51c331d7d2",
+      "imports": [
+        "ClipMoments"
+      ],
+      "check": "prior source"
+    },
+    {
+      "module": "SectorMeasure",
+      "sha256": "ab101b3f4641dd2cd6f2d92b934deb9fdb007a7a3ee962a6e305e2f0f6ea6eb3",
+      "imports": [
+        "ClipRecords",
+        "HistoryMoment"
+      ],
+      "check": "prior source"
+    },
+    {
+      "module": "TwistIntegral",
+      "sha256": "ffcfedf6ee9bdfc6ea138088e41888e1005b79e32cd2e29b6dc2dc7ad026c7e8",
+      "imports": [
+        "TwistPolynomial",
+        "SectorMeasure"
+      ],
+      "check": "prior source"
+    },
+    {
+      "module": "TwistScale",
+      "sha256": "92fa84815f11ee1519498310533989ad733e96a1c32939e7730d519e15e859a3",
+      "imports": [
+        "TwistIntegral"
+      ],
+      "check": "prior source"
+    },
+    {
+      "module": "SectorVacancy",
+      "sha256": "8019bf5886d318e7e52bd757f43a308abed53ebe9e584408531d96adde42df4d",
+      "imports": [
+        "SectorWord",
+        "ClipRatio"
+      ],
+      "check": "prior source"
+    },
+    {
+      "module": "SectorBlocks",
+      "sha256": "3ecc5cea9c4a5696ec584b9f09e1550379e68bcbc95d76b2e6594e6dfb0cf3b1",
+      "imports": [
+        "SectorMix",
+        "ClipNorm"
+      ],
+      "check": "prior source"
+    },
+    {
+      "module": "SectorBound",
+      "sha256": "113646d96fd9b0164990e28ec02aa92a8618a095d074313f90b03f7c2a82ad1a",
+      "imports": [
+        "SectorVacancy",
+        "SectorBlocks",
+        "ClipLower"
+      ],
+      "check": "prior source"
+    },
+    {
+      "module": "SectorAverage",
+      "sha256": "f64baf88176332c262c04600270da26977694843d5f3094c710fd21616f33bba",
+      "imports": [
+        "SectorMeasure",
+        "SectorBound"
+      ],
+      "check": "prior source"
+    },
+    {
+      "module": "SectorBorn",
+      "sha256": "2669d15e89ca2506abc0ae94d54cb807de35cc9fadc8f3627477f1434fe6d1c1",
+      "imports": [
+        "SectorAverage"
+      ],
+      "check": "prior source"
+    },
+    {
+      "module": "Flips",
+      "sha256": "d82f08df7f410bcd29ceaafdf08c2ebd33e3d10c5127cd9cf775c23869bf18cc",
+      "imports": [
+        "Row",
+        "Mathlib.Data.Fintype.Powerset",
+        "Mathlib.Algebra.Order.BigOperators.Group.Finset",
+        "Mathlib.Tactic.Positivity"
+      ],
+      "check": "prior source"
+    },
+    {
+      "module": "OneLeg",
+      "sha256": "f0af763aa92e48b3fdf99e08af9e008510808a8110def3bbe986cb42a6c7dee9",
+      "imports": [
+        "Flips",
+        "Records"
+      ],
+      "check": "prior source"
+    },
+    {
+      "module": "FlipWeights",
+      "sha256": "05a9f0537068e3f0a96b356c9265456e52969e021a0af1964d55f3f850929aa5",
+      "imports": [
+        "SectorBorn",
+        "OneLeg"
+      ],
+      "check": "prior source"
+    },
+    {
+      "module": "FlipTrace",
+      "sha256": "b594dabec24ef603c8aa519655242335145ce80011bf39c6b4d8eb02d3204b12",
+      "imports": [
+        "FlipWeights"
+      ],
+      "check": "prior source"
+    },
+    {
+      "module": "FlipPair",
+      "sha256": "c9aa3420ae4c1546f7a808ee94579504d4e282bfbdcf175d0f7ab1c4746245cb",
+      "imports": [
+        "FlipTrace"
+      ],
+      "check": "prior source"
+    },
+    {
+      "module": "FlipCost",
+      "sha256": "12684a796f2ca2edf9537c60ef84dafe594c8b2a9c30635ab81d444594d18f95",
+      "imports": [
+        "FlipPair"
+      ],
+      "check": "prior source"
+    },
+    {
+      "module": "TwistTangent",
+      "sha256": "73879f83f84cd431c14b5e1cf4c78a4b4974cb29010cdfafd822e9fb25bc15c3",
+      "imports": [
+        "TwistScale",
+        "FlipCost",
+        "SectorBorn",
+        "Mathlib.Analysis.SpecialFunctions.Log.Basic"
+      ],
+      "check": "prior source"
+    },
+    {
+      "module": "FlipAverage",
+      "sha256": "79313ca3092064a3e6a57de028a3512e2f76d942b09ea55e55dfc31af9f20b1c",
+      "imports": [
+        "FlipCost"
+      ],
+      "check": "prior source"
+    },
+    {
+      "module": "FlipColumn",
+      "sha256": "9e1e561424ccf431c0d8badec51e30f7dbd684cf66dc08a3d7ab89b2989da872",
+      "imports": [
+        "FlipAverage",
+        "RecordParity"
+      ],
+      "check": "prior source"
+    },
+    {
+      "module": "FlipWitness",
+      "sha256": "6324dcbcecfc89927898c7621486af4d732cddf03d1365e66d606b78a7fe7807",
+      "imports": [
+        "FlipColumn"
+      ],
+      "check": "prior source"
+    },
+    {
+      "module": "FlipReadout",
+      "sha256": "32667edf808953091c55c7a4407b585eb2538b33a91fb46ec1ff7b803c48912e",
+      "imports": [
+        "FlipWitness"
+      ],
+      "check": "prior source"
+    },
+    {
+      "module": "FlipTransfer",
+      "sha256": "636607e2609195ca91e18100f70a2bf662109a3321f80403eaca85dab6f88aaa",
+      "imports": [
+        "FlipReadout"
+      ],
+      "check": "prior source"
+    },
+    {
+      "module": "FlipLaw",
+      "sha256": "e75b716d44201861c9e094bf8efc9b8d15983721ec2f1d587047a1a8194c937b",
+      "imports": [
+        "FlipTransfer"
+      ],
+      "check": "prior source"
+    },
+    {
+      "module": "TwistOccupations",
+      "sha256": "c979bc5d28adf7a29773b9cbaa42818094aa6b980e9b34d1941bbf9739dc1d7f",
+      "imports": [
+        "TwistTangent",
+        "FlipLaw"
+      ],
+      "check": "prior source"
+    },
+    {
+      "module": "Transport",
+      "sha256": "584cfdca1f755158d3f1a019eda687740675ec1354488540f1a35d92bdaa764d",
+      "imports": [
+        "Marks"
+      ],
+      "check": "prior source"
+    },
+    {
+      "module": "TwistHistory",
+      "sha256": "0321cae45058f65e81e62821932420e3fa55d9d3e7a423cb05cdf0e0505479a4",
+      "imports": [
+        "TwistOccupations",
+        "GroupedRecords",
+        "Transport"
+      ],
+      "check": "prior source"
+    },
+    {
+      "module": "TwistLayers",
+      "sha256": "eb101e80d12fd40a15b2732730a1b7cf364d40189ba2a42ffd9e25da000f2136",
+      "imports": [
+        "Transport"
+      ],
+      "check": "prior source"
+    },
+    {
+      "module": "TwistRooted",
+      "sha256": "93b9696538ef80cac96580363d62edaf5998fd5d6c6b5d9fc78d8a953a9a74ab",
+      "imports": [
+        "TwistLayers"
+      ],
+      "check": "prior source"
+    },
+    {
+      "module": "TwistFamilies",
+      "sha256": "ad6fefdd09a9826ff0976cea3edc86e07999bcd91c5ce4f40c0c219984765fd6",
+      "imports": [
+        "TwistHistory",
+        "TwistRooted"
+      ],
+      "check": "prior source"
+    },
+    {
+      "module": "TwistOrigin",
+      "sha256": "fc926928409f1a146ba9f247cf7b2d7090c2127fe1fe0f88c159b17831e82163",
+      "imports": [
+        "TwistFamilies",
+        "InstrumentTwin",
+        "RecordSpectator"
+      ],
+      "check": "prior source"
+    },
+    {
+      "module": "TwistCharge",
+      "sha256": "035ec2f338af9701300aa928ffde37473467a42537c6f2f87fa85c3b5ce90f70",
+      "imports": [
+        "TwistOrigin"
+      ],
+      "check": "prior source"
+    },
+    {
+      "module": "TwistEmpty",
+      "sha256": "7f4786decc60cdf7fdf609ac9650e0c3ac483612824cbc56735d9cdf4061da22",
+      "imports": [
+        "TwistOrigin"
+      ],
+      "check": "prior source"
+    },
+    {
+      "module": "TwistBundle",
+      "sha256": "ff514f5093df49334da02f19e22e5abe862ee7e26bbfccd1309e289946ca57a0",
+      "imports": [
+        "TwistCharge",
+        "TwistEmpty"
+      ],
+      "check": "prior source"
+    },
+    {
+      "module": "TwistCross",
+      "sha256": "fffaf0ea4e6aaec076ec24da9e7553d07fe58e45f1d2c2b057a88be8373479c9",
+      "imports": [
+        "TwistBundle"
+      ],
+      "check": "prior source"
+    },
+    {
+      "module": "TwistNext",
+      "sha256": "0d37e1efe2c4b0c68062b4065f7e741f8d9fea682da89d7b3edec0a0d6f7ca06",
+      "imports": [
+        "TwistCross"
+      ],
+      "check": "prior source"
+    },
+    {
+      "module": "TwistSchedule",
+      "sha256": "33ac34529c2196d1f8ee61fe04f17889590c19ff367e9d8de6bfae40c95a43d2",
+      "imports": [
+        "TwistNext"
+      ],
+      "check": "prior source"
+    },
+    {
+      "module": "TwistSite",
+      "sha256": "7ec416295d19ded16d01623f63d88486ad63abdb1d78eb46ecabafaafd0765e9",
+      "imports": [
+        "TwistSchedule"
+      ],
+      "check": "prior source"
+    },
+    {
+      "module": "TwistFilter",
+      "sha256": "bed7b9ff0d78887173c8d9657e4d6b6697ec3d5964db9d228c574576d2fbb48b",
+      "imports": [
+        "TwistSite"
+      ],
+      "check": "prior source"
+    },
+    {
+      "module": "TwistLocal",
+      "sha256": "1312e480912b09b8dbe89ab84d87b309ab616e7af9d8a8060d0f10d0234b7d39",
+      "imports": [
+        "TwistFilter"
+      ],
+      "check": "prior source"
+    },
+    {
+      "module": "TwistArrival",
+      "sha256": "2d6e5c6578fd970f67c2436da027e156bd4c8c6b5ab80b7b6d017b458225c747",
+      "imports": [
+        "TwistSchedule"
+      ],
+      "check": "prior source"
+    },
+    {
+      "module": "TwistBlock",
+      "sha256": "d11579b34d2a85c9508c7facf25f654b757b970418e57e9aaf8d8e8f201e37ed",
+      "imports": [
+        "TwistLocal",
+        "TwistArrival"
+      ],
+      "check": "prior source"
+    },
+    {
+      "module": "TwistFree",
+      "sha256": "81d14f14322048836629e05d41a3308e949d4136716dabf74e9333e63135b993",
+      "imports": [
+        "TwistLocal"
+      ],
+      "check": "prior source"
+    },
+    {
+      "module": "TwistRemote",
+      "sha256": "4837fc4b968e88bf3ed05415fd84efcc605c8b805295133bc56a6920574be011",
+      "imports": [
+        "TwistFree"
+      ],
+      "check": "prior source"
+    },
+    {
+      "module": "TwistPartial",
+      "sha256": "08b9dbca59e972ab0d289b393824c689bad538cf889355f2bd00152458d1a6aa",
+      "imports": [
+        "TwistRemote",
+        "TwistArrival"
+      ],
+      "check": "prior source"
+    },
+    {
+      "module": "TwistOutside",
+      "sha256": "8e689f9a82b7a2ad8250b8bace5a60fc0fc87590bb39969e8fba8e6bbd71e93f",
+      "imports": [
+        "TwistBlock",
+        "TwistPartial"
+      ],
+      "check": "prior source"
+    },
+    {
+      "module": "TwistBond",
+      "sha256": "427e47120d14f7e5c85a9705cf5e53614287b27580d82ac94fd588a07b54a834",
+      "imports": [
+        "BondMixed",
+        "TwistOutside"
+      ],
+      "check": "prior source"
+    },
+    {
+      "module": "BondSplit",
+      "sha256": "f19dbf5036057ecfa71a1a45bbbe5fbd577480d711b8119c27dbfd5f1823ae6b",
+      "imports": [
+        "BondExponent",
+        "TwistBond"
+      ],
+      "check": "strict"
+    },
+    {
+      "module": "BondMobius",
+      "sha256": "8eab6ced0d53719990ba84fcc2a2d7020467c90e77ff80b6a0432ec17ead67fd",
+      "imports": [
+        "BondMixed",
+        "Mathlib.Algebra.BigOperators.Group.Finset.Powerset"
+      ],
+      "check": "prior source"
+    },
+    {
+      "module": "BondReflect",
+      "sha256": "f8a1bc45f8bc09fb91b074724cb149bd39989f51f379b80606a906ae7b6fc6a8",
+      "imports": [
+        "BondSplit",
+        "BondMobius",
+        "Mathlib.Analysis.Calculus.Deriv.Slope"
+      ],
+      "check": "strict"
+    },
+    {
+      "module": "BondSingle",
+      "sha256": "dd3ae1f037963c3eb61bcbc89cbe814314d75d722e58e296f9f2651834462d2c",
+      "imports": [
+        "BondReflect"
+      ],
+      "check": "strict"
+    },
+    {
+      "module": "BondParityBlock",
+      "sha256": "2986986d01f8dc4f0fa7a16934c3f83a0adf465447645a7243d51f2839b13d28",
+      "imports": [
+        "BondParityMixed",
+        "BondSingle"
+      ],
+      "check": "strict"
+    },
+    {
+      "module": "BondParityGate",
+      "sha256": "2fd33a458291c23b365f1c871600a70dee3b05fc95e102fe29a0198bf371d76b",
+      "imports": [
+        "BondParityGrade",
+        "BondParityBlock"
+      ],
+      "check": "strict"
+    },
+    {
+      "module": "BondIncrement",
+      "sha256": "623e94b2577d01d3473cf70d3341ca879124fac8c4fb27026e7ded8fe173b930",
+      "imports": [
+        "BondCap",
+        "FreshRecords"
+      ],
+      "check": "strict"
+    },
+    {
+      "module": "BondDiagonalNoise",
+      "sha256": "46b1f488ab2169289e92b0fcf1869bdd23b5916f5bf6a6b29c79db002f5340a1",
+      "imports": [
+        "BondIncrement"
+      ],
+      "check": "strict"
+    },
+    {
+      "module": "BondMixedStep",
+      "sha256": "93698ad88ed987205ea985fde0b5dbf5c83b6f4cb3dfe72d74906bf532912d4f",
+      "imports": [
+        "BondDiagonalNoise"
+      ],
+      "check": "strict"
+    },
+    {
+      "module": "BondMixedGate",
+      "sha256": "078ea8d21ababac6435e643922b9571a1c016e84109cbc5efc4b054c13f9f949",
+      "imports": [
+        "BondParityGate",
+        "BondMixedStep"
+      ],
+      "check": "strict"
+    },
+    {
+      "module": "BondParitySum",
+      "sha256": "39648391acea2a61f2aac11d01fcb1932dafa71a3a9e736dc4529275cdef3ad5",
+      "imports": [
+        "BondParityMixed",
+        "BondMobius"
+      ],
+      "check": "strict"
+    },
+    {
+      "module": "TwistBondStep",
+      "sha256": "4795c990718fab8046ffac38337065bd99d4089c1c6a572ca9906e3a48ed6ce9",
+      "imports": [
+        "TwistBond"
+      ],
+      "check": "prior source"
+    },
+    {
+      "module": "EnergyGrid",
+      "sha256": "f28e5a47309c847c89d891aca5876b9fd87f62ceb4f8eb14d5f5434374b529cf",
+      "imports": [
+        "Mathlib.Analysis.InnerProductSpace.Basic",
+        "Mathlib.Analysis.SpecialFunctions.Exp",
+        "Mathlib.Data.Real.Sqrt"
+      ],
+      "check": "prior source"
+    },
+    {
+      "module": "FormCarry",
+      "sha256": "c3ebb9c5adb1ba4fb65a4f231eda21b77d3d6c3498a512e86bbe2b75f44f3be1",
+      "imports": [
+        "FormParity"
+      ],
+      "check": "prior source"
+    },
+    {
+      "module": "FormIsometry",
+      "sha256": "20e6546935cb9026f9e05d246a788c144d2ddcc34323eaab7d5797060ed30b78",
+      "imports": [
+        "FormCarry"
+      ],
+      "check": "prior source"
+    },
+    {
+      "module": "FormAction",
+      "sha256": "176062b61c92cf7cf63269c1374548dfd6777f1f862439b13400cbebcab70cf2",
+      "imports": [
+        "FormIsometry"
+      ],
+      "check": "prior source"
+    },
+    {
+      "module": "FormReduction",
+      "sha256": "eb494921904c0cadb347ced9a48f815d0d4764a80cfcff72a6bb535b8c5937ab",
+      "imports": [
+        "FormAction"
+      ],
+      "check": "prior source"
+    },
+    {
+      "module": "FormSpectrum",
+      "sha256": "1953c4d084392b94b6d0f281b851b545c322093a96fdbbbb98d8a051bfec045e",
+      "imports": [
+        "FormReduction",
+        "Mathlib.LinearAlgebra.Eigenspace.Triangularizable",
+        "Mathlib.Analysis.Complex.Polynomial.Basic"
+      ],
+      "check": "prior source"
+    },
+    {
+      "module": "FormCut",
+      "sha256": "e16e402da115e90428cb7ee30b614a3a79716ab05148f14ac5aabdb53f1639cc",
+      "imports": [
+        "FormSpectrum"
+      ],
+      "check": "prior source"
+    },
+    {
+      "module": "FormPlane",
+      "sha256": "c6eb01e1ff853740161f457dc8e91dd214022cb6d5b21e0932f2e4f31454bba2",
+      "imports": [
+        "FormCut"
+      ],
+      "check": "prior source"
+    },
+    {
+      "module": "FormFan",
+      "sha256": "a220ffe170398d6cf0efacfa01d6b3a9ef99ac127b1d7d3f31050240654648eb",
+      "imports": [
+        "FormPlane"
+      ],
+      "check": "prior source"
+    },
+    {
+      "module": "FormSolved",
+      "sha256": "9b14051d4f49832bda6f78fcba6c0f9ba1151a137b3b5fd415cfcb857a1f4df9",
+      "imports": [
+        "FormFan"
+      ],
+      "check": "prior source"
+    },
+    {
+      "module": "EnergyCompare",
+      "sha256": "719c363a866ce76326f7b7af6441e9cb60fce6b8843f1409fcad028f626e7841",
+      "imports": [
+        "EnergyGrid",
+        "FormSolved",
+        "Mathlib.MeasureTheory.Function.L2Space"
+      ],
+      "check": "prior source"
+    },
+    {
+      "module": "EnergyPast",
+      "sha256": "5c1313b5d50b815d134c0a2ae1e855bf0d3515f044275f0c6d1dd62333446df5",
+      "imports": [
+        "EnergyGrid",
+        "Mathlib.MeasureTheory.Function.ConditionalExpectation.CondexpL2"
+      ],
+      "check": "prior source"
+    },
+    {
+      "module": "EnergySelect",
+      "sha256": "012f557dce641cdf73c2b8b9aa931735fc4639a9caa670fdb11571007b20cec3",
+      "imports": [
+        "EnergyCompare",
+        "EnergyPast"
+      ],
+      "check": "prior source"
+    },
+    {
+      "module": "MomentTrace",
+      "sha256": "26f053d059f8eee68bba2ba983ef9094a09aeb7ec05d2467a1bc5fc5fb4689b2",
+      "imports": [
+        "HistoryMoment"
+      ],
+      "check": "prior source"
+    },
+    {
+      "module": "MomentContinuous",
+      "sha256": "f7856c0d8238a0600122a69b7161504ff597dfce8562196c46c586aa45d548f9",
+      "imports": [
+        "HistoryMoment",
+        "Mathlib.Topology.ContinuousMap.Weierstrass",
+        "Mathlib.Analysis.SpecialFunctions.Log.NegMulLog"
+      ],
+      "check": "prior source"
+    },
+    {
+      "module": "MomentEntropy",
+      "sha256": "7c35f89ef7fc1f9c2de0163f3eb8f72dea2a3857b22f88c3ac8f31b510352a90",
+      "imports": [
+        "MomentTrace",
+        "MomentContinuous"
+      ],
+      "check": "prior source"
+    },
+    {
+      "module": "FlipEntropy",
+      "sha256": "aa9fa86415704019084a7424dc5af147ead8da6a82f812dada5338ad2aefc845",
+      "imports": [
+        "FlipTransfer",
+        "MomentEntropy"
+      ],
+      "check": "prior source"
+    },
+    {
+      "module": "FlipMain",
+      "sha256": "758945ab2ea59581927a2c6f1fe5c4c8d15e891a44dd480da4c805d421599aec",
+      "imports": [
+        "FlipLaw",
+        "FlipEntropy"
+      ],
+      "check": "prior source"
+    },
+    {
+      "module": "Clifford",
+      "sha256": "557acd5c98999abb477dd32b6a9e18f8d9c740db5be68f618d8f19c9166cf1b0",
+      "imports": [
+        "Row",
+        "Mathlib.Analysis.CStarAlgebra.Basic",
+        "Mathlib.Algebra.Star.BigOperators",
+        "Mathlib.Algebra.Module.BigOperators"
+      ],
+      "check": "prior source"
+    },
+    {
+      "module": "RowDecay",
+      "sha256": "60b5d109b4778e799e18aebca6322917e243b9c986735b72da48c7f5f45423bb",
+      "imports": [
+        "ComponentCost",
+        "Cut",
+        "Records"
+      ],
+      "check": "prior source"
+    },
+    {
+      "module": "Expansion",
+      "sha256": "553004a41001a8de7967d32517c04d827ed6de90e22a1b3f8c61c12d3cda662a",
+      "imports": [
+        "History",
+        "Clifford",
+        "RowDecay"
+      ],
+      "check": "prior source"
+    },
+    {
+      "module": "BinaryEntropy",
+      "sha256": "2a908c8cdbc9255e7f558309c38f53711243af0726767334651439c6d86a2687",
+      "imports": [
+        "Row",
+        "Mathlib.Analysis.Convex.SpecificFunctions.Basic",
+        "Mathlib.Tactic.Positivity"
+      ],
+      "check": "prior source"
+    },
+    {
+      "module": "Doubly",
+      "sha256": "bf2670e9b3a4e43e01dc864e5cc9ff2d65c5110620e0c9910d528dcc418db860",
+      "imports": [
+        "BinaryEntropy",
+        "Mathlib.Analysis.Convex.SpecificFunctions.Pow",
+        "Mathlib.Analysis.Convex.Jensen"
+      ],
+      "check": "prior source"
+    },
+    {
+      "module": "Gram",
+      "sha256": "962b7eab7b7ad4448b52cdb4e722f5bf75adbd16b35aeeafa103c651e87d2ec5",
+      "imports": [
+        "Doubly",
+        "Mathlib.LinearAlgebra.Matrix.Spectrum",
+        "Mathlib.Data.Complex.BigOperators"
+      ],
+      "check": "prior source"
+    },
+    {
+      "module": "Compression",
+      "sha256": "bb6c62e9cd3858184aba2d79ebdb5bf05d367555da196228ff678fa5abd4fbe0",
+      "imports": [
+        "Gram",
+        "Mathlib.Data.Matrix.Block"
+      ],
+      "check": "prior source"
+    },
+    {
+      "module": "Area",
+      "sha256": "f3bc4922ad23a6c0e7def04a48c2110a573e14b69a78b86e1435c16683333a5d",
+      "imports": [
+        "Expansion",
+        "Compression"
+      ],
+      "check": "prior source"
+    },
+    {
+      "module": "Proxy",
+      "sha256": "1f8dd135af942f642e5f7f8fa9b4c3667b660d1c9672078ec2868c819ca3c1ed",
+      "imports": [
+        "Area",
+        "PowerSum"
+      ],
+      "check": "prior source"
+    },
+    {
+      "module": "CovBound",
+      "sha256": "1a5f93a1faeecffad29877b6a51befeaf9af91b36871917f350895905e8a4fc7",
+      "imports": [
+        "FlipMain",
+        "Proxy"
+      ],
+      "check": "prior source"
+    },
+    {
+      "module": "CovFrame",
+      "sha256": "3510c9ede583090818e5bea5af05859d32bb1e327c8cc32bce9c6133d4ebf66a",
+      "imports": [
+        "CovBound"
+      ],
+      "check": "prior source"
+    },
+    {
+      "module": "CovSite",
+      "sha256": "2435edb2cc42c14f775b223cdfaecc790b882d37fb0646a6db9d915f00eed202",
+      "imports": [
+        "CovFrame"
+      ],
+      "check": "prior source"
+    },
+    {
+      "module": "CovVacuum",
+      "sha256": "9b214de12103c4b03a661f7395f57554c18d47f75cd508e9d8ebbee394c25bb1",
+      "imports": [
+        "CovSite"
+      ],
+      "check": "prior source"
+    },
+    {
+      "module": "CovError",
+      "sha256": "a1f3fc3c9344044fd24b38dcbe7787f43d5efe6b4a35650f312b9cbbe56250e6",
+      "imports": [
+        "CovVacuum"
+      ],
+      "check": "prior source"
+    },
+    {
+      "module": "CovComplex",
+      "sha256": "cc5a063768583583a021c91c217f358a85e4c76a0b5976cc3822191099ef462b",
+      "imports": [
+        "CovError"
+      ],
+      "check": "prior source"
+    },
+    {
+      "module": "CovBlock",
+      "sha256": "229257cf4a747abe985ccd0e2452229015d681a25e15b276fcd638e493212b34",
+      "imports": [
+        "CovComplex"
+      ],
+      "check": "prior source"
+    },
+    {
+      "module": "CovParity",
+      "sha256": "10226871592f873e6eedc3e6b38bb702670439bb36cbb570428fe69ad5ec7c38",
+      "imports": [
+        "CovBlock",
+        "FormIsometry"
+      ],
+      "check": "prior source"
+    },
+    {
+      "module": "CovGram",
+      "sha256": "7f0c47bb3cb43db61be6b0d2cae04fd5ef6cd0931c5c7dc69a564724768001f1",
+      "imports": [
+        "CovBlock"
+      ],
+      "check": "prior source"
+    },
+    {
+      "module": "CovShift",
+      "sha256": "3e675558b135487c2ae2404ba934de9918c3ae4a8e85920d4d8c402aa773f13f",
+      "imports": [
+        "CovBlock",
+        "FormSolved"
+      ],
+      "check": "prior source"
+    },
+    {
+      "module": "CovSlab",
+      "sha256": "cb3931dcda5d6fb26c5e1130cf2b2e2539e3c012a5505707dd69923a746017b9",
+      "imports": [
+        "CovParity",
+        "CovGram",
+        "CovShift"
+      ],
+      "check": "prior source"
+    },
+    {
+      "module": "CovBalance",
+      "sha256": "8630c55d30a95066aec8f74ec702a1df0abe37cb74ee38253158393fd1cf5df0",
+      "imports": [
+        "CovSlab"
+      ],
+      "check": "prior source"
+    },
+    {
+      "module": "CovPlane",
+      "sha256": "1dbe538716b44950f0cd0041804798c6cba5e6fc2b71262fc3a8f54d2b56f7c7",
+      "imports": [
+        "CovShift"
+      ],
+      "check": "prior source"
+    },
+    {
+      "module": "CovAxes",
+      "sha256": "ef2fb5a2d673bf18818c6402bc7c66011d9cd7de3f9a69bb4dfcb63cd4b2d3e2",
+      "imports": [
+        "CovPlane"
+      ],
+      "check": "prior source"
+    },
+    {
+      "module": "CovSpectrum",
+      "sha256": "6c10460b7915f2439033365d5a987bd19f7aac15a44b1a5fd176382b4ae11ab1",
+      "imports": [
+        "CovAxes"
+      ],
+      "check": "prior source"
+    },
+    {
+      "module": "CovWeights",
+      "sha256": "6247334f8420789b473ed14dbf28a95efcd043364e2f2e189e4699656c926778",
+      "imports": [
+        "CovBalance",
+        "CovSpectrum"
+      ],
+      "check": "prior source"
+    },
+    {
+      "module": "CovMeasure",
+      "sha256": "651cd4aef87c1060f423f104f478f95716b6deca34669fc7b5d1a65554c32cbf",
+      "imports": [
+        "CovBlock",
+        "Area"
+      ],
+      "check": "prior source"
+    },
+    {
+      "module": "CovMean",
+      "sha256": "f56cad96cb49beca006af8b3dd523e6dea95ee6d8851cc1ebfeb1219a4267ff8",
+      "imports": [
+        "CovMeasure"
+      ],
+      "check": "prior source"
+    },
+    {
+      "module": "CovCompare",
+      "sha256": "efea2c52cb031d27c8d2d0622e3fbc39afb931a289b32ba1c62e793c9d8c5a7a",
+      "imports": [
+        "CovMean"
+      ],
+      "check": "prior source"
+    },
+    {
+      "module": "CovProduct",
+      "sha256": "1629c49329f399adbc6c07137c10c3d6cec2094b3c6a8926ffae2aeec2e8ddaf",
+      "imports": [
+        "CovWeights",
+        "CovCompare",
+        "Mathlib.Analysis.SpecialFunctions.Pow.NNReal"
+      ],
+      "check": "prior source"
+    },
+    {
+      "module": "CovShannon",
+      "sha256": "539001ffc352641164e56e30662cd890c49c9a5a7afc505ee3004d9c96fd46d1",
+      "imports": [
+        "CovProduct"
+      ],
+      "check": "prior source"
+    },
+    {
+      "module": "CovOrder",
+      "sha256": "bdd56398350c065d7d61604258ce18b1a217b570478531ba7652aaa218c9fce5",
+      "imports": [
+        "CovCompare"
+      ],
+      "check": "prior source"
+    },
+    {
+      "module": "CovMain",
+      "sha256": "93cb35ba929f690086d18c3342e565c2a54370244afd05c8a2481a466dbd4138",
+      "imports": [
+        "CovShannon",
+        "CovOrder"
+      ],
+      "check": "prior source"
+    },
+    {
+      "module": "RawBound",
+      "sha256": "a267a82f39544b60eb531f9b37ba9bd579c55abcfe328b406d97ae590ad7d497",
+      "imports": [
+        "CovMain"
+      ],
+      "check": "prior source"
+    },
+    {
+      "module": "RawMean",
+      "sha256": "2c50aa2d4f9ef3cb67f67c30d15e021d15663beb0183b9575e50b40e9e8c6e7f",
+      "imports": [
+        "RawBound"
+      ],
+      "check": "prior source"
+    },
+    {
+      "module": "RawBook",
+      "sha256": "cde1ceebdfece34f2e36647f8212de4327b3dafe5a91d8b3da089d061a0a4de1",
+      "imports": [
+        "History",
+        "ComponentCost",
+        "SchmidtHom",
+        "Mathlib.MeasureTheory.Integral.Bochner.Basic"
+      ],
+      "check": "prior source"
+    },
+    {
+      "module": "RawSpatial",
+      "sha256": "49bc9bc27fa73533ea3a105595a39290ec97a6992e3830672463e21941f51e18",
+      "imports": [
+        "RawMean",
+        "RawBook",
+        "Records"
+      ],
+      "check": "prior source"
+    },
+    {
+      "module": "RawCharge",
+      "sha256": "c30a224d6ea97395082df0d90b6a0bf6176828314ebfcc020894888bee03e536",
+      "imports": [
+        "RawSpatial",
+        "Cut"
+      ],
+      "check": "prior source"
+    },
+    {
+      "module": "RawTrace",
+      "sha256": "2115849541be5fd80343921cbfe1e76e2f218f8787961e8b44646686877ff5f1",
+      "imports": [
+        "FlipMain"
+      ],
+      "check": "prior source"
+    },
+    {
+      "module": "RawLeg",
+      "sha256": "18e9eda02931c0cffe48074f26174b092ecfff6db14b9b88a96933d2005a2034",
+      "imports": [
+        "RawTrace"
+      ],
+      "check": "prior source"
+    },
+    {
+      "module": "RawTemporal",
+      "sha256": "de8c4def56698151c8a7f23dbd04cce14d40007481df83a66edbe8afabcfac97",
+      "imports": [
+        "RawLeg",
+        "RawBook"
+      ],
+      "check": "prior source"
+    },
+    {
+      "module": "RawArea",
+      "sha256": "34d7cd17f6db9db2b0716913f298010a584551ba4ced2c26c36adfee49a53735",
+      "imports": [
+        "RawCharge",
+        "RawTemporal"
+      ],
+      "check": "prior source"
+    },
+    {
+      "module": "LimitCost",
+      "sha256": "d88673923ca72305c730ea961ab3a36db0cc7aeb3a4df2c8c89d9e2f3bbdc4d5",
+      "imports": [
+        "RawArea",
+        "Mathlib.MeasureTheory.Integral.Lebesgue.Add"
+      ],
+      "check": "prior source"
+    },
+    {
+      "module": "LimitLeg",
+      "sha256": "d51a08956121d53e6642499fbc4a8f8fd9b7f056b7749e74ae431ff1b3144975",
+      "imports": [
+        "LimitCost"
+      ],
+      "check": "prior source"
+    },
+    {
+      "module": "LimitHilbert",
+      "sha256": "874d2ffa51a04e7470c89c599e4961867056507ea18f92cdd7983eb171874936",
+      "imports": [
+        "EnergySelect",
+        "LimitLeg"
+      ],
+      "check": "prior source"
+    },
+    {
+      "module": "LimitEntries",
+      "sha256": "b1e31eeb5e1e61334aa2de5435480ea3e59ad4caaf40d59084b21f18becf05a5",
+      "imports": [
+        "LimitHilbert"
+      ],
+      "check": "prior source"
+    },
+    {
+      "module": "LimitComplete",
+      "sha256": "e42fb408c72237c0e9a6db2dd5d92437e9fc6b346981b77e363a7ecb581a9784",
+      "imports": [
+        "LimitEntries"
+      ],
+      "check": "prior source"
+    },
+    {
+      "module": "LimitBorn",
+      "sha256": "6f503b57af4afbe51bd977f58c47b620802b0a57f7af54c88fdf8c218bff738e",
+      "imports": [
+        "LimitLeg"
+      ],
+      "check": "prior source"
+    },
+    {
+      "module": "LimitRow",
+      "sha256": "0dbe0ada639bd7580543326090707c0c3b14fb250333a831754de2f25b171a9a",
+      "imports": [
+        "LimitBorn"
+      ],
+      "check": "prior source"
+    },
+    {
+      "module": "PureRank",
+      "sha256": "c0244418d50119f3487e5056305d8734fe423735c43697ee32feff8858561fe2",
+      "imports": [
+        "CovMain"
+      ],
+      "check": "prior source"
+    },
+    {
+      "module": "PureFrame",
+      "sha256": "cef084ffb8a8ee35f646cb28b30fb03776d9eb2d7adad4811649e97cabf28453",
+      "imports": [
+        "CovMain",
+        "FormSolved"
+      ],
+      "check": "prior source"
+    },
+    {
+      "module": "PureProduct",
+      "sha256": "9f64a29fb0a35012b2858f064c48df7fd4e242f425f75a8e659de4b96931daef",
+      "imports": [
+        "PureFrame"
+      ],
+      "check": "prior source"
+    },
+    {
+      "module": "PureAction",
+      "sha256": "994c82bb3d3af76a939de33436c044802235df8399ba2dcfde43d5bda366d2aa",
+      "imports": [
+        "PureRank",
+        "PureProduct"
+      ],
+      "check": "prior source"
+    },
+    {
+      "module": "PureSpectrum",
+      "sha256": "1cdf8bff7b2fba14edba26bd91726c9867f430cd45268f71ca128f0da66120f9",
+      "imports": [
+        "CovMain"
+      ],
+      "check": "prior source"
+    },
+    {
+      "module": "PurePoint",
+      "sha256": "b5c241e00ae1ca3e60336b59c10f088a1d9599fa1178f57af1f538f997a2a5d7",
+      "imports": [
+        "PureAction",
+        "PureSpectrum"
+      ],
+      "check": "prior source"
+    },
+    {
+      "module": "PureArea",
+      "sha256": "549911029a48856629a397a68ae03c7bff80776cf0bd94fba354e985c2e5315a",
+      "imports": [
+        "PurePoint",
+        "RawCharge"
+      ],
+      "check": "prior source"
+    },
+    {
+      "module": "LimitArea",
+      "sha256": "4c88f58cf4a8360bd91d247a14c01dfe6fa3a73f375117c5de827dc8aa0464c9",
+      "imports": [
+        "LimitRow",
+        "PureArea"
+      ],
+      "check": "prior source"
+    },
+    {
+      "module": "LimitGrid",
+      "sha256": "f1fa23028ca6a18a969a1fcca3b87b46bb307278f33c1bff8c852499825fb2f4",
+      "imports": [
+        "LimitComplete",
+        "EnergySelect",
+        "LimitArea"
+      ],
+      "check": "prior source"
+    },
+    {
+      "module": "BondPass",
+      "sha256": "66b1490dca3e960df2ef5530e177f64b7a321edc13b67a8464ea0f2d4ea280ec",
+      "imports": [
+        "TwistBondStep",
+        "BondMobius",
+        "LimitGrid"
+      ],
+      "check": "strict"
+    },
+    {
+      "module": "BondSwitches",
+      "sha256": "14b13e569478450de186998ff3cff3be231f9b2d7b4aebbcc9e34133261656e9",
+      "imports": [
+        "BondParityBlock",
+        "BondParitySum",
+        "BondPass"
+      ],
+      "check": "strict"
+    },
+    {
+      "module": "BondApprox",
+      "sha256": "d06cfed023f084ff223476f98603640e50ee66ab35c8135c1b542c5eb6739045",
+      "imports": [
+        "BondPass",
+        "BondSplit"
+      ],
+      "check": "strict"
+    },
+    {
+      "module": "BondSingleLimit",
+      "sha256": "6d8babf4772411ea6a8b92403f363e00f44a4bd2e26320a23bc7dc9b4dd99145",
+      "imports": [
+        "BondSingle",
+        "BondApprox"
+      ],
+      "check": "strict"
+    },
+    {
+      "module": "BondParityLimit",
+      "sha256": "15e7e68dd562390dec08183721cc513d96ff1c3f885a043cc31e3e415cda833b",
+      "imports": [
+        "BondSwitches",
+        "BondSingleLimit"
+      ],
+      "check": "strict"
+    },
+    {
+      "module": "BondUniform",
+      "sha256": "7f8da8075a6132a704e6ba7573ae405e89d95f4d2999af2b518ddb4cc0d4a7ce",
+      "imports": [
+        "BondParityLimit"
+      ],
+      "check": "strict"
+    },
+    {
+      "module": "BondLimitSelection",
+      "sha256": "aba9344d9e78e4156e964e6f4a0d5799c7fb963d137912776bfa182ed842963a",
+      "imports": [
+        "BondMixedGate",
+        "BondUniform"
+      ],
+      "check": "strict"
+    },
+    {
+      "module": "BondConditioned",
+      "sha256": "475b049eba19beadec8e6f4d3ac5b3deab3597889d929adab4e0465ff7a245a8",
+      "imports": [
+        "BondUniform"
+      ],
+      "check": "strict"
+    },
+    {
+      "module": "TwistUniformBlock",
+      "sha256": "2a3cbf956b4be519af032d4f06ef19462f0438e10e841a3df99077d5a14e981d",
+      "imports": [
+        "BondUniform"
+      ],
+      "check": "strict"
+    },
+    {
+      "module": "TwistConditionalBlock",
+      "sha256": "d6ab43452027ee18cd1a10ed4cd6ebbd8976d6f04f0f6a2d15d3f8303e040547",
+      "imports": [
+        "BondConditioned",
+        "TwistUniformBlock"
+      ],
+      "check": "strict"
+    },
+    {
+      "module": "SearchWalk",
+      "sha256": "618ed476a3c583dbf0cc6c3e2708e97e624256f45e33ec53882ceb89bae5eab0",
+      "imports": [
+        "Rooted"
+      ],
+      "check": "strict"
+    },
+    {
+      "module": "SearchBook",
+      "sha256": "ca39e3d48753ebff18262548801863289412d2ffd5058e44e24e9febc3b14080",
+      "imports": [
+        "SearchWalk"
+      ],
+      "check": "strict"
+    },
+    {
+      "module": "SearchPorts",
+      "sha256": "dadbdaa4c940d52cfac249d6ad8f51143b15aaf7416a9cc616fdca180c1aec4f",
+      "imports": [
+        "SearchBook"
+      ],
+      "check": "strict"
+    },
+    {
+      "module": "SearchLedger",
+      "sha256": "23aeaa925232b9fc077d3be133d3697083ec5dfc691315a77168a83c61adb26e",
+      "imports": [
+        "SearchPorts"
+      ],
+      "check": "strict"
+    },
+    {
+      "module": "SearchFrontier",
+      "sha256": "999ee15756a9af1e1e23b73168738ca4c51546adbb25c08581c22c47f92404b6",
+      "imports": [
+        "SearchLedger",
+        "Mathlib.Data.Finset.Powerset"
+      ],
+      "check": "strict"
+    },
+    {
+      "module": "SearchVertices",
+      "sha256": "327165e863695e3e7d77b04b102c8ab92ed1404b457313c8ca6ee5a882996155",
+      "imports": [
+        "SearchFrontier"
+      ],
+      "check": "strict"
+    },
+    {
+      "module": "SearchLabels",
+      "sha256": "fb34ad1b6c62738be5a370343e9c3e12c288080ab36d02cb657259250b8a6a0a",
+      "imports": [
+        "SearchLedger",
+        "Mathlib.Data.Finset.Powerset"
+      ],
+      "check": "strict"
+    },
+    {
+      "module": "SearchNumerics",
+      "sha256": "5249afbeb016c429925106797d77cb102fef504db585dacf2238bf305df0a199",
+      "imports": [
+        "Prices",
+        "Mathlib.Data.Nat.Choose.Bounds"
+      ],
+      "check": "strict"
+    },
+    {
+      "module": "SearchHalf",
+      "sha256": "9684c34726337588dcb6646cf1db94c4d64da1ebe4f29c04131f8232916bd5df",
+      "imports": [
+        "SearchNumerics"
+      ],
+      "check": "strict"
+    },
+    {
+      "module": "SearchSlots",
+      "sha256": "f7cf50c3e9071543ee3196476a2146cb93d0a66efcbdbe5e823f271abe808457",
+      "imports": [
+        "SearchFrontier"
+      ],
+      "check": "strict"
+    },
+    {
+      "module": "SearchWeighted",
+      "sha256": "f6ac3d625b2dcc565b8c7487abe8269176c409a20f7075b2b0869a373a1a9397",
+      "imports": [
+        "SearchSlots",
+        "Mathlib.Algebra.BigOperators.Ring.Finset"
+      ],
+      "check": "strict"
+    },
+    {
+      "module": "SearchRates",
+      "sha256": "339ebc18ac0289228e4f1e2e9486df3e45189d85a2ad104df8973528a16859c0",
+      "imports": [
+        "SearchHalf",
+        "SearchWeighted"
+      ],
+      "check": "strict"
+    },
+    {
+      "module": "SearchPlacement",
+      "sha256": "6e983628a1a65b6a0fc93310764d4eb1e65e41beeafc3058c1c5f31d1fca1e62",
+      "imports": [
+        "SearchVertices",
+        "SearchLabels",
+        "SearchRates"
+      ],
+      "check": "strict"
+    },
+    {
+      "module": "SearchEntry",
+      "sha256": "dee8d0f5229f95b6f01c858dc399cebc57dffa7417d5f5633b2a2986cc346cb1",
+      "imports": [
+        "SearchPlacement"
+      ],
+      "check": "strict"
+    },
+    {
+      "module": "SearchSigned",
+      "sha256": "7cce80a08a87f3d58c0202171bb9626f91bfcf8712e9e5718fd4b3ab13138b5e",
+      "imports": [
+        "SearchEntry"
+      ],
+      "check": "strict"
+    },
+    {
+      "module": "SearchProfile",
+      "sha256": "27f9cd80767b84c1889cea872363b3ef2b93138613f81eddf15eea3d79c60eb1",
+      "imports": [
+        "SearchSigned",
+        "BondParitySum"
+      ],
+      "check": "strict"
+    },
+    {
+      "module": "SearchSharp",
+      "sha256": "ea0c829685e51075a2bd6ca18e0b14612a8f866b44fd7afc08b15867d7f39149",
+      "imports": [
+        "SearchRates"
+      ],
+      "check": "strict"
+    },
+    {
+      "module": "SearchCharge",
+      "sha256": "2bbe8869787de9441267a4bd6d184a5ffd71973ed90dc6cdbf774a1fe482e290",
+      "imports": [
+        "SearchProfile",
+        "SearchSharp"
+      ],
+      "check": "strict"
+    },
+    {
+      "module": "SearchDiagonal",
+      "sha256": "53825b5041e46113c17225d2fb6a077682e555b3563839441ab4ae3911bed962",
+      "imports": [
+        "SearchCharge"
+      ],
+      "check": "strict"
+    },
+    {
+      "module": "SearchProcessed",
+      "sha256": "3b7508a2ecfc74065bbdf591c5b6c7f9b9eb03e105df4e35da67c63c93880d26",
+      "imports": [
+        "SearchWeighted"
+      ],
+      "check": "strict"
+    },
+    {
+      "module": "SearchFirst",
+      "sha256": "9137ef307e5379cc91c4116a4379ce94c27c6c445f39c0c801b92e69655d563b",
+      "imports": [
+        "SearchProcessed"
+      ],
+      "check": "strict"
+    },
+    {
+      "module": "SearchLine",
+      "sha256": "5260a6b2e3f261deedc1eb74ee8f8d575d2af4081f293d5914e9cafee894542c",
+      "imports": [
+        "SearchFirst",
+        "SearchCharge"
+      ],
+      "check": "strict"
+    },
+    {
+      "module": "BondMixedAnalytic",
+      "sha256": "4e7ea799fc0953362f88439698522d789016f605e14082e9ffe1eda451b623a2",
+      "imports": [
+        "BondMixedStep",
+        "BondAnalytic"
+      ],
+      "check": "strict"
+    },
+    {
+      "module": "BondEulerWord",
+      "sha256": "f75f674b808bde0fcfe17dbef98e66be7e014c676be2f844000ca420f77914af",
+      "imports": [
+        "BondMixedAnalytic",
+        "BondUniform"
+      ],
+      "check": "strict"
+    },
+    {
+      "module": "SearchLineBlock",
+      "sha256": "24bffec5dc67daa59093a7b913b533628d01ac1535cc0941f3704c0f98e90cd9",
+      "imports": [
+        "SearchDiagonal",
+        "SearchLine",
+        "BondEulerWord"
+      ],
+      "check": "strict"
+    },
+    {
+      "module": "SearchFull",
+      "sha256": "9769816073e2643ec1bc276753eb647adeb6a56382542c141d3a2378a87592e3",
+      "imports": [
+        "SearchDiagonal",
+        "BondEulerWord"
+      ],
+      "check": "strict"
+    },
+    {
+      "module": "BondCharge",
+      "sha256": "206448edbf1eaebec382a5bf500697d7c0bba76d2dd8ffb9d324587a9f6967cd",
+      "imports": [
+        "BondConditioned",
+        "SearchLineBlock",
+        "SearchFull",
+        "OddDecay"
+      ],
+      "check": "strict"
+    },
+    {
+      "module": "SearchGeometry",
+      "sha256": "e528c1fa2219d8ea504a8c5a2f09347c5ae9c90f35166b7427c254d5bd95ab2e",
+      "imports": [
+        "SearchPorts"
+      ],
+      "check": "strict"
+    },
+    {
+      "module": "SearchDiameter",
+      "sha256": "45f7ff8b2c3cbdc41f9cbd9a4660524c9f4dfbe53df873169a5d7cc6d204f234",
+      "imports": [
+        "SearchVertices",
+        "SearchGeometry"
+      ],
+      "check": "strict"
+    },
+    {
+      "module": "SearchFullLedger",
+      "sha256": "240007cd55d77d8d72027456ccb6fb40311d5c8c09ffd157e0d98ee3d600974b",
+      "imports": [
+        "SearchFull"
+      ],
+      "check": "strict"
+    },
+    {
+      "module": "SearchRecord",
+      "sha256": "54452cbbaf1fc880f006caf50483495bd8661a267cfd47ac4f62c4bf3b1921e4",
+      "imports": [
+        "SearchFullLedger",
+        "RawBook"
+      ],
+      "check": "strict"
+    },
+    {
+      "module": "SearchLineLedger",
+      "sha256": "11358488d9545bd53c35c162a3884b1d8279636a616258f6a51cd3717bb27837",
+      "imports": [
+        "SearchLineBlock"
+      ],
+      "check": "strict"
+    },
+    {
+      "module": "SearchOccupied",
+      "sha256": "31306644340caadf3160926efa3f5d0a3b8ec95da09a45e65a707396c63ac0dd",
+      "imports": [
+        "SearchRecord",
+        "SearchLineLedger",
+        "TwistRooted"
+      ],
+      "check": "strict"
+    },
+    {
+      "module": "SearchRow",
+      "sha256": "7408cf099f16d91812cbbd2f292c9fb5fc33b9a8a84cb2845a1386e03250e18c",
+      "imports": [
+        "SearchGeometry",
+        "SearchOccupied",
+        "RawSpatial"
+      ],
+      "check": "strict"
+    },
+    {
+      "module": "SearchCrossing",
+      "sha256": "34cb8376eb2ed527b4717f6b3da2efd85164337e4a999addf8fadf89fda173a9",
+      "imports": [
+        "SearchOccupied",
+        "GraphCount"
+      ],
+      "check": "strict"
+    },
+    {
+      "module": "SearchMoment",
+      "sha256": "6fc86808a8ad8f1fa61674313620dba298e10877f6d4f3c312425c6b71210da2",
+      "imports": [
+        "SearchCrossing",
+        "MomentEntropy"
+      ],
+      "check": "strict"
+    },
+    {
+      "module": "CompressionTest",
+      "sha256": "b3dffd844397f15124c08697a97faccfbb76f5522e76d96ef91a71a1e25c13f6",
+      "imports": [
+        "ExteriorMean"
+      ],
+      "check": "prior source"
+    },
+    {
+      "module": "Generating",
+      "sha256": "faa1083e441731282b5c320f3c20f2c67bb384be1ba04e93e05fb8ecae140924",
+      "imports": [
+        "CompressionTest",
+        "Transport"
+      ],
+      "check": "prior source"
+    },
+    {
+      "module": "Excitations",
+      "sha256": "87618b80f26f1aaf601ab70d20888510d9b47d7e7371c161f0fc9664be9edf41",
+      "imports": [
+        "Generating",
+        "LogMean"
+      ],
+      "check": "prior source"
+    },
+    {
+      "module": "BoostLoss",
+      "sha256": "1ea0ca92d015455bbf8ede8e928d4eca7de3b720ccabfa28e3d34a9a842295b9",
+      "imports": [
+        "Excitations"
+      ],
+      "check": "prior source"
+    },
+    {
+      "module": "TwistTail",
+      "sha256": "c61aca04d6cb76b41b75a91fa1882e7e55accd7e3481f07cb05e26ff3f73c833",
+      "imports": [
+        "TwistFamilies",
+        "CovMain",
+        "BoostLoss"
+      ],
+      "check": "strict"
+    },
+    {
+      "module": "TwistProxy",
+      "sha256": "4203773bd2a1fb2ecc1c9576e32348b951f03fb140cce4ee8673b553b09ddc76",
+      "imports": [
+        "TwistTail"
+      ],
+      "check": "strict"
+    },
+    {
+      "module": "TwistEntropy",
+      "sha256": "f296497cbbda7ccdc1c5d406aa62ce74e47e00f59ed9e436ef8906e1410fbbb0",
+      "imports": [
+        "TwistProxy"
+      ],
+      "check": "strict"
+    },
+    {
+      "module": "TwistChain",
+      "sha256": "94d82782815341b2945860a9e5c3a7a597f671a95ea93d007e6267371cd500c8",
+      "imports": [
+        "TwistEntropy",
+        "RawCharge"
+      ],
+      "check": "strict"
+    },
+    {
+      "module": "TwistConverges",
+      "sha256": "8aaddc18401ded09436ba4adaa333be8e8b335d95fb446701f73643ba3871c25",
+      "imports": [
+        "BondPass",
+        "TwistChain"
+      ],
+      "check": "strict"
+    },
+    {
+      "module": "LimitMain",
+      "sha256": "32c37e04d6ff6390f5641e3c53e019d8c0abd2925f6b2b3e55a47f8705d6d597",
+      "imports": [
+        "LimitGrid"
+      ],
+      "check": "prior source"
+    },
+    {
+      "module": "TwistGrid",
+      "sha256": "7cf76567af3fb6294b9b6ecef25df42112703cb45a73851bbe2c085a8b986396",
+      "imports": [
+        "TwistConverges",
+        "LimitMain",
+        "TwistArrival"
+      ],
+      "check": "strict"
+    },
+    {
+      "module": "TwistRate",
+      "sha256": "0c27a2f0384024ba0e2152d01d09f02b77a546cacd0f591a9fd22d6cbfedd520",
+      "imports": [
+        "TwistGrid"
+      ],
+      "check": "strict"
+    },
+    {
+      "module": "Bond98Bridges",
+      "sha256": "6a9dcf1dfe295a4c7dffa31cf9ec2f1afdb038ccc203e9a7272286853060c1bc",
+      "imports": [
+        "BondLimitSelection",
+        "TwistConditionalBlock",
+        "BondCharge",
+        "SearchDiameter",
+        "SearchRow",
+        "SearchMoment",
+        "TwistRate"
+      ],
+      "check": "strict"
+    },
+    {
+      "module": "TwistPhysicalBlock",
+      "sha256": "877e289cefce56b5443a98b7156fcf8618490c5a70ff0fabcc929de6eb46be20",
+      "imports": [
+        "BondApprox"
+      ],
+      "check": "strict"
+    },
+    {
+      "module": "TwistSignedBlock",
+      "sha256": "4bf81ad69c0f46cf2fac013657fa92ed34e060dccb0fafb00203d53da681d17b",
+      "imports": [
+        "BondParityLimit"
+      ],
+      "check": "strict"
+    },
+    {
+      "module": "SearchEncoding",
+      "sha256": "a3bce6ae01a3dcbc79259297495ead01006c71767d9dd11513a860524270eaf9",
+      "imports": [
+        "SearchSlots",
+        "SearchNumerics"
+      ],
+      "check": "strict"
+    },
+    {
+      "module": "SearchSignedLedger",
+      "sha256": "abb83b59e2c9d554047554e44c120e461d4768ac67b47b3fdb214c8fd7f01129",
+      "imports": [
+        "SearchCharge"
+      ],
+      "check": "strict"
+    },
+    {
+      "module": "Bond98Check",
+      "sha256": "325409e0a917d0d239a73b6b37b3c416e9c2d1a554567c612280a272cf60f057",
+      "imports": [
+        "TwistPhysicalBlock",
+        "TwistSignedBlock",
+        "TwistUniformBlock",
+        "SearchEncoding",
+        "SearchSignedLedger",
+        "SearchFullLedger",
+        "BondMixedGate"
+      ],
+      "check": "strict"
+    },
+    {
+      "module": "BondChoices",
+      "sha256": "a9671542b97ee2f400388db31a1a2a2fa90896037ff4b4eab7cb48f6304133a1",
+      "imports": [
+        "BondLimitSelection",
+        "TwistFamilies"
+      ],
+      "check": "strict"
+    },
+    {
+      "module": "BondOrder",
+      "sha256": "05777a8b02cf6be1c1cdd13e3f8dc895d761b1fccaa7873411b5051721d7f311",
+      "imports": [
+        "BondChoices"
+      ],
+      "check": "strict"
+    },
+    {
+      "module": "BondExterior",
+      "sha256": "14a5cf746797bcb438408f4f779ee0d6365e923bbff9da29ad900b565ede96eb",
+      "imports": [
+        "BondOrder"
+      ],
+      "check": "strict"
+    },
+    {
+      "module": "BondFibre",
+      "sha256": "8a9c60898aa225c8fec5c344f444b77aa54cc4605f8adbb8bdb9802d13d78f83",
+      "imports": [
+        "BondExterior"
+      ],
+      "check": "strict"
+    },
+    {
+      "module": "BondHistories",
+      "sha256": "9b9bbdd170608a4ca0e9ce20ea86fb3d82f9a0776296d99620af57657a33d619",
+      "imports": [
+        "BondChoices"
+      ],
+      "check": "strict"
+    },
+    {
+      "module": "BondExpansion",
+      "sha256": "c05e984ee457302915bbe726976c89d62c2ba0ae890e89637aeca99b68c37dbd",
+      "imports": [
+        "BondHistories"
+      ],
+      "check": "strict"
+    },
+    {
+      "module": "SearchReroot",
+      "sha256": "59209cb55080aeb09bd93e6d871e085551d696d40198bfd66c52c666664599fd",
+      "imports": [
+        "SearchDiameter",
+        "SearchCrossing"
+      ],
+      "check": "strict"
+    },
+    {
+      "module": "SearchFaces",
+      "sha256": "962391f8ecf8c3abd18a1c06f2a4e7045a6f1ad08c1eb489662c95d589ca3550",
+      "imports": [
+        "SearchReroot",
+        "BondLimitSelection"
+      ],
+      "check": "strict"
+    },
+    {
+      "module": "BondSlabSign",
+      "sha256": "03af086b7400dfd2221652dcc1428de5e80de6fc103349a30785fc0c76792183",
+      "imports": [
+        "BondExpansion",
+        "SearchFaces"
+      ],
+      "check": "strict"
+    },
+    {
+      "module": "BondLocalFaces",
+      "sha256": "0b837f05272835c904d3fd81149f986df9d02499bcf3b1c9eb6241afdb9fdde9",
+      "imports": [
+        "BondSlabSign"
+      ],
+      "check": "strict"
+    },
+    {
+      "module": "BondSlabExterior",
+      "sha256": "95208153bda59a52ef8bd6bb4142ebada15d24490e3c2a3edb5aee64dbd8428f",
+      "imports": [
+        "BondFibre",
+        "BondLocalFaces",
+        "TwistPartial"
+      ],
+      "check": "strict"
+    },
+    {
+      "module": "BondJoined",
+      "sha256": "278c952249d1b80879792dc3b1c442a2ad298cbc9045b65804eae9ab991b6060",
+      "imports": [
+        "BondExpansion"
+      ],
+      "check": "strict"
+    },
+    {
+      "module": "BondTape",
+      "sha256": "0e924458d03cf017ec91163d47a387ef5718608bb53c1dd5c389810d785a8114",
+      "imports": [
+        "BondSlabExterior",
+        "BondJoined"
+      ],
+      "check": "strict"
+    },
+    {
+      "module": "BondCells",
+      "sha256": "79cef3461451330459e800e85f6f694e0caf53a3057bec1de0f746c934244d1d",
+      "imports": [
+        "BondTape"
+      ],
+      "check": "strict"
+    },
+    {
+      "module": "BondGridExterior",
+      "sha256": "750caa106dd2787e2c3ee20cee479f179d6512b7a73580040cd22a691e3bef2a",
+      "imports": [
+        "BondTape"
+      ],
+      "check": "strict"
+    },
+    {
+      "module": "BondLocality",
+      "sha256": "3bc39db6f442ddbb4126b17eb8224920ae4a017bd99ab0cd2ecca01ed5809069",
+      "imports": [
+        "BondCells",
+        "BondGridExterior"
+      ],
+      "check": "strict"
+    },
+    {
+      "module": "BondKeys",
+      "sha256": "8f75ea1fb5f292ef23fbc3383e6608c4e9721841f3505817971469378a2fa227",
+      "imports": [
+        "BondLocality"
+      ],
+      "check": "strict"
+    },
+    {
+      "module": "BondCover",
+      "sha256": "ec8c8666c45e3ce7a0b9a3e080cd4784b712f6575537e95060cb28b526d57440",
+      "imports": [
+        "BondKeys"
+      ],
+      "check": "strict"
+    },
+    {
+      "module": "BondComponents",
+      "sha256": "0af0523b2f19819cff14e64b7bbdc09d3823341e5d1b8ca825f77f3ca7ac571f",
+      "imports": [
+        "BondCover"
+      ],
+      "check": "strict"
+    },
+    {
+      "module": "BondFamily",
+      "sha256": "32df7aa95ea044063d4e1a52446a7abe1ca86be9dc43fdfd3d853ff11500eace",
+      "imports": [
+        "BondComponents"
+      ],
+      "check": "strict"
+    },
+    {
+      "module": "BondPatch",
+      "sha256": "60bdf331a8d196d2e5e39460978e05289ac9130d83eeba45aff063240a269d22",
+      "imports": [
+        "BondFamily"
+      ],
+      "check": "strict"
+    },
+    {
+      "module": "BondTapeLaw",
+      "sha256": "82b7d9a2393752e649811418420899036ecf8a13e849d34ebd2ea2a7fc44e274",
+      "imports": [
+        "BondFamily"
+      ],
+      "check": "strict"
+    },
+    {
+      "module": "SearchColour",
+      "sha256": "a02dea5aa16b02e80565a6312e52e8ca70008bb2f067f7f800c14a983ee13b1e",
+      "imports": [
+        "SearchFaces",
+        "SearchMoment"
+      ],
+      "check": "strict"
+    },
+    {
+      "module": "SearchBoard",
+      "sha256": "4b4d3672b1bc6746d37ae304e13bf4afc68067d5966874bf91d2bd780554e78d",
+      "imports": [
+        "SearchColour"
+      ],
+      "check": "strict"
+    },
+    {
+      "module": "SearchBoundary",
+      "sha256": "8932f3729b8c5085aaba253437b0d68f0ef364ce5010022305e131818f329782",
+      "imports": [
+        "SearchBoard"
+      ],
+      "check": "strict"
+    },
+    {
+      "module": "SearchCompensate",
+      "sha256": "7e79ac0b3b2a699522aba01a06c9f995f3a4416bd64aa1465cdb95b38dfafb75",
+      "imports": [
+        "SearchBoundary",
+        "BondCharge"
+      ],
+      "check": "strict"
+    },
+    {
+      "module": "TwistGraphRows",
+      "sha256": "29f76f5a6a30cc76d3a89030c29a93b7f0453810d883f0da19f40e8b3c824161",
+      "imports": [
+        "Shell",
+        "TwistRate"
+      ],
+      "check": "strict"
+    },
+    {
+      "module": "SearchBill",
+      "sha256": "e60ecb5c87fe3b6795a77546230799076cf4735bd37ba004fcf879dc3fe29eb5",
+      "imports": [
+        "SearchCompensate",
+        "TwistGraphRows"
+      ],
+      "check": "strict"
+    },
+    {
+      "module": "SearchProduct",
+      "sha256": "ae2b3703bf0be8c4578ca073b4bd860be3dcb43a8b3ea5ec8a31a64297fe93d4",
+      "imports": [
+        "SearchBill"
+      ],
+      "check": "strict"
+    },
+    {
+      "module": "BondRefinement",
+      "sha256": "f199256c1ae2d8b634498c9c61c5c1c25aca366aa61a52a4a1dd8d65a6fa3285",
+      "imports": [
+        "LimitMain"
+      ],
+      "check": "strict"
+    },
+    {
+      "module": "TwistRefinement",
+      "sha256": "998f351d9f745c3b8989fc67100226edcec10b366c5197b35316df29454ca32b",
+      "imports": [
+        "BondRefinement",
+        "TwistRate"
+      ],
+      "check": "strict"
+    },
+    {
+      "module": "TwistGraph",
+      "sha256": "fa7611b86eca56896d9ab2335105837908a848adfffd7f8e5e753fe3bdf84c8d",
+      "imports": [
+        "TwistGraphRows",
+        "TwistRefinement"
+      ],
+      "check": "strict"
+    },
+    {
+      "module": "SearchRowsData",
+      "sha256": "fad39ee7c52fbc835a4f04d7bd066c1aca0fe276322d93ab69d6e08827870235",
+      "imports": [
+        "SearchProduct",
+        "TwistGraph"
+      ],
+      "check": "strict"
+    },
+    {
+      "module": "SearchColumns",
+      "sha256": "1a165379a28e3d74cf178e413b9e5755d7a8ed2b28073b674043d773c2c16021",
+      "imports": [
+        "SearchRowsData"
+      ],
+      "check": "strict"
+    },
+    {
+      "module": "BondTile",
+      "sha256": "14ed9e780310ffcc71e3c2391a3285dac2b3cbb3bde2387c280df29f83f6f65f",
+      "imports": [
+        "BondPatch",
+        "BondTapeLaw",
+        "SearchColumns"
+      ],
+      "check": "strict"
+    },
+    {
+      "module": "BondTileAt",
+      "sha256": "bcb733780fb73a5ded98baa51271b1286e677c77cf57838974157cce94e8f2d2",
+      "imports": [
+        "BondTile"
+      ],
+      "check": "strict"
+    },
+    {
+      "module": "BondPorts",
+      "sha256": "3ec0bd1a932793f5d3f3dcf298af73b7f96d238a0ce267e7eb01ff754823b4ce",
+      "imports": [
+        "BondTileAt"
+      ],
+      "check": "strict"
+    },
+    {
+      "module": "BondComplete",
+      "sha256": "33834fdf5951fcc82a4aa665685125bdc5bcfb4cb7b66419a9f1fc4d41b6a5f9",
+      "imports": [
+        "BondPorts"
+      ],
+      "check": "strict"
+    },
+    {
+      "module": "BondInject",
+      "sha256": "1560a92ca606bcef630c97adb0a403e8683346271efecf19991f01d0c8d8989a",
+      "imports": [
+        "BondComplete"
+      ],
+      "check": "strict"
+    },
+    {
+      "module": "BondCellFlow",
+      "sha256": "f8a5762b43d2955579a185fe8dc2beaec7049f90e5c71de6239a6598112d1fe2",
+      "imports": [
+        "BondInject"
+      ],
+      "check": "strict"
+    },
+    {
+      "module": "BondDecode",
+      "sha256": "2bf12106c6b7fa294e6304f6d0e6111530da9420921d5edb814a1e31a005ff11",
+      "imports": [
+        "BondInject"
+      ],
+      "check": "strict"
+    },
+    {
+      "module": "BondColumns",
+      "sha256": "034efc9b78b389aef5d83188133119bea4c1b3c8167966dffe15ea343e79605d",
+      "imports": [
+        "BondDecode"
+      ],
+      "check": "strict"
+    },
+    {
+      "module": "BondTravel",
+      "sha256": "5bce5ac55de08edf88b2c23cb652b9fcc4a8d429739ae86eb8b3eadf8cc567c5",
+      "imports": [
+        "BondCellFlow",
+        "BondColumns"
+      ],
+      "check": "strict"
+    },
+    {
+      "module": "BondRefresh",
+      "sha256": "3ae7555102ed4a3919302d37db47499747566797d2fb3f4d7096932606649f5a",
+      "imports": [
+        "BondFamily"
+      ],
+      "check": "strict"
+    },
+    {
+      "module": "BondBundleRun",
+      "sha256": "2e01f35f74ab6ce07ba4e30c84e953840c432b754f2ea8026dfb375f38b13df9",
+      "imports": [
+        "BondRefresh"
+      ],
+      "check": "strict"
+    },
+    {
+      "module": "BondInitial",
+      "sha256": "db203e8220e2c90489a97cc1f0a94a5e5a17569ce03d8c80626ab2e488816de1",
+      "imports": [
+        "BondTravel",
+        "BondBundleRun"
+      ],
+      "check": "strict"
+    },
+    {
+      "module": "BondSingleLayer",
+      "sha256": "d6f056f55682b52bf8b7f829a867fb48744cb1dd18b932ef67f644f3732d6d4f",
+      "imports": [
+        "BondInitial"
+      ],
+      "check": "strict"
+    },
+    {
+      "module": "BondGram",
+      "sha256": "27542cd43036b9bbc97c30d139de35c349817560fb0e7d2cb53b392eb03541af",
+      "imports": [
+        "BondSingleLayer"
+      ],
+      "check": "strict"
+    },
+    {
+      "module": "BondCompleteLayers",
+      "sha256": "14bfc52d54c0b1920c85c86614f7064c4b49503ccac68e28dce54ade208c3bd7",
+      "imports": [
+        "BondGram"
+      ],
+      "check": "strict"
+    },
+    {
+      "module": "BondInstrument",
+      "sha256": "58092cbecabb0ee742ae2930e253aba6b2d6cc30d9366c481daf37728d99731b",
+      "imports": [
+        "SearchColumns"
+      ],
+      "check": "strict"
+    },
+    {
+      "module": "BondRoute",
+      "sha256": "849d6dd00a8d156d4bd769cf004695937cdf904b69eb2e5facba701916ca91e1",
+      "imports": [
+        "BondColumns",
+        "BondInstrument"
+      ],
+      "check": "strict"
+    },
+    {
+      "module": "BondPhysical",
+      "sha256": "1f49be6492c10cf0676b789c8ef004b7bf0d382f2a5798021f12a5df2a18ed14",
+      "imports": [
+        "BondRoute"
+      ],
+      "check": "strict"
+    },
+    {
+      "module": "BondPriced",
+      "sha256": "3a2ad743494ac7ade908fb362664bcddb0a836d6f358cf0caad4512797273aa2",
+      "imports": [
+        "BondSingleLayer"
+      ],
+      "check": "strict"
+    },
+    {
+      "module": "BondColumnPrice",
+      "sha256": "8c5bd4a68d9818c790cb8649162b3fb3afb5663e8abda8b07293f82caf27113c",
+      "imports": [
+        "BondPriced"
+      ],
+      "check": "strict"
+    },
+    {
+      "module": "BondGlobal",
+      "sha256": "6b48006a14200b3a90c0de8e752edec239a1dd26e8240104f71d2c090db03a8f",
+      "imports": [
+        "BondPhysical",
+        "BondColumnPrice"
+      ],
+      "check": "strict"
+    },
+    {
+      "module": "BondWord",
+      "sha256": "f14003b8b14fd0b552f13dc1df0039c28d67bc0898b1e4f4140313721d2d7840",
+      "imports": [
+        "BondTravel",
+        "LocalOutcome"
+      ],
+      "check": "strict"
+    },
+    {
+      "module": "BondWordLimit",
+      "sha256": "c69648fd424aeadc98297a6db85bf66d2b8b4ee9d848462fa051a0e34c88dbd3",
+      "imports": [
+        "BondGlobal",
+        "BondWord"
+      ],
+      "check": "strict"
+    },
+    {
+      "module": "BondPulse",
+      "sha256": "dcb8c66ba228acf36989d021a748fa52c4e26be32039532e35b118d778e16dd8",
+      "imports": [
+        "BondWordLimit"
+      ],
+      "check": "strict"
+    },
+    {
+      "module": "BondGateSymmetry",
+      "sha256": "7f93d842258b17c86a1f736c7947d4891fbbb62672ae9fef0d173a9987faf2c7",
+      "imports": [
+        "BondPulse"
+      ],
+      "check": "strict"
+    },
+    {
+      "module": "BondGateBound",
+      "sha256": "9c823f838dcca6d7fc52bcee023d088debf5d2bf28b56770b352d19eb4b78f27",
+      "imports": [
+        "BondGateSymmetry"
+      ],
+      "check": "strict"
+    },
+    {
+      "module": "BondSlabLimit",
+      "sha256": "3fe829681814e5e840da17390cfeedb9553adec90a58ffa02f4b149226b54406",
+      "imports": [
+        "BondCompleteLayers",
+        "BondGateBound"
+      ],
+      "check": "strict"
+    },
+    {
+      "module": "Bond98Gates",
+      "sha256": "be1ba025fc8c732180f30f169376d334b803e233da82557b6787c680fff4450b",
+      "imports": [
+        "BondSlabLimit"
+      ],
+      "check": "strict"
+    },
+    {
+      "module": "BondSwitchRefinement",
+      "sha256": "5d2d811b6d23912136adb22d6533bf821af1cd0b7ea4a3bda1d8dbf729fab58d",
+      "imports": [
+        "BondRefinement",
+        "BondLimitSelection",
+        "BondEulerWord"
+      ],
+      "check": "strict"
+    },
+    {
+      "module": "BondTernary",
+      "sha256": "6ca02dffe8f48b87b3d4153e2eaf1224123d4f9e4e872bbf7d274f7f95b22569",
+      "imports": [
+        "BondSwitchRefinement"
+      ],
+      "check": "strict"
+    },
+    {
+      "module": "BondSignedEuler",
+      "sha256": "39ce9058bd9a981c936c454ac7008c511b5a2c1117ae400c4cb6c783ebfad7f7",
+      "imports": [
+        "BondTernary",
+        "BondSlabSign"
+      ],
+      "check": "strict"
+    },
+    {
+      "module": "Bond98Grid",
+      "sha256": "9495bec7f6757e48886955b22205a25da3c3459863dfbb8c565e3b9e7ce7b215",
+      "imports": [
+        "BondGlobal",
+        "BondLocalFaces",
+        "BondSignedEuler"
+      ],
+      "check": "strict"
+    },
+    {
+      "module": "Bond98Instrument",
+      "sha256": "ec117935a82d273f0bd35206f03e9e83d07d1f70cf851f53d60d2af2600865f7",
+      "imports": [
+        "BondInstrument"
+      ],
+      "check": "strict"
+    },
+    {
+      "module": "Bond98Refinement",
+      "sha256": "0e25a7335075b12e8398f1039b23a4719bc4a52d167fa9c18c23b78a39a4e248",
+      "imports": [
+        "BondSwitchRefinement",
+        "TwistRefinement"
+      ],
+      "check": "strict"
+    },
+    {
+      "module": "RowPair",
+      "sha256": "08612b5b43e84c6eedf94ca431201bc736e7c60b1bacaebe866b2a3828c446c4",
+      "imports": [
+        "BondSingleLayer",
+        "SearchRowsData"
+      ],
+      "check": "strict"
+    },
+    {
+      "module": "RowHistories",
+      "sha256": "78eee17268b77086ac45f6a6f8f432f338a0ddf5ee6937ea81dec1c16ac922eb",
+      "imports": [
+        "RowPair"
+      ],
+      "check": "strict"
+    },
+    {
+      "module": "RowTape",
+      "sha256": "c2ed8cf232db6696396a811d54f476ab8e31de50c697ac3a7c8e358f9e67eacb",
+      "imports": [
+        "RowHistories"
+      ],
+      "check": "strict"
+    },
+    {
+      "module": "RowCatalog",
+      "sha256": "a022d9dec2b4c79c7b3ae9eaa49eda13001ddcf0f5f9bec768ea7bd293230119",
+      "imports": [
+        "RowTape"
+      ],
+      "check": "strict"
+    },
+    {
+      "module": "RowLayer",
+      "sha256": "50225a306facf1ad58782b2fbb5b6b08e763b931acca1b03042d1b42446d7288",
+      "imports": [
+        "RowTape",
+        "BondPriced"
+      ],
+      "check": "strict"
+    },
+    {
+      "module": "RowExterior",
+      "sha256": "28aab6d3b0eb52d44d380e2fe1c3c56adf941ab7fc8c5d401ee19157df0368d5",
+      "imports": [
+        "RowLayer"
+      ],
+      "check": "strict"
+    },
+    {
+      "module": "RowAction",
+      "sha256": "9398f0b3ca7dd79754d59d2676c7473e487e425696efdff6fc7ec1abb012e25b",
+      "imports": [
+        "RowLayer"
+      ],
+      "check": "strict"
+    },
+    {
+      "module": "RowPrice",
+      "sha256": "0a186bb994cc97f3e93283d230bc86250dea32e69871d89b1aee7a7e8091c1dc",
+      "imports": [
+        "RowExterior",
+        "RowAction"
+      ],
+      "check": "strict"
+    },
+    {
+      "module": "RowExpansion",
+      "sha256": "9f4fa764c43cf09cf88ea615abd59feab44442499dca3cc3f3c5353c1a05c85c",
+      "imports": [
+        "RowCatalog",
+        "RowPrice"
+      ],
+      "check": "strict"
+    },
+    {
+      "module": "RowBoard",
+      "sha256": "764445ed9e6b156006283af75aded9145b665fc820aab536a92505004acdf86e",
+      "imports": [
+        "RowCatalog"
+      ],
+      "check": "strict"
+    },
+    {
+      "module": "RowCrossing",
+      "sha256": "8b86fc30b1df70dafe1190b34eba7b2de75f4eba1b147399437984d8ab1b6d4c",
+      "imports": [
+        "RowBoard"
+      ],
+      "check": "strict"
+    },
+    {
+      "module": "RowParity",
+      "sha256": "4b1218141894e0690bd75efb9d9c3b9c3d4903102064c7908199af98e2eb84fd",
+      "imports": [
+        "RowCatalog",
+        "BondGateSymmetry",
+        "BondCellFlow"
+      ],
+      "check": "strict"
+    },
+    {
+      "module": "RowData",
+      "sha256": "2aa6ac1ec216c7fde1a7a02e1eb6f51a510883028a31f530b0a5cbaf062808ac",
+      "imports": [
+        "RowExpansion",
+        "RowCrossing",
+        "RowParity"
+      ],
+      "check": "strict"
+    },
+    {
+      "module": "RowLimit",
+      "sha256": "72efdfa4c59ad1515bcc9e61d886eb3840979613c11ee5c02f50e272de803e37",
+      "imports": [
+        "RowData",
+        "BondSlabLimit"
+      ],
+      "check": "strict"
+    },
+    {
+      "module": "RowDistance",
+      "sha256": "5335ce566c69d38da45f53420f6d8b7ce8ce985146a33f599bad90082e8bba71",
+      "imports": [
+        "RowCrossing"
+      ],
+      "check": "strict"
+    },
+    {
+      "module": "RowGraphLimit",
+      "sha256": "55f23bef83d7c3a15a10712951d476ac82ded0575fb0730fa3a5abb0d0a2e649",
+      "imports": [
+        "RowLimit",
+        "RowDistance"
+      ],
+      "check": "strict"
+    },
+    {
+      "module": "RowAudit",
+      "sha256": "76776946b27fd283084e412d5d6c6c69481ca29a90423f5930bd8c77cd1615c7",
+      "imports": [
+        "RowGraphLimit"
+      ],
+      "check": "strict"
+    },
+    {
+      "module": "BondMultiTiles",
+      "sha256": "53d400fdeb3b2de8b837449599c5a988e7b80b118b789c3b6552ca57d70116fd",
+      "imports": [
+        "BondSingleLayer"
+      ],
+      "check": "strict"
+    },
+    {
+      "module": "BondMultiBand",
+      "sha256": "ad9867c3dd427546b393ffc82a1d226896d72624808a9479f56aa74516a79620",
+      "imports": [
+        "BondMultiTiles"
+      ],
+      "check": "strict"
+    },
+    {
+      "module": "BondMultiParts",
+      "sha256": "4719dfdfc46d65a3f3f64a791fd80de4ab61c60dc2af6a81753be81ac1a5efdb",
+      "imports": [
+        "BondMultiBand"
+      ],
+      "check": "strict"
+    },
+    {
+      "module": "BondMultiSparse",
+      "sha256": "88b3f0769a87dab720e52f052440ecf9390a97ed4eb81d0eaa59d68342f40323",
+      "imports": [
+        "BondMultiParts"
+      ],
+      "check": "strict"
+    },
+    {
+      "module": "BondMultiCharge",
+      "sha256": "ef2ec6fdd009566d124bb5e4356e03a70690374b3728879bcbd261249f20271e",
+      "imports": [
+        "BondMultiSparse"
+      ],
+      "check": "strict"
+    },
+    {
+      "module": "BondMultiAct",
+      "sha256": "a1ec65fbf762044a96e2e82a3bc014ea02c144472d933304a68cc7f9e87c85fd",
+      "imports": [
+        "BondGateSymmetry",
+        "BondMultiCharge",
+        "TwistSite"
+      ],
+      "check": "strict"
+    },
+    {
+      "module": "BondMultiFlow",
+      "sha256": "1f7a7e3e5b862115d57d66e6bc400ef14274d80b8f130737c56453b5a025bafa",
+      "imports": [
+        "BondMultiAct"
+      ],
+      "check": "strict"
+    },
+    {
+      "module": "BondMultiTorus",
+      "sha256": "71ab1f9d1ee418e4016c3870bab60870f9adfb6f23ba43911a1bb96b01915f7f",
+      "imports": [
+        "BondMultiFlow"
+      ],
+      "check": "strict"
+    },
+    {
+      "module": "BondMultiNet",
+      "sha256": "02c3553aa682cfb1a876b7b0ebf967e2577451ea19b73eefaebd2ac2eadcf4a6",
+      "imports": [
+        "BondMultiTorus",
+        "BondGram"
+      ],
+      "check": "strict"
+    },
+    {
+      "module": "BondMultiSite",
+      "sha256": "356c3e8e041694a0bc291ab0c4c0e4cffa968acd26143fa72e1c92fd77ac8b17",
+      "imports": [
+        "BondMultiNet"
+      ],
+      "check": "strict"
+    },
+    {
+      "module": "BondMultiODE",
+      "sha256": "808e5f272d56688dabe3474dc2510ec7abdacfe82548b0e9212401e23668ea0c",
+      "imports": [
+        "BondMultiSite",
+        "Mathlib.Analysis.Calculus.Deriv.MeanValue"
+      ],
+      "check": "strict"
+    },
+    {
+      "module": "BondMultiPath",
+      "sha256": "0dcab8bb7b5544d76cc1c174da09de5353e140cf51688ed4684e8892a3d57d99",
+      "imports": [
+        "BondMultiODE"
+      ],
+      "check": "strict"
+    },
+    {
+      "module": "BondMultiRotate",
+      "sha256": "e3c241065f38cf48d27a6df46d8e9a7919286a59754ce20400fc9b6df2b3bacf",
+      "imports": [
+        "BondMultiPath",
+        "BondMixedStep"
+      ],
+      "check": "strict"
+    },
+    {
+      "module": "BondMultiExpect",
+      "sha256": "83b5966c5cebbbd871bf337895794e1000bcc21fdee70a6fe0c2eb43d4ce2feb",
+      "imports": [
+        "BondMultiODE"
+      ],
+      "check": "strict"
+    },
+    {
+      "module": "BondMultiKinetic",
+      "sha256": "f7cba8a9f47d51cbe6f68f61d430d01703e14791e191c23a8287627f57ce4921",
+      "imports": [
+        "BondMultiPath",
+        "BondMultiExpect",
+        "BondMixedStep"
+      ],
+      "check": "strict"
+    },
+    {
+      "module": "BondMultiGate",
+      "sha256": "1d074371a2186e6c02c8069cb8ab26fd29c4bb9192183c7068f6c618904fadd3",
+      "imports": [
+        "BondMultiRotate",
+        "BondMultiKinetic"
+      ],
+      "check": "strict"
+    },
+    {
+      "module": "BondMultiHermitian",
+      "sha256": "4ba831a21743f8df8974775b3c0b1dda38d80134c77f0ff7f7bc04dbe3a84740",
+      "imports": [
+        "BondMultiGate",
+        "BondMixedGate"
+      ],
+      "check": "strict"
+    },
+    {
+      "module": "BondMultiCircuit",
+      "sha256": "d50c7ef5234d5676d56a69d8a41188e0ed8d5542ae0d137aa2f91337cb3976e7",
+      "imports": [
+        "BondMultiHermitian"
+      ],
+      "check": "strict"
+    },
+    {
+      "module": "BondMultiMeter",
+      "sha256": "f6819aa08f11ac19fb9fcf94a19e2c3fac11c277804a9798bd486314a4f30d22",
+      "imports": [
+        "BondMultiCircuit"
+      ],
+      "check": "strict"
+    },
+    {
+      "module": "BondMultiJump",
+      "sha256": "bc67663c640c7d8063ddd231116907225d58ba695c30dbe34e6a9f3680f3d5ca",
+      "imports": [
+        "BondMultiCircuit"
+      ],
+      "check": "strict"
+    },
+    {
+      "module": "BondMultiProgram",
+      "sha256": "df6934da0bdfdbef18a1fae5510993f03da23faef80551f999c676cfb6d910c0",
+      "imports": [
+        "BondMultiMeter",
+        "BondMultiJump"
+      ],
+      "check": "strict"
+    },
+    {
+      "module": "BondMultiFace",
+      "sha256": "944263817e707455e78f9482483843f90c551f00445bdb8ad399ffff61e54ead",
+      "imports": [
+        "BondMultiCircuit"
+      ],
+      "check": "strict"
+    },
+    {
+      "module": "BondMultiTest",
+      "sha256": "5a21b438a6676529d7d0454bb5559a097a798f555ee018df8aa5ebe2d78900cb",
+      "imports": [
+        "BondMultiProgram",
+        "BondMultiFace"
+      ],
+      "check": "strict"
+    },
+    {
+      "module": "BondMultiHit",
+      "sha256": "b502ee7c9a3eef7bbd36cbf8545161a3e8c12ad31360c905142aea6a37e351c2",
+      "imports": [
+        "BondMultiTest"
+      ],
+      "check": "strict"
+    },
+    {
+      "module": "RefineOverlap",
+      "sha256": "fff2e441308425748e89798aa5675fd2dc7b8a3e47f6af72a44a60d8762e41e0",
+      "imports": [
+        "BondRefinement"
+      ],
+      "check": "strict"
+    },
+    {
+      "module": "RefineCompose",
+      "sha256": "d119969c0d0726412ed52628ba77dc15af742a4abaa5b36b5123e88d1249ed37",
+      "imports": [
+        "RefineOverlap",
+        "BondGram"
+      ],
+      "check": "strict"
+    },
+    {
+      "module": "RefineError",
+      "sha256": "d0b65c1ebb111919c363554003e4449c79bcfdecb523ed3c98fe4a7cbb1310d0",
+      "imports": [
+        "RefineCompose"
+      ],
+      "check": "strict"
+    },
+    {
+      "module": "RefineCertificate",
+      "sha256": "381b252d6d53c7e598c7408bde17331d88051fe5c7becdc67a078b78f6733c3e",
+      "imports": [
+        "RefineError"
+      ],
+      "check": "strict"
+    },
+    {
+      "module": "RefineCells",
+      "sha256": "3240c90d1fbca95d782afa15ae05f90ad7c8700da078eba3246abf1041a60b89",
+      "imports": [
+        "RefineCertificate"
+      ],
+      "check": "strict"
+    },
+    {
+      "module": "RefineSmall",
+      "sha256": "d3f612691b5d30c0abe33d7e9ad56ebfbb6ce69aa0bc4d428e63120cc4eacd7b",
+      "imports": [
+        "RefineCells"
+      ],
+      "check": "strict"
+    },
+    {
+      "module": "RefineIndependent",
+      "sha256": "9e68364fd503752ca2aaafe899f5d5c662567d8dff6807658d57ea8056783d55",
+      "imports": [
+        "RefineSmall"
+      ],
+      "check": "strict"
+    },
+    {
+      "module": "RefineInsertion",
+      "sha256": "f961ea5681c642f10fe3eaac41db9cbd949316396bb3164941e0491296a588cc",
+      "imports": [
+        "RefineIndependent"
+      ],
+      "check": "strict"
+    },
+    {
+      "module": "RefineCancellation",
+      "sha256": "0cd89ba820d44e0a6a67f5921168bb03d52c2b0bd594d4c30d40afedbb9435bd",
+      "imports": [
+        "RefineInsertion"
+      ],
+      "check": "strict"
+    },
+    {
+      "module": "RefineLaw",
+      "sha256": "6d108525074a87fe06d6ffb3cbd3da4a6e99945b0092d01d3dfb945aadbd6d76",
+      "imports": [
+        "RefineCancellation"
+      ],
+      "check": "strict"
+    },
+    {
+      "module": "RefineReorder",
+      "sha256": "241a10d6a415effc1e61fbf26881c89e1c3f484d79452286653536adb672ae90",
+      "imports": [
+        "RefineLaw"
+      ],
+      "check": "strict"
+    },
+    {
+      "module": "RefinePermutation",
+      "sha256": "3304af3503ade06257071fb5f717c8d21930e29d156ec22b4d8a6b41f5a058eb",
+      "imports": [
+        "RefineReorder"
+      ],
+      "check": "strict"
+    },
+    {
+      "module": "RefineCoordinates",
+      "sha256": "815b8a82a63e8382f5339a9db695a87fa86b55628ff5644841db864c50158f82",
+      "imports": [
+        "RefinePermutation",
+        "Mathlib.MeasureTheory.Constructions.Pi"
+      ],
+      "check": "strict"
+    },
+    {
+      "module": "RefineClock",
+      "sha256": "d78ff709c584dd01a13bb6bacf97388c1682d5e2758a2a20f71f8058ced2bae6",
+      "imports": [
+        "RefineCoordinates",
+        "Mathlib.Probability.Kernel.Composition.IntegralCompProd"
+      ],
+      "check": "strict"
+    },
+    {
+      "module": "BondMultiAverage",
+      "sha256": "bab3a07c89c1a9124645cb95a7bd498a3da1ff2179f4e11ef9723d9fcf035e4d",
+      "imports": [
+        "BondMultiHit",
+        "RefineClock"
+      ],
+      "check": "strict"
+    },
+    {
+      "module": "BondMultiClock",
+      "sha256": "60fa38a8036c33aa94d0aff414dda62541ba20bcff22484ff04c029420213ba2",
+      "imports": [
+        "BondMultiAverage"
+      ],
+      "check": "strict"
+    },
+    {
+      "module": "BondMultiPoisson",
+      "sha256": "a5972b116803232f347dc8e0d21a5835a52a35b049a675e3f04fc89299583b2f",
+      "imports": [
+        "BondMultiClock",
+        "Mathlib.MeasureTheory.Constructions.Pi"
+      ],
+      "check": "strict"
+    },
+    {
+      "module": "BondMultiCounts",
+      "sha256": "d4c7aa6a8ec092e071c20d37f517c2acf495c5d8ffc504f33862bacfddbb56c3",
+      "imports": [
+        "BondMultiPoisson",
+        "Mathlib.Probability.ProductMeasure"
+      ],
+      "check": "strict"
+    },
+    {
+      "module": "BondMultiTimes",
+      "sha256": "bd607137bf29be9ec5933086b526a407b5b19a19cbcb9202acc4e77fb067a37e",
+      "imports": [
+        "BondMultiCounts",
+        "Mathlib.Data.List.Sort"
+      ],
+      "check": "strict"
+    },
+    {
+      "module": "BondMultiChoice",
+      "sha256": "c3b36d2ac69d2fa5875e85e74a269f22d7f927f99e6bdc13a49d5672d4109cfe",
+      "imports": [
+        "BondMultiTimes"
+      ],
+      "check": "strict"
+    },
+    {
+      "module": "RefineRotate",
+      "sha256": "13ec7eba8263d1054b96064f483028c2d6ee1b4eaa3ecea415818ec1182ecd2a",
+      "imports": [
+        "RefineCoordinates",
+        "BondMoment"
+      ],
+      "check": "strict"
+    },
+    {
+      "module": "RefineGaussianMean",
+      "sha256": "ae9a4503405c10570698e4391d0edfcf9020522fefcfb446a62aad33e1b3e996",
+      "imports": [
+        "BondMoment",
+        "Mathlib.Analysis.SpecialFunctions.Gaussian.FourierTransform"
+      ],
+      "check": "strict"
+    },
+    {
+      "module": "RefineGaussianGate",
+      "sha256": "ddd3f9f716837535cfd182d0376067a02aa04c0b798b6e61c284e7e1601b2518",
+      "imports": [
+        "RefineRotate",
+        "RefineGaussianMean"
+      ],
+      "check": "strict"
+    },
+    {
+      "module": "RefineTriangle",
+      "sha256": "5eb2e3bcd9e94fe9a5d37d53265ce79bb943b9dabbf432353df57618d59a3cf1",
+      "imports": [
+        "RefineCoordinates"
+      ],
+      "check": "strict"
+    },
+    {
+      "module": "RefineVariation",
+      "sha256": "9e3929d9c4b459113dbbf68fcc268073bc955497ee6487fb2d3a984079645131",
+      "imports": [
+        "RefineTriangle"
+      ],
+      "check": "strict"
+    },
+    {
+      "module": "RefineMixed",
+      "sha256": "4208562efadabb3bdd4138087b716f81a17471e6314a7d45bb1550e4e78a5acd",
+      "imports": [
+        "RefineGaussianGate",
+        "RefineVariation"
+      ],
+      "check": "strict"
+    },
+    {
+      "module": "RefinePulse",
+      "sha256": "edf326174affd628470e1ab0f5587a4091e18a905105653c2e105b1835e30012",
+      "imports": [
+        "RefineMixed"
+      ],
+      "check": "strict"
+    },
+    {
+      "module": "RefineControl",
+      "sha256": "d63b352b3ed76d9c0e36480aa6e461ad20b5202f1a638522c1c47e1d52d344ef",
+      "imports": [
+        "RefinePulse"
+      ],
+      "check": "strict"
+    },
+    {
+      "module": "RefineAtom",
+      "sha256": "3edca31d7da79f79dabe97c996d4da98c3083acad15b2958539e89f5d049c6bf",
+      "imports": [
+        "RefineControl"
+      ],
+      "check": "strict"
+    },
+    {
+      "module": "RefineMerge",
+      "sha256": "8c746cabb8bb6b4cb69b4b30db76720b4b503e75b3cd907d6f7e9d422a7093de",
+      "imports": [
+        "RefineAtom"
+      ],
+      "check": "strict"
+    },
+    {
+      "module": "RefineWiener",
+      "sha256": "16c0ab7e0e73ad7f32e1579138c3a733acc5d945182005a40968ba1064bc7ed2",
+      "imports": [
+        "RefineMerge"
+      ],
+      "check": "strict"
+    },
+    {
+      "module": "RefineOrder",
+      "sha256": "466a1ef46b63db8e9fa3d00ef245abc2a2c776d886700e8e9ecf7d2fda42d495",
+      "imports": [
+        "RefineWiener"
+      ],
+      "check": "strict"
+    },
+    {
+      "module": "RefineChannel",
+      "sha256": "d2ed039bbc0fd9030d0262c35516e6e8e20cd9927fa8ea2c9956fcbdd5434826",
+      "imports": [
+        "RefineOrder"
+      ],
+      "check": "strict"
+    },
+    {
+      "module": "RefineNested",
+      "sha256": "74d15a8cffa07ccf2ad6e2ef4acde4b6fd3b4eb20ea1c03e10990befe7879b13",
+      "imports": [
+        "RefineChannel"
+      ],
+      "check": "strict"
+    },
+    {
+      "module": "RefineProduct",
+      "sha256": "3bed541de4c9e0cd4fc064731e4d4cca4fe47187cf9e90ebb6218d2a8a6c3cd2",
+      "imports": [
+        "RefineAtom"
+      ],
+      "check": "strict"
+    },
+    {
+      "module": "RefineSchedule",
+      "sha256": "d3c88278c7cb8cf5c8bc7cebffe2f2e4d24bdf8db8708dc19cf51ea67612f740",
+      "imports": [
+        "RefineProduct",
+        "BondMultiJump"
+      ],
+      "check": "strict"
+    },
+    {
+      "module": "RefineSplit",
+      "sha256": "1e4ef91add0d2b803bc67689279502d20a04cd99dc53527a85947257ce507259",
+      "imports": [
+        "RefineWiener"
+      ],
+      "check": "strict"
+    },
+    {
+      "module": "RefineGrid",
+      "sha256": "949fcc133cdaf9b2c0dcb5d9159d4ea7c576e87d7886c608396dbd15a049305a",
+      "imports": [
+        "RefineNested",
+        "RefineSchedule",
+        "RefineSplit"
+      ],
+      "check": "strict"
+    },
+    {
+      "module": "RefineDyadic",
+      "sha256": "ec740fbea9a81a6012e2df9681e8420e713fc73dffdfdbaf9f8c5c5964c9ba6e",
+      "imports": [
+        "RefineGrid"
+      ],
+      "check": "strict"
+    },
+    {
+      "module": "BondMultiReady",
+      "sha256": "898fbc9d4c230bb1537c40954e5293e4cfd37c5b6edc742c7a3e9b35fc6a2c21",
+      "imports": [
+        "BondMultiProgram",
+        "RefineDyadic"
+      ],
+      "check": "strict"
+    },
+    {
+      "module": "BondMultiCube",
+      "sha256": "b14502b8126cb279473fda8ad3846eff812d87f25b4855b4b2394c2b2e1354cd",
+      "imports": [
+        "BondMultiReady"
+      ],
+      "check": "strict"
+    },
+    {
+      "module": "BondMultiDrive",
+      "sha256": "3cdc8844a79127629b5d32ca05cfc8602c706a602fef982285f68855386d394c",
+      "imports": [
+        "BondMultiCube"
+      ],
+      "check": "strict"
+    },
+    {
+      "module": "BondMultiPaid",
+      "sha256": "64c54673e10ada8ba47407a5239960bf61402430f289f32d6a5cfe68e27abf29",
+      "imports": [
+        "BondMultiDrive"
+      ],
+      "check": "strict"
+    },
+    {
+      "module": "BondMultiBrownian",
+      "sha256": "7bc087802bd76c8a42996121714be6bd87b49c7830e8492779b7dfedff6fffea",
+      "imports": [
+        "RefineWiener"
+      ],
+      "check": "strict"
+    },
+    {
+      "module": "BondMultiTrack",
+      "sha256": "d5c9b26fc94ae11ac6278636ace318d98c07a4692e96d81744ba506676d97b90",
+      "imports": [
+        "BondMultiPaid",
+        "BondMultiBrownian"
+      ],
+      "check": "strict"
+    },
+    {
+      "module": "BondMultiTrajectory",
+      "sha256": "c5d7d9fe83ecb03e5db5326ed5a35e044f8fbfd7f3c9402d9dec8a3b573f435e",
+      "imports": [
+        "BondMultiTrack"
+      ],
+      "check": "strict"
+    },
+    {
+      "module": "BondMultiLights",
+      "sha256": "39f61e7092b115195b22f0a1b921e2fadb6133787777e29905f898d5b536fe22",
+      "imports": [
+        "BondMultiBrownian"
+      ],
+      "check": "strict"
+    },
+    {
+      "module": "BondMultiKernel",
+      "sha256": "c3f455420c804261f5d284098249c88d8bd48a2d91383662ea86b979d03d5019",
+      "imports": [
+        "BondMultiLights",
+        "Mathlib.Probability.Kernel.Composition.MeasureComp"
+      ],
+      "check": "strict"
+    },
+    {
+      "module": "BondMultiObserved",
+      "sha256": "9a0e70762e953d50bc3384469539c638caefbecc241025e426568ce410cd2d62",
+      "imports": [
+        "BondMultiTrajectory",
+        "BondMultiKernel",
+        "BondMultiTimes"
+      ],
+      "check": "strict"
+    },
+    {
+      "module": "BondMultiAgreement",
+      "sha256": "0a0ef8cbc0ab52076fbffe0c5525bb7c3af07c0131c512ab52e93f67a17474cc",
+      "imports": [
+        "BondMultiTrajectory"
+      ],
+      "check": "strict"
+    },
+    {
+      "module": "RefinePartition",
+      "sha256": "6d2cb519c5483de7608b611d3a1f8e70476f0bcf6a672c96fd0246ea31224e3f",
+      "imports": [
+        "RefineDyadic"
+      ],
+      "check": "strict"
+    },
+    {
+      "module": "RefineExtend",
+      "sha256": "5dd36032e43cd2757950b661884017fbf43d6eb3a5653410cd9cb2e41c8bf14f",
+      "imports": [
+        "RefinePartition"
+      ],
+      "check": "strict"
+    },
+    {
+      "module": "RefinePrefix",
+      "sha256": "8f038b77d08170ff118a01c902e8f54e4d6ae303759a3fbf06a86b9d79d39072",
+      "imports": [
+        "RefineExtend"
+      ],
+      "check": "strict"
+    },
+    {
+      "module": "RefineEvolution",
+      "sha256": "ff7d3e777d4cac23007ed420b04c26ab79007e049af9d75485520197271c17aa",
+      "imports": [
+        "RefineSchedule",
+        "RefineClock",
+        "BondPhysical"
+      ],
+      "check": "strict"
+    },
+    {
+      "module": "RefineRings",
+      "sha256": "0314fd5c4f08823765794b4e9920d936783a34e26901395285fdfa5fb4d661b0",
+      "imports": [
+        "RefinePrefix",
+        "RefineEvolution"
+      ],
+      "check": "strict"
+    },
+    {
+      "module": "RefineLayers",
+      "sha256": "0c2b5a4dd375e277dae31aae88f243f7299fd746a61b69510159067318e749a3",
+      "imports": [
+        "RefineEvolution",
+        "BondCompleteLayers"
+      ],
+      "check": "strict"
+    },
+    {
+      "module": "RefineStationary",
+      "sha256": "5e2e40fdfa96d8a9b77e4a145c8d7e88c39978951899a46a2c396ea154e89078",
+      "imports": [
+        "RefineRings",
+        "RefineLayers"
+      ],
+      "check": "strict"
+    },
+    {
+      "module": "BondMultiActual",
+      "sha256": "b8c7b91b2f3cf7c1c9bae959b1fc59211338b70ee1f4294d6825814882cb1cb0",
+      "imports": [
+        "BondMultiObserved",
+        "BondMultiAgreement",
+        "RefineStationary"
+      ],
+      "check": "strict"
+    },
+    {
+      "module": "BondMultiMeas",
+      "sha256": "672bbcc9b9cc8f0bfdf4c8558f8663b77868355e155f2e1d73a591be8e244017",
+      "imports": [
+        "BondMultiChoice",
+        "BondMultiActual"
+      ],
+      "check": "strict"
+    },
+    {
+      "module": "BondMultiProduct",
+      "sha256": "11be95ccc066e2606da9a98636652b1b754b5528255d7b92eaab26d7149d876c",
+      "imports": [
+        "BondMultiClock",
+        "Mathlib.MeasureTheory.Constructions.Pi",
+        "Mathlib.Probability.Kernel.Composition.MeasureComp"
+      ],
+      "check": "strict"
+    },
+    {
+      "module": "BondMultiSplice",
+      "sha256": "defc158926b0c29459102c80ae798d38b5a45a721a73de5254d7126a6a2f4ba3",
+      "imports": [
+        "BondMultiProduct"
+      ],
+      "check": "strict"
+    },
+    {
+      "module": "BondMultiRow",
+      "sha256": "54a4c9318aa97c9da955c92619d42bc5d2f27e7005adea89e68a04bfbaa511d7",
+      "imports": [
+        "BondMultiFace",
+        "RowLayer"
+      ],
+      "check": "strict"
+    },
+    {
+      "module": "BondMultiClockRows",
+      "sha256": "27caee71883a82b7e1d9214b788ade70cf305db357b7faf760e19a9b70a4bd4a",
+      "imports": [
+        "BondMultiClock",
+        "BondMultiRow"
+      ],
+      "check": "strict"
+    },
+    {
+      "module": "BondMultiClockGrid",
+      "sha256": "da3f13bfb89347158019304d702f4f92b7103961de1939444738c3fd6aaf57ce",
+      "imports": [
+        "RowLimit",
+        "BondMultiClockRows"
+      ],
+      "check": "strict"
+    },
+    {
+      "module": "BondMultiGrid",
+      "sha256": "76dca93062d2cd7d99dab24549786235a5f28ffd6fa86c93ac88ba3ee9504c89",
+      "imports": [
+        "RowLimit",
+        "BondMultiRow"
+      ],
+      "check": "strict"
+    },
+    {
+      "module": "BondMultiLimit",
+      "sha256": "edaca209eb4cb3e209c82b9eaa2253eae77defdedb4c595ba34765610009b37c",
+      "imports": [
+        "RowGraphLimit",
+        "BondMultiGrid"
+      ],
+      "check": "strict"
+    },
+    {
+      "module": "BondMultiClockLimit",
+      "sha256": "3fd5a127f6099f01aed1ef9a2a86a8f4ed59ff9a9edbc9735e078bd933088fd6",
+      "imports": [
+        "RowGraphLimit",
+        "BondMultiClockGrid",
+        "BondMultiLimit"
+      ],
+      "check": "strict"
+    },
+    {
+      "module": "BondMultiProductLimit",
+      "sha256": "5c3990dc96a9ca91a14350a2bd6bdada1b5cd1cd8430a053eb9c454522c88a34",
+      "imports": [
+        "BondMultiSplice",
+        "BondMultiClockLimit",
+        "RefineEvolution"
+      ],
+      "check": "strict"
+    },
+    {
+      "module": "RefineProductLayers",
+      "sha256": "9d849422f4ae22ea0d0f1a9970032561673c8fc2125ba55db881d3fc4711ba0f",
+      "imports": [
+        "RefineLayers",
+        "BondMultiSplice"
+      ],
+      "check": "strict"
+    },
+    {
+      "module": "BondMultiLayerLimit",
+      "sha256": "212a98f47b3e9b018dc14977c83d0bd312e2a6b05df38fda71288798ced9f756",
+      "imports": [
+        "BondMultiProductLimit",
+        "RefineProductLayers"
+      ],
+      "check": "strict"
+    },
+    {
+      "module": "BondMultiRawLimit",
+      "sha256": "45b4c9a55a2ba94715ce53f70c17b4cd1360150243e10fd6a1f9ed26901ec617",
+      "imports": [
+        "BondMultiMeas",
+        "BondMultiLayerLimit"
+      ],
+      "check": "strict"
+    },
+    {
+      "module": "RefineEnergy",
+      "sha256": "5cd31afc7e65ea162252aa268255e45b7ecb0c0494bae2182a09a66ed753fef8",
+      "imports": [
+        "RefineStationary"
+      ],
+      "check": "strict"
+    },
+    {
+      "module": "RefineBalance",
+      "sha256": "2fcfc4f046de0079b5addfe94c28a5129c8d32d5ae05ecbcbd5dca854954b1df",
+      "imports": [
+        "RefineEnergy"
+      ],
+      "check": "strict"
+    },
+    {
+      "module": "RefineEnergyClock",
+      "sha256": "cad220f297bfcc97463de25089f382b11b8130cd84f657c79c3b4d558d6fcc70",
+      "imports": [
+        "RefineBalance"
+      ],
+      "check": "strict"
+    },
+    {
+      "module": "RefineEnvelope",
+      "sha256": "c00eaba036284ed3fb7877d5afe9e26696328e9b57462a9bc8b6b205a3558125",
+      "imports": [
+        "RefineLayers"
+      ],
+      "check": "strict"
+    },
+    {
+      "module": "RefineDisintegrate",
+      "sha256": "872dfa983cca82533a805d33e2e01dcccd89da819397ac2f435392610bc5af86",
+      "imports": [
+        "RefineEnvelope",
+        "RefineClock"
+      ],
+      "check": "strict"
+    },
+    {
+      "module": "RefineAveraged",
+      "sha256": "856877386353137a316fbe4b22588d250664f54f1e4baa29d323bc7d652aa8cc",
+      "imports": [
+        "RefineEnergyClock",
+        "RefineDisintegrate"
+      ],
+      "check": "strict"
+    },
+    {
+      "module": "BondMultiVary",
+      "sha256": "b240400e3c8351412b9d90ae1f0090778b24c65511963c7ad08f3f0746c7ffdc",
+      "imports": [
+        "BondMultiMeas",
+        "BondMultiLayerLimit",
+        "RefineAveraged"
+      ],
+      "check": "strict"
+    },
+    {
+      "module": "BondMultiSpectral",
+      "sha256": "6f497dca1da49283858046ecb7cf15ff8ecbab994429beefa7513d6031e79678",
+      "imports": [
+        "BondMultiVary"
+      ],
+      "check": "strict"
+    },
+    {
+      "module": "BondMultiDetector",
+      "sha256": "bd4e59c3ab962892a764509b6f616def660f4ec9917fd57e33ffb0d85ff128de",
+      "imports": [
+        "BondMultiSpectral"
+      ],
+      "check": "strict"
+    },
+    {
+      "module": "BondMultiClockCells",
+      "sha256": "44556ad55fb1f352f4954c255474c24d6707ddd433b69ba0a19ecf147e491177",
+      "imports": [
+        "BondMultiClockLimit",
+        "RefineClock"
+      ],
+      "check": "strict"
+    },
+    {
+      "module": "BondMultiCells",
+      "sha256": "d2117d4f55cf0412cdb0986ebda5817508bc7b83d341eddb322518ffe5af5157",
+      "imports": [
+        "BondMultiLimit",
+        "RefineCells"
+      ],
+      "check": "strict"
+    },
+    {
+      "module": "RefineLimit",
+      "sha256": "756478cf43a5e6cd7c93993c98d818a59246322ef900a3d78088292da05fe62a",
+      "imports": [
+        "RefineEvolution",
+        "BondMultiClockLimit"
+      ],
+      "check": "strict"
+    },
+    {
+      "module": "Bond98Multi",
+      "sha256": "db1e82cad250893c80475dd221a5fd77552f629b821b2799db96472ea58f99fb",
+      "imports": [
+        "BondMultiRawLimit",
+        "BondMultiDetector",
+        "BondMultiClockCells",
+        "BondMultiCells",
+        "RefineLimit"
+      ],
+      "check": "strict"
+    },
+    {
+      "module": "RefineIntegralBase",
+      "sha256": "8660387fb5f9fe52820318c9c34432aaad523f3e2f7b81afa3599cb76985e04d",
+      "imports": [
+        "RefineAveraged",
+        "Mathlib.MeasureTheory.Integral.DominatedConvergence",
+        "Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic"
+      ],
+      "check": "strict"
+    },
+    {
+      "module": "RefineIntegralMeas",
+      "sha256": "4145e62fe6d7067048bcc52f37b96773237ba092a98ba6b365d792311eb382e5",
+      "imports": [
+        "RefineIntegralBase"
+      ],
+      "check": "strict"
+    },
+    {
+      "module": "RefineIntegral",
+      "sha256": "5428688e35ee7908512cd8a3ed782b1ec6f8c1cbd608a385b480ead816c2be7f",
+      "imports": [
+        "RefineIntegralMeas"
+      ],
+      "check": "strict"
+    },
+    {
+      "module": "RefineScalar",
+      "sha256": "149e0578d7570fd3560af72afbe6f3a63cfc627eb50c05f58a980f6ee781cd33",
+      "imports": [
+        "RefineIntegral"
+      ],
+      "check": "strict"
+    },
+    {
+      "module": "RefineVariable",
+      "sha256": "91967f6920e3be267f05569c784d0ac633e31e35184ee7eb789ebecde07d6e9b",
+      "imports": [
+        "RefineScalar"
+      ],
+      "check": "strict"
+    },
+    {
+      "module": "RefineOperator",
+      "sha256": "09f8b0560446c8b37998603a27dcb7100ba26fe1195c2757630632e6f93b719f",
+      "imports": [
+        "RefineVariable"
+      ],
+      "check": "strict"
+    },
+    {
+      "module": "RefineJoint",
+      "sha256": "d745bcffcd3acba6f5c770c8f64cfb1260170d3fff768935b34e405ffbda5db2",
+      "imports": [
+        "RefineOperator"
+      ],
+      "check": "strict"
+    },
+    {
+      "module": "RefineAlmost",
+      "sha256": "a19351c61930c120883596e545f30390838539192c19f7e5063ad515c1953fb6",
+      "imports": [
+        "RefineAveraged"
+      ],
+      "check": "strict"
+    },
+    {
+      "module": "RefineEuler",
+      "sha256": "c177d171c832f9b885666bde773a26e867fe2fc1946b429717a3944ad8822afb",
+      "imports": [
+        "RefineAlmost"
+      ],
+      "check": "strict"
+    },
+    {
+      "module": "RefineMoment",
+      "sha256": "e316dd40448edc882fde1813a7f3cd676c45ab0bed792c5ae28f9b0a96e9e4d5",
+      "imports": [
+        "RefineEuler",
+        "Mathlib.Analysis.Calculus.ParametricIntegral"
+      ],
+      "check": "strict"
+    },
+    {
+      "module": "RefineMomentStep",
+      "sha256": "f4231c6517547a3ae5b088d5ff101d4e7320dd29865e69f0be63460212d21175",
+      "imports": [
+        "RefineMoment"
+      ],
+      "check": "strict"
+    },
+    {
+      "module": "RefineAffine",
+      "sha256": "0a25aec3d071e39987de9f7fa394f5512f8f1f8ca1c7b3149d63c3308562be49",
+      "imports": [
+        "RefineMomentStep"
+      ],
+      "check": "strict"
+    },
+    {
+      "module": "RefineResidual",
+      "sha256": "c97beb51979a96cf823773c3ae1ae9fabe4437caeb146cc6a98399f90e636864",
+      "imports": [
+        "RefineAffine"
+      ],
+      "check": "strict"
+    },
+    {
+      "module": "RefineRotateEuler",
+      "sha256": "713301c6fa0698e58039a9014333c149421b1277c5045e84cf10f97ae5e13ebc",
+      "imports": [
+        "RefineResidual"
+      ],
+      "check": "strict"
+    },
+    {
+      "module": "RefineAlmostBase",
+      "sha256": "390e56fc707dba2af7c4150919b3f79c4dd426b469a9b602f20dd70bcbc1d1c7",
+      "imports": [
+        "RefineAlmost"
+      ],
+      "check": "strict"
+    },
+    {
+      "module": "RefineAlmostProd",
+      "sha256": "bfd4d44018e04b3db73a67ce0111de76c3fdaec8d37b1cfcd7d7a82d809ac287",
+      "imports": [
+        "RefineAlmostBase"
+      ],
+      "check": "strict"
+    },
+    {
+      "module": "RefineAlmostWord",
+      "sha256": "63198b78361558ae960b2feca41747199758e230829c5ffede582635ee0f193c",
+      "imports": [
+        "RefineAlmostProd"
+      ],
+      "check": "strict"
+    },
+    {
+      "module": "RefineEulerPulse",
+      "sha256": "14581052704179a37a83ad986fc57cd3ecf0bb117d2227037d7ef0dcda02d8d8",
+      "imports": [
+        "RefineRotateEuler",
+        "RefineAlmostWord"
+      ],
+      "check": "strict"
+    },
+    {
+      "module": "RefineEulerCell",
+      "sha256": "5581b5dffc5721bbfa0cd86563f4e1703b5f19c2d5583a1271af0c0d466abd85",
+      "imports": [
+        "RefineEulerPulse"
+      ],
+      "check": "strict"
+    },
+    {
+      "module": "RefineEulerSplit",
+      "sha256": "29fb4d582ab79bc5e25d3742ac8ad82b34f4f3f445e534b2c811f09ac104d58f",
+      "imports": [
+        "RefineEulerCell"
+      ],
+      "check": "strict"
+    },
+    {
+      "module": "RefineEulerPrefix",
+      "sha256": "e97fe29764ab667ba5a5e3e40f536941bbf5b33a74c24dca8a74d2e288a0420d",
+      "imports": [
+        "RefineEulerSplit"
+      ],
+      "check": "strict"
+    },
+    {
+      "module": "RefineEulerEnd",
+      "sha256": "bed9183e7a5dd0332268431aaee06e63dff0004e30d95d43bf98f910299d76ac",
+      "imports": [
+        "RefineEulerPrefix"
+      ],
+      "check": "strict"
+    },
+    {
+      "module": "RefineSim",
+      "sha256": "da69d8a2e14ef925c4ab0bbc3bc5efc24e2776d657238d34d10150b2461d6301",
+      "imports": [
+        "RefineEulerEnd"
+      ],
+      "check": "strict"
+    },
+    {
+      "module": "BondMultiCurve",
+      "sha256": "8954e9eaa972eab6a2983ec7e7ba5c8fd948e1c968fad821e4f8ed9a5327d7e5",
+      "imports": [
+        "BondMultiDetector",
+        "RefineIntegral"
+      ],
+      "check": "strict"
+    },
+    {
+      "module": "BondMultiDevice",
+      "sha256": "d16e7c3816726a1ede614fab29c6bbe0e29d40661b2d7637fc3f43411b548d35",
+      "imports": [
+        "BondMultiCurve"
+      ],
+      "check": "strict"
+    },
+    {
+      "module": "BondMultiCurveMeas",
+      "sha256": "c83d6db260e044b3be569b242fc8bb72c095be881286430684c1bc81ede24473",
+      "imports": [
+        "BondMultiCurve"
+      ],
+      "check": "strict"
+    },
+    {
+      "module": "BondMultiRead",
+      "sha256": "ace12162c3cec727ec9abf6a83e7d373574bd8a03a87308f32ef70eb3a970823",
+      "imports": [
+        "BondMultiDevice",
+        "BondMultiCurveMeas"
+      ],
+      "check": "strict"
+    },
+    {
+      "module": "BondMultiEulerMatrix",
+      "sha256": "54a461b646c9c0fa9d27e2efcf35d2beae41feb1f9d3517a2baf532c40ea949f",
+      "imports": [
+        "BondMultiRead",
+        "RefineEuler"
+      ],
+      "check": "strict"
+    },
+    {
+      "module": "RefineProbe",
+      "sha256": "afccd4f117ea9f5d2bbcc0f6e71f925ba3688bd0eaefb20255ae2cb44d91e523",
+      "imports": [
+        "RefineSim",
+        "BondMultiEulerMatrix"
+      ],
+      "check": "strict"
+    },
+    {
+      "module": "RefineSimBase",
+      "sha256": "9176db8cafbb6bcb023bb831d0184d93613456b5737384c19cf864206e5c0d9a",
+      "imports": [
+        "RefineSim"
+      ],
+      "check": "strict"
+    },
+    {
+      "module": "RefineSimMix",
+      "sha256": "816159ffa61200d7a683203239b3a516e6cd4641861b3ce2f8d488fe56fed71b",
+      "imports": [
+        "RefineSimBase"
+      ],
+      "check": "strict"
+    },
+    {
+      "module": "RefineSimPulse",
+      "sha256": "34f86caff31c6a869e412c7efb5baa5b78addd7cc6938b3f7bd326a63e45a36a",
+      "imports": [
+        "RefineSimBase"
+      ],
+      "check": "strict"
+    },
+    {
+      "module": "RefineSimSelf",
+      "sha256": "eec332a567ec598eef95fa9187988ac0919098734cde6906fd3029a5d0d7579f",
+      "imports": [
+        "RefineSimMix",
+        "RefineSimPulse"
+      ],
+      "check": "strict"
+    },
+    {
+      "module": "RefineSimEnd",
+      "sha256": "027f54a9c1a0dcccface042ae2dc335725ca3451abfb01ff0ddcec6a7bd97867",
+      "imports": [
+        "RefineSimSelf"
+      ],
+      "check": "strict"
+    },
+    {
+      "module": "BondMultiEulerAverage",
+      "sha256": "521a64e55f830119d71358d9f8a3ee2c1f7be3aa4f1b04ac97ccc780d4e1450e",
+      "imports": [
+        "RefineEuler"
+      ],
+      "check": "strict"
+    },
+    {
+      "module": "BondMultiEulerStrong",
+      "sha256": "dc556eec885fa845192e01cf4b698baf182b616843efb366a973d085446428ad",
+      "imports": [
+        "BondMultiEulerAverage"
+      ],
+      "check": "strict"
+    },
+    {
+      "module": "RefineIto",
+      "sha256": "43872a4b3038ef66b85303143cc5e7c31b4786d0f4fb957c2f2b3950b993a5b1",
+      "imports": [
+        "RefineProbe",
+        "RefineSimEnd",
+        "BondMultiEulerStrong"
+      ],
+      "check": "strict"
+    },
+    {
+      "module": "RefineAudit",
+      "sha256": "26ab3c78cc1740cb8ec9a1300d9954ae1a8d946c81135545190a2edb461c81eb",
+      "imports": [
+        "RefineProductLayers",
+        "RefineLimit",
+        "RefineJoint",
+        "RefineIto"
+      ],
+      "check": "strict"
+    },
+    {
+      "module": "BondMultiModel",
+      "sha256": "cf0cad30784beebcc8d8212df29040624ae1f6fe3482ed8b518a1ac267fd6126",
+      "imports": [
+        "BondMultiDevice"
+      ],
+      "check": "strict"
+    },
+    {
+      "module": "BondMultiRates",
+      "sha256": "10096b714c1b2f51dc9954b0830766b9218144d0bdd5a2a77e5ad567f42b489b",
+      "imports": [
+        "BondMultiDevice",
+        "RefineVariable"
+      ],
+      "check": "strict"
+    },
+    {
+      "module": "BondMultiContinuum",
+      "sha256": "663d6bf61eaecc3d3efbeb033ecbb6ace654f5e20fa81ecd2d102170b26f918f",
+      "imports": [
+        "BondMultiRead",
+        "BondMultiModel",
+        "BondMultiRates"
+      ],
+      "check": "strict"
+    },
+    {
+      "module": "BondMultiInitial",
+      "sha256": "77bed2b6402809b7933cc3d7814a8b2e586e77fb7e5a2835da4c5a712bf12967",
+      "imports": [
+        "BondMultiContinuum"
+      ],
+      "check": "strict"
+    },
+    {
+      "module": "BondMultiPrepend",
+      "sha256": "31cd1a15d537572532dc43e33b071248131970c9236c06c1371b6179b6f455ea",
+      "imports": [
+        "BondMultiInitial"
+      ],
+      "check": "strict"
+    },
+    {
+      "module": "BondMultiEulerLayers",
+      "sha256": "d04c264bc3b2caa5029adb92e7b56c2cd6696436f2bb5041d81ffbd6adf3e837",
+      "imports": [
+        "BondMultiEulerStrong",
+        "RefineAlmostWord",
+        "RefineProductLayers"
+      ],
+      "check": "strict"
+    },
+    {
+      "module": "BondMultiEulerMeas",
+      "sha256": "4632b20c71bdb631934f921234c90273828739606798ff6292c65923cfdba0a8",
+      "imports": [
+        "BondMultiEulerMatrix"
+      ],
+      "check": "strict"
+    },
+    {
+      "module": "BondMultiEulerProduct",
+      "sha256": "6481b44da87c7187f22d50f9290d1e26ed20c0e60f59dbf4fb69595887d99509",
+      "imports": [
+        "BondMultiEulerLayers",
+        "BondMultiEulerMeas",
+        "BondMultiModel"
+      ],
+      "check": "strict"
+    },
+    {
+      "module": "BondMultiConcatenate",
+      "sha256": "dc753f26d955894e212a50f23661743b670719ac42019569c393816ad8ead0dc",
+      "imports": [
+        "BondMultiEulerProduct"
+      ],
+      "check": "strict"
+    },
+    {
+      "module": "BondMultiEulerPhysical",
+      "sha256": "5774dfeb6e8e067d7332136beca8ad102976d6de7fc13f285702b21f8abcf92d",
+      "imports": [
+        "BondMultiConcatenate",
+        "RefineEulerEnd"
+      ],
+      "check": "strict"
+    },
+    {
+      "module": "BondMultiTimeCost",
+      "sha256": "ce192fcf7ea541ed99572246fc4a0c810aac03f7e93d43b8ffe1457c86508585",
+      "imports": [
+        "BondMultiPrepend",
+        "BondMultiEulerPhysical",
+        "TwistRate"
+      ],
+      "check": "strict"
+    },
+    {
+      "module": "BondMultiSpan",
+      "sha256": "a530c786de83c203588eecd72342fca8eea90fe313920edc38860a308cdbff8e",
+      "imports": [
+        "BondMultiTimeCost"
+      ],
+      "check": "strict"
+    },
+    {
+      "module": "BondMultiTimed",
+      "sha256": "18923d9cda32b013b572ad5e66cce8680dd8ca8851f5b5337abfd0f87031865a",
+      "imports": [
+        "BondMultiSpan"
+      ],
+      "check": "strict"
+    },
+    {
+      "module": "BondMultiAtTime",
+      "sha256": "d7c8d836db64415b1b00d30b4c3c9e39bc1ac6de0af26db771949cdbc36a236d",
+      "imports": [
+        "BondMultiTimed"
+      ],
+      "check": "strict"
+    },
+    {
+      "module": "BondMultiChain",
+      "sha256": "a72f2e1273e833f40124bdb5ba6073c96c890c6502aed7293dba5166318b9e0c",
+      "imports": [
+        "RowDistance",
+        "Cut"
+      ],
+      "check": "strict"
+    },
+    {
+      "module": "BondMultiDecay",
+      "sha256": "0e2b778ce6dc31283ea0b9919ceda783c01c1943ead32ad244a9c6ffb5ce773b",
+      "imports": [
+        "BondMultiTimed",
+        "BondMultiChain"
+      ],
+      "check": "strict"
+    },
+    {
+      "module": "BondMultiArea",
+      "sha256": "9a0b97b7cfed49910593d8d7ffd4480adaec6a3caab3c8e7aa6642c14895488c",
+      "imports": [
+        "BondMultiAtTime",
+        "BondMultiDecay"
+      ],
+      "check": "strict"
+    },
+    {
+      "module": "Bond98Continuum",
+      "sha256": "f0d9855b830b29a7817a975fd8171ccdbf7badf4039825d75329b2fee815d334",
+      "imports": [
+        "BondMultiArea"
+      ],
+      "check": "strict"
+    },
+    {
+      "module": "BondMultiSimMeas",
+      "sha256": "65ddc8b0c990e9be955a00c988b883bb582ee6737906c745e12f83a2b757d529",
+      "imports": [
+        "BondMultiEulerMatrix",
+        "RefineSim"
+      ],
+      "check": "strict"
+    },
+    {
+      "module": "BondMultiSimPhysical",
+      "sha256": "c70e11894040a67f66aa0081a421eca822a0edd441f53170719ee8d6113e8dd0",
+      "imports": [
+        "BondMultiAtTime",
+        "BondMultiSimMeas",
+        "RefineSimEnd"
+      ],
+      "check": "strict"
+    },
+    {
+      "module": "BondMultiIto",
+      "sha256": "65a8fef1ce58fd4e111329121793a6b27287bb0c63ed20b4364795ac3e9a71c4",
+      "imports": [
+        "BondMultiSimPhysical",
+        "RefineProbe"
+      ],
+      "check": "strict"
+    },
+    {
+      "module": "BondMultiUniversal",
+      "sha256": "14ff236053c574bfba12c9f1da0193dbc6fed237e34f9f2b3bf1fc49dcfb93b0",
+      "imports": [
+        "BondMultiArea"
+      ],
+      "check": "strict"
+    },
+    {
+      "module": "BondMultiShell",
+      "sha256": "044b9bb293e93e01c6841d6f00f2e7283c8f390ae7186704c476d0abd9c0c706",
+      "imports": [
+        "BondMultiUniversal"
+      ],
+      "check": "strict"
+    },
+    {
+      "module": "BondMultiPhysical",
+      "sha256": "a4eb4f4c7b343c0252df33bca68a39cd6574c83a58087fed7e73290b69ecbc73",
+      "imports": [
+        "BondMultiIto",
+        "BondMultiShell"
+      ],
+      "check": "strict"
+    },
+    {
+      "module": "BondMultiDensity",
+      "sha256": "c06172f27bf6022098029f930f349a5c8a3f38b4c1cbf6d58ca199dc819cdbf7",
+      "imports": [
+        "BondMultiPhysical"
+      ],
+      "check": "strict"
+    },
+    {
+      "module": "BondMultiStates",
+      "sha256": "61a56342bc06af95d6248926f4e1db549d1ded7b006a2cd9425ee78f67ea030e",
+      "imports": [
+        "BondMultiDensity"
+      ],
+      "check": "strict"
+    },
+    {
+      "module": "BondMultiStateCosts",
+      "sha256": "3d6f18ff3904beb82ac663f980e36d4112f8ea21f52bee983596af37c0097657",
+      "imports": [
+        "BondMultiStates"
+      ],
+      "check": "strict"
+    },
+    {
+      "module": "Bond98Physical",
+      "sha256": "0ba504e3e2174f3f829e0aaf46d57dc2c5e00009b86268c5d570f3bc2c5aef8a",
+      "imports": [
+        "BondMultiStateCosts"
+      ],
+      "check": "strict"
+    }
+  ]
+}

@@ -1,0 +1,4 @@
+'Monitoring.Approximation.Refinement.cauchy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Monitoring.Approximation.Refinement.limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Monitoring.Approximation.Refinement.entropy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Monitoring.Bond.euler_limit' depends on axioms: [propext, Classical.choice, Quot.sound]

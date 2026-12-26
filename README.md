@@ -1,64 +1,38 @@
 # An area law for free fermions under strong local monitoring
 
-Zirun Nie · Qiuzhen College, Tsinghua University · Version 2.0 · 22 December 2026
+Zirun Nie · Qiuzhen College, Tsinghua University · Version 3.0, 26 December 2026
 
-[Paper](paper.pdf) · [Source](paper.tex) · [Formal statements and scope](lean/README.md) · [Rebuild log](lean/verification.txt) · [Checks](checks.txt) · [Permanent version](https://github.com/GhoulRabbit/monitored-fermion-area-law/tree/v2.0) · [First version](https://github.com/GhoulRabbit/monitored-fermion-area-law/tree/v1.0)
+[Paper](paper.pdf) · [Source](paper.tex) · [Formal statements](lean/README.md) · [Kernel replay](lean/kernel-log.txt) · [Second version](https://github.com/GhoulRabbit/monitored-fermion-area-law/tree/v2.0) · [First version](https://github.com/GhoulRabbit/monitored-fermion-area-law/tree/v1.0)
 
-## Area laws for strongly monitored free fermions
+## Area law under local monitoring
 
-When does strong monitoring imply an area law for free fermions?
+Free fermions obey an area law at strong monitoring. On a chain a ≥ 28h + 600ν suffices, with positive noise tolerance whenever a > 8h. Lean verifies the mean bound at stronger rates for a stochastic matrix limit.
 
-[Fava, Piroli, Bernard and Nahum, Section V.A](https://arxiv.org/abs/2407.08045) ask for a rigorous result at strong monitoring. The estimates here apply on a lattice with one fermionic mode per site, with deterministic or white-noise hopping, pairing and local occupation readout. The trajectory is conditioned on the record and the realized Hamiltonian. The problem at **every** positive measurement rate, [Open Quantum Problems B21](https://openquantumproblems.com/p/B21), remains open here.
+Here a = μ + γ cos²(φ)/2, h bounds the norm of the deterministic interaction on each edge and ν bounds the sum of the squared norms of its Brownian coefficients. Assume a > 0. On a graph of maximum degree at most Δ, Δ ≥ 1, either of the following suffices.
 
-Let L be the number of modes, A a region and ∂A the edges crossing its boundary. The effective observation rate is a = μ + γ cos²(φ)/2 with the normalization in Section 2. The deterministic norm on a bond is bounded by h, and the sum of squared norms of its Brownian coefficients by ν. The following are sufficient conditions with a > 0.
+* a ≥ 18 Δ h + 232 Δ² ν.
+* a > 4 Δ h and (a − 4 Δ h)³ ≥ 336 Δ² ν a².
 
-| Geometry | Deterministic bonds | Including Brownian bonds |
-| --- | --- | --- |
-| Open chain | a > 8h | a ≥ 256h + 8192ν |
-| Maximum degree at most Δ, Δ ≥ 1 | a > 4Δh | a ≥ 512Δh + 32768Δ²ν |
+At Rényi orders below one half the graph estimate involves the shell sum of Theorem 1.3. This sum is bounded by a multiple of the boundary size on every fixed-dimensional lattice. For the whole system the mean entropy reaches any fixed positive tolerance in at most logarithmic time in the system size. The [question at every positive monitoring rate](https://openquantumproblems.com/p/B21) remains open here.
 
-For **arbitrary initial density matrices** and each α > 0, on a chain or a finite subgraph of a fixed-dimensional cubic lattice, the expected Rényi entropy is bounded by C(|∂A| + L exp(−ct)). For even Gaussian inputs the transient uses |A| in place of L. It vanishes for an occupation-basis vector. At α ≥ 1/2 the stronger estimate log E exp(Sα) ≤ C(|∂A| + |A| exp(−ct)) holds for any input on all the bounded-degree graphs above. At smaller orders see the shell condition of Theorem 1.3. Whole-system mean entropy falls below any fixed positive tolerance within O(log L) time on all these graphs.
+## Changes in version 3
 
-## Revision history
+The second version used a sufficient rate of 256 h + 8192 ν on the chain with noise. Assigning a sign to each active bond fixes the outgoing parities from the incoming ones. We then expand the deterministic terms separately and average the complex noise estimate over a circle. This gives a positive noise allowance at every rate strictly above the deterministic criterion.
 
-**24 December 2026.** [LimitMain.lean](lean/Monitoring/LimitMain.lean) derives consecutive-cut entropy bounds for frame vacua and arbitrary finite inputs from complete finite products, local time discretization conditions and uniform estimates for component histories. [PureArea.lean](lean/Monitoring/PureArea.lean) needs only spatial histories for a frame vacuum. [RawArea.lean](lean/Monitoring/RawArea.lean) adds temporal histories for an arbitrary input. Establishing the local hypotheses for the physical evolution remains part of the paper argument.
+The [Lean supplement](lean/README.md) verifies the mean entropy bound for arbitrary initial density matrices and any fixed time using a stochastic matrix limit. The thresholds in that result are a ≥ 32 Δ h + 512 Δ² ν on a graph or a ≥ 105 h/2 + 11025 ν/8 at degree at most two, with a > 0. The final declarations and their dependencies are in [Bond98Physical.log](lean/Bond98Physical.log). The stronger rates above, identification with a separately specified adapted solution, coherence, exponential moments and refined transients remain paper arguments.
 
-**24 December 2026.** [CovMain.lean](lean/Monitoring/CovMain.lean) bounds the expected entropy of every positive order across a consecutive occupation cut. It assumes completeness, almost-sure membership in the closure of the Majorana normal forms, an amplified one-leg bound and a row moment bound for the actual output. The [vacuum entropy formula](lean/Monitoring/CovShannon.lean) now follows from the paired spectrum of the restricted covariance, including at order one.
+## Reproduction
 
-**24 December 2026.** [FlipMain.lean](lean/Monitoring/FlipMain.lean) compares the expected Rényi entropy of an arbitrary input after monitoring with the vacuum entropy in the selected frame. For k modes and 0 < b ≤ 1/2, the excess is at most 6k ε^b, where ε = min(1, √(2k) T). The argument assumes trace preservation, a measurable normal form and an [amplified one-leg bound](lean/Monitoring/FlipTransfer.lean) with constant T. The same bound controls the expected maximum of the excitation count and the sum of the singular ratios by k ε.
+The [source manifest](lean/manifest.json) contains 600 Lean 4.19.0 modules in dependency order. See the [reproduction instructions](lean/README.md) for source checks, a fresh build and kernel replay. Run [check_rates.py](check_rates.py) with Python 3 to check the numerical inequalities using rational arithmetic. Running check.py, check_graph.py and check_modes.py in sequence gives [the exact finite tests](checks.txt). Compile paper.tex three times with XeLaTeX, Times New Roman and TeX Gyre Termes Math. [SHA256SUMS](SHA256SUMS) covers the release files.
 
-**24 December 2026.** [FormSolved.lean](lean/Monitoring/FormSolved.lean) proves the two-sided Majorana normal form for invertible matrices whose action and adjoint action preserve the Majorana span. It also gives a measurable decomposition for mean-square limits of quadratic products with one-site readouts, including occupation projections. [EnergySelect.lean](lean/Monitoring/EnergySelect.lean) reduces convergence to bounds on the local increments and their conditional means. Checking those bounds for the stochastic evolution remains part of the paper.
+The Acknowledgment in the paper describes my research decisions and the contributions of Astra, an AI assistant from OpenAI.
 
-**23 December 2026.** The [entropy proof](lean/Monitoring/MomentEntropy.lean) now derives measurability from the entries of the record operator. The exponential moment bound for orders at least one half retains the hypotheses on the finite labelled expansion and joint prices. The [measurable selection theorem](lean/Monitoring/SelectionNormal.lean) chooses both Majorana bases and all occupation ratios for limits of matrices in the prescribed normal form.
+## Problem and version links
 
-The earlier supplement proves the recorded-operator estimate with spectators, transport of the two-copy generator along a marked component and the entropy comparison for arbitrary input states. Given a finite labelled expansion and joint bounds on its grouped terms, [history_moment](lean/Monitoring/HistoryMoment.lean) bounds the exponential moment of the Rényi entropy for every order at least one half. The manuscript and both version tags are unchanged.
+[Fava, Piroli, Bernard and Nahum, Section V.A](https://arxiv.org/abs/2407.08045) · [Paper page](https://ghoulrabbit.github.io/monitored-fermion-area-law/) · [Version 3.0](https://github.com/GhoulRabbit/monitored-fermion-area-law/tree/v3.0) · [Citation](CITATION.cff)
 
-The [original paper of 19 December 2026](https://github.com/GhoulRabbit/monitored-fermion-area-law/blob/v1.0/paper.pdf) concerned the chain and Gaussian inputs for entropy. The new proof controls an entire row of correlations and counts components from edges of the cut. In two copies of a single record a conserved operator gives both a partial swap and a real exponential. Transport to the sparsest interface of each component controls the probability of large numbers of excitations in the singular basis. This last step treats arbitrarily small positive orders under the true law of the initial state.
+When does strong monitoring imply an area law for free fermions? For one mode per site we allow hopping, pairing, Hamiltonian Brownian noise and both diffusive and Poisson readout. For a positive readout rate a and bond bounds h on deterministic coupling and ν on noise variance, a chain admits any ν ≤ (a − 8h)³/(1344 a²) if a > 8h. The mean bound holds at every positive Rényi order on chains and fixed-dimensional lattices for arbitrary initial density matrices. At orders at least one half the exponential moment is controlled on general graphs of bounded degree under the corresponding graph criterion.
 
-## Reproduction of the results
+强监测下自由费米子的纠缠熵何时满足面积律？对开放链，正的读出率达到 28h + 600ν 即可。这里 h 是每条边的确定性耦合上界，ν 是噪声方差率上界。只要读出率严格超过 8h，就还允许一定强度的噪声。结论适用于任意初态和任意正的 Rényi 阶数。Lean 已核查较强读出条件下随机矩阵极限的平均熵界。
 
-Run the three tests from the repository root with standard Python 3.11 or later and assertions enabled.
-
-~~~sh
-python check.py
-python check_graph.py
-python check_modes.py
-~~~
-
-They cover two-layer chain and triangle expansions, the signed ordering of fermion modes, marked families and their transport, the rooted graph encoding, singular-mode flips and the two opposite exponential tests. The [expected output](checks.txt) and [SHA-256 manifest](SHA256SUMS) are included.
-
-The [Lean 4.19.0 library](lean/README.md) contains 218 proof modules. The [verification record](lean/verification.txt) lists the declarations and their dependencies on axioms. The proofs cover parts of the area-law argument. The stochastic construction, the joint bounds for the grouped histories and their enumeration remain hypotheses of the formal estimates.
-
-Compile the source twice with XeLaTeX, Times New Roman and TeX Gyre Termes Math.
-
-## 强监测下自由费米子的纠缠熵面积律
-
-强监测下，自由费米子的纠缠熵满足面积律吗？
-
-在本文给出的充分条件下成立。开放链和固定维立方格的有限子图允许任意初态和任意正的 Rényi 阶数。对半阶及以上还得到熵的指数矩估计，适用于一般有界度图。整体纯化指平均熵降至给定正容差，所需时间至多随系统大小的对数增长。任意弱监测率的问题在这里仍然开放。
-
-## Citation
-
-Zirun Nie (2026). An area law for free fermions under strong local monitoring. Version 2.0, 22 December 2026. https://github.com/GhoulRabbit/monitored-fermion-area-law/tree/v2.0
-
-I set the research objective. Astra, an AI assistant from OpenAI, developed the arguments and wrote the manuscript, Lean proofs and exact tests. The paper gives the full acknowledgment.
+Zirun Nie. An area law for free fermions under strong local monitoring. Preprint, version 3.0, 26 December 2026. https://github.com/GhoulRabbit/monitored-fermion-area-law/tree/v3.0
